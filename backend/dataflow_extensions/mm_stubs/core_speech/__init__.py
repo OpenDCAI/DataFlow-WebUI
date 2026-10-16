@@ -1,3 +1,3 @@
-from .generate import AudioTranscribeStub
+from .generate import AudioTranscribeStub, TextToSpeechStub
 
-__all__ = ["AudioTranscribeStub"]
+__all__ = ["AudioTranscribeStub", "TextToSpeechStub"]

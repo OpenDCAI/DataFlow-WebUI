@@ -1,3 +1,3 @@
-from .generate import ImageCaptionStub, ImageGenStub
+from .generate import ImageCaptionStub, ImageGenStub, VideoCaptionStub, VideoGenStub
 
-__all__ = ["ImageCaptionStub", "ImageGenStub"]
+__all__ = ["ImageCaptionStub", "ImageGenStub", "VideoCaptionStub", "VideoGenStub"]

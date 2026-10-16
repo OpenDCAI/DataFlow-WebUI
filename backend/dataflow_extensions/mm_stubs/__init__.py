@@ -11,11 +11,17 @@ from .core_text import filter as _ct_filter
 __all__ = [
     "ImageCaptionStub",
     "ImageGenStub",
+    "VideoCaptionStub",
+    "VideoGenStub",
     "AudioTranscribeStub",
+    "TextToSpeechStub",
     "FieldPresentFilterStub",
 ]
 
 ImageCaptionStub = _cv_gen.ImageCaptionStub
 ImageGenStub = _cv_gen.ImageGenStub
+VideoCaptionStub = _cv_gen.VideoCaptionStub
+VideoGenStub = _cv_gen.VideoGenStub
 AudioTranscribeStub = _cs_gen.AudioTranscribeStub
+TextToSpeechStub = _cs_gen.TextToSpeechStub
 FieldPresentFilterStub = _ct_filter.FieldPresentFilterStub
