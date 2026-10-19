@@ -12,6 +12,8 @@ from app.schemas.operator import (
     OperatorDetailsResponseSchema,
     OperatorCategoryRecommendationRequest,
     OperatorCategoryRecommendationSchema,
+    OperatorRegisterRequest,
+    OperatorRegisterResult,
 )
 from app.api.v1.resp import ok
 from app.api.v1.envelope import ApiResponse
@@ -292,6 +294,39 @@ def get_operator_detail_by_name(op_name: str, lang: str = "zh"):
     except Exception as e:
         log.error(f"Failed to get operator details (single): {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.post(
+    "/register",
+    response_model=ApiResponse[OperatorRegisterResult],
+    operation_id="register_operator",
+    summary=(
+        "Register an operator's Python source into an extension package and hot-reload it. "
+        "Call list_operators / get_operator_detail_by_name first — only create a new operator "
+        "when no existing one covers the requirement."
+    ),
+)
+def register_operator_endpoint(payload: OperatorRegisterRequest):
+    """Persist validated operator code under backend/dataflow_extensions and load it now."""
+    from app.services.operator_registration import (
+        OperatorRegistrationError,
+        register_operator,
+    )
+
+    try:
+        result = register_operator(
+            name=payload.name,
+            code=payload.code,
+            extension_package=payload.extension_package,
+            module_path=payload.module_path,
+            overwrite=payload.overwrite,
+        )
+        return ok(result)
+    except OperatorRegistrationError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        log.error(f"Failed to register operator '{payload.name}': {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to register operator: {e}")
+
 
 @router.post(
     "/recommend_categories",

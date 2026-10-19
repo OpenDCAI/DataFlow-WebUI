@@ -80,3 +80,27 @@ class OperatorCategoryRecommendationSchema(BaseModel):
 # 这不是一个 BaseModel，而是一个类型别名 (Type Alias)
 # 它表示响应数据是一个字典，Key 是类别名称 (str)，Value 是详细算子列表
 OperatorDetailsResponseSchema = Dict[str, List[OperatorDetailSchema]]
+
+
+class OperatorRegisterRequest(BaseModel):
+    """请求体：把一段算子源码注册进扩展包并热加载。"""
+
+    name: str = Field(..., min_length=1, description="算子类名，必须与代码中的 class 名一致")
+    code: str = Field(..., min_length=1, description="完整的 Python 源码，含 @OPERATOR_REGISTRY.register()")
+    extension_package: Optional[str] = Field(
+        default=None,
+        description="扩展包名（默认 user_ops）。写入 backend/dataflow_extensions/<package>/",
+    )
+    module_path: Optional[str] = Field(
+        default=None,
+        description="包内模块路径，至少两级，形如 'core_vision/generate'",
+    )
+    overwrite: bool = Field(default=False, description="目标文件已存在时是否覆盖")
+
+
+class OperatorRegisterResult(BaseModel):
+    status: str
+    name: str
+    file_path: str
+    module_name: str
+    operator_detail: Optional[Dict[str, Any]] = None

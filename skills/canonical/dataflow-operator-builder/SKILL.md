@@ -100,16 +100,49 @@ ZH: 用户已提供 `--spec` 时，直接执行，不再采访。
 
 ```text
 Operator Builder Progress:
+- [ ] Step 0: Operator reuse check (MANDATORY, MCP mode)
 - [ ] Step 1: Load references
 - [ ] Step 2: Choose mode (Interactive or Spec)
 - [ ] Step 3: Build/validate spec JSON
 - [ ] Step 4: Dry-run file plan
 - [ ] Step 5: Confirm overwrite policy (light guardrail)
 - [ ] Step 6: Generate files
+- [ ] Step 6.5: Register via MCP (MCP mode only)
 - [ ] Step 7: Run validation (none/basic/full)
 - [ ] Step 8: Write runtime log events
 - [ ] Step 9: Report generated artifacts + validation results
 ```
+
+### Step 0: Operator Reuse Check (MANDATORY in MCP mode)
+
+**Do not write a new operator before proving none exists.** The operator library is
+large; duplicate operators are the main source of pipeline-maintenance cost.
+
+1. Call `list_operator_categories` to see every top-level category.
+2. Pick at most **2** plausible categories and call `list_operators` on each.
+   If unsure between categories, call `recommend_operator_categories` with the task
+   description plus dataset columns first, then inspect only its top suggestions.
+3. For every candidate that looks close, call `get_operator_detail_by_name` and
+   compare its `parameter.init` / `parameter.run` signatures and `get_desc` against
+   the requirement.
+4. Decide:
+
+| Outcome | Action |
+|---|---|
+| An existing operator covers the requirement (or ≥80% of it, with a small prompt/config change) | **Use it.** Report which operator and how it is configured. Do not continue this skill. |
+| An existing operator is close but missing one parameter/behaviour | Prefer configuring it (system_prompt, filter_rules, process_fn). Only if that is impossible, continue. |
+| No existing operator is usable | Continue to Step 1 and write a new one. Record *why* in the final report. |
+
+Report the reuse-check result even when it ends in "write a new operator" — the user
+needs to see that the library was searched.
+
+ZH: 写新算子前必须先检索算子库；能复用就复用，确实没有可用算子才继续。最后要说明检索结论。
+
+<!-- @if mcp==no -->
+Step 0 requires MCP. Without MCP, inspect the operator cache file `ops.zh.json`
+under the backend's runtime `data/` directory (or ask the user to export the
+operator list) before writing a new operator.
+<!-- @endif -->
 
 ### Step 1: Load References
 
@@ -196,6 +229,48 @@ Useful flags:
 - `--log` — record a usage log. **Off by default**; nothing is written to the
   user's home directory unless asked.
 - `--log-dir <path>` — where to log (implies `--log`)
+
+### Step 6.5: Register via MCP (MCP mode only)
+
+Generated files are not live until the server imports them. In MCP mode, call
+`register_operator` with the generated source so the operator becomes usable
+without a restart:
+
+```json
+{
+  "name": "<OperatorClassName>",
+  "code": "<full Python source of the operator module>",
+  "extension_package": "user_ops",
+  "module_path": "<category>/<file>",
+  "overwrite": false
+}
+```
+
+Rules:
+
+- `name` must exactly match the class name in `code`.
+- `module_path` is at least two segments and determines the operator's category.
+  For a text generator use `core_text/generate`; for vision `core_vision/generate`;
+  for speech `core_speech/generate`. A custom category is allowed if it is a valid
+  Python identifier.
+- `extension_package` defaults to `user_ops`. Only change it when the user asks for
+  a named extension package.
+- Never pass `overwrite: true` silently. If the call reports the file already
+  exists, stop and ask the user: replace the existing operator or pick a new
+  `module_path`?
+- The endpoint statically rejects `subprocess`/`socket`/`shutil`/`ctypes`/`pickle`
+  imports and `eval`/`exec`/`compile`/`__import__` calls. If it rejects the code,
+  fix the source — do not try to work around the check.
+- After a successful call, verify with `get_operator_detail_by_name` before wiring
+  the operator into a pipeline.
+
+ZH: 生成的算子文件必须通过 `register_operator` 注册后才会生效；注册失败时修正源码，不要绕过检查。
+
+<!-- @if mcp==no -->
+Without MCP, tell the user the generated package must be added to
+`_DATAFLOW_EXTENSIONS` in the backend's `app/core/config` module and the server
+restarted.
+<!-- @endif -->
 
 ### Step 7: Validation
 
