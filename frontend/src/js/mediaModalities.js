@@ -107,7 +107,7 @@ export function mediaUrl(source, row, field, index = 0) {
             field,
             row,
             index,
-            step: source.node ? null : source.step,
+            step: source.node != null ? null : source.step,
             node: source.node
         })
     }

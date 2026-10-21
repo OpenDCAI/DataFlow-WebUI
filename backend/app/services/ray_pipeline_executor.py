@@ -247,12 +247,15 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         embedding_serving_instance_map: Dict[str, Any] = {}
         db_manager_instance_map: Dict[Any, DatabaseManager] = {}
         run_op = []
+        _node_run_map: Dict[str, tuple] = {}  # node_id → (operator, run_params, op_name, op_key)
         operators = pipeline_config.get("operators", [])
         
         add_log("init", f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
         logs.append(f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
         logger.info(f"Initializing {len(operators)} operators...")
         OPERATOR_REGISTRY._get_all()
+        from app.services.execution_graph import build_graph
+        _graph = build_graph(pipeline_config)
         for op_idx, op in enumerate(operators):
             op_name = op.get("name", f"Operator_{op_idx}")
             op_key = f"{op_name}_{op_idx}"
@@ -527,6 +530,10 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 # 实例化 Operator
                 operator_instance = operator_cls(**init_params)
                 run_op.append((operator_instance, run_params, op_name, op_key))
+                _node = _graph.by_index(op_idx) if _graph.valid else None
+                _node_run_map[_node.id if _node else f"op_{op_idx}"] = (
+                    operator_instance, run_params, op_name, op_key
+                )
                 
                 operators_detail[op_key]["status"] = "initialized"
                 add_log("init", f"[{datetime.now().isoformat()}] [{op_idx+1}/{len(operators)}] {op_name} initialized successfully", op_key)
@@ -581,10 +588,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         add_log("run", f"[{datetime.now().isoformat()}] Step 3: Executing {len(run_op)} operators...")
         logger.info(f"Executing {len(run_op)} operators...")
 
-        from app.services.execution_graph import build_graph
         from app.services.node_io import node_input_file, build_node_storage, node_output_file
 
-        _graph = build_graph(pipeline_config)
         _dataset_root = os.path.abspath(dataflow_runtime['storage']['first_entry_file_name'])
         _dataset_base_dir = os.path.dirname(_dataset_root)
         try:
@@ -602,10 +607,13 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
 
         _done_outputs: Dict[str, str] = {}
         execution_results = []
-        for op_idx, (operator, run_params, op_name, op_key) in enumerate(run_op):
+        _exec_order = list(_graph.order) if _graph.valid else [f"op_{i}" for i in range(len(run_op))]
+        for step_idx, node_id in enumerate(_exec_order):
+            operator, run_params, op_name, op_key = _node_run_map[node_id]
             try:
-                _node = _graph.by_index(op_idx) if _graph.valid else None
-                _node_id = _node.id if _node else f"op_{op_idx}"
+                _node = _graph.nodes.get(node_id) if _graph.valid else None
+                _node_id = node_id
+                op_index = _node.index if _node else step_idx
 
                 _input_file, _merge_logs = node_input_file(
                     _graph if _graph.valid else _graph,
@@ -622,8 +630,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     logger.info(_ml)
                 _node_storage = build_node_storage(_input_file, settings.CACHE_DIR, task_id, _node_id)
                 run_params["storage"] = _node_storage.step()
-                add_log("run", f"[{datetime.now().isoformat()}] [{op_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
-                logger.info(f"[{op_idx+1}/{len(run_op)}] Running {op_name}")
+                add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
+                logger.info(f"[{step_idx+1}/{len(run_op)}] Running {op_name}")
                 logger.debug(f"Run params: {list(run_params.keys())}")
                 
                  # ✅ 更新算子粒度状态：开始执行
@@ -638,44 +646,45 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 
                 api_pipeline_path = os.path.join(settings.DATAFLOW_CORE_DIR, "api_pipelines")
                 print(api_pipeline_path)
-                os.chdir(api_pipeline_path)
-                
-                # ✅ 捕获 stdout/stderr
-                # 使用自定义 LogStream 以支持实时进度捕获
-                f_stdout = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
-                f_stderr = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
-                
-                try:    
-                    with redirect_stdout(f_stdout), redirect_stderr(f_stderr):
-                        operator.run(**run_params)
+                try:
+                    os.chdir(api_pipeline_path)
+
+                    # ✅ 捕获 stdout/stderr
+                    # 使用自定义 LogStream 以支持实时进度捕获
+                    f_stdout = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
+                    f_stderr = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
+
+                    try:
+                        with redirect_stdout(f_stdout), redirect_stderr(f_stderr):
+                            operator.run(**run_params)
+                    finally:
+                        stdout_str = f_stdout.getvalue()
+                        stderr_str = f_stderr.getvalue()
+
+                        last_progress_info = None
+
+                        if stdout_str:
+                            cleaned_stdout, p_out, pct_out = parse_and_clean_logs(stdout_str)
+                            if p_out:
+                                last_progress_info = p_out
+                                if pct_out is not None:
+                                    operators_detail[op_key]["progress_percentage"] = pct_out
+                            for line in cleaned_stdout:
+                                add_log("run", f"[STDOUT] {line}", op_key)
+
+                        if stderr_str:
+                            cleaned_stderr, p_err, pct_err = parse_and_clean_logs(stderr_str)
+                            if p_err:
+                                last_progress_info = p_err
+                                if pct_err is not None:
+                                    operators_detail[op_key]["progress_percentage"] = pct_err
+                            for line in cleaned_stderr:
+                                add_log("run", f"[STDERR] {line}", op_key)
+
+                        if last_progress_info:
+                            operators_detail[op_key]["progress"] = last_progress_info
                 finally:
-                    stdout_str = f_stdout.getvalue()
-                    stderr_str = f_stderr.getvalue()
-
-                    last_progress_info = None
-                    
-                    if stdout_str:
-                        cleaned_stdout, p_out, pct_out = parse_and_clean_logs(stdout_str)
-                        if p_out:
-                            last_progress_info = p_out
-                            if pct_out is not None:
-                                operators_detail[op_key]["progress_percentage"] = pct_out
-                        for line in cleaned_stdout:
-                            add_log("run", f"[STDOUT] {line}", op_key)
-                            
-                    if stderr_str:
-                        cleaned_stderr, p_err, pct_err = parse_and_clean_logs(stderr_str)
-                        if p_err:
-                            last_progress_info = p_err
-                            if pct_err is not None:
-                                operators_detail[op_key]["progress_percentage"] = pct_err
-                        for line in cleaned_stderr:
-                            add_log("run", f"[STDERR] {line}", op_key)
-
-                    if last_progress_info:
-                        operators_detail[op_key]["progress"] = last_progress_info
-
-                os.chdir(settings.BASE_DIR)
+                    os.chdir(settings.BASE_DIR)
 
                 # ✅ 获取处理后的数据量
                 # 尝试从 output file 获取
@@ -713,8 +722,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     logger.warning(f"Failed to record node output metadata: {_e}")
                 add_log("run", f"Processed {sample_count} samples", op_key)
                 
-                add_log("run", f"[{datetime.now().isoformat()}] [{op_idx+1}/{len(run_op)}] {op_name} completed successfully", op_key)
-                logger.info(f"[{op_idx+1}/{len(run_op)}] {op_name} completed")
+                add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] {op_name} completed successfully", op_key)
+                logger.info(f"[{step_idx+1}/{len(run_op)}] {op_name} completed")
                 
                 # ✅ 更新算子粒度状态：执行完成
                 operators_detail[op_key]["status"] = "completed"
@@ -722,7 +731,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 
                 # ✅ 记录缓存文件信息
                 from app.core.config import settings
-                cache_file = os.path.join(settings.CACHE_DIR, f"dataflow_cache_step_{op_idx}.jsonl")
+                cache_file = os.path.join(settings.CACHE_DIR, f"dataflow_cache_step_{op_index}.jsonl")
                 cache_file_exists = os.path.exists(cache_file)
                 logger.info(f"[Pipeline] Operator {op_name} completed, cache_file: {cache_file}, exists: {cache_file_exists}")
                 if cache_file_exists:
@@ -742,7 +751,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 execution_results.append({
                     "operator": op_name,
                     "status": "completed",
-                    "index": op_idx
+                    "index": op_index
                 })
                 
             except Exception as e:
@@ -754,18 +763,26 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     f"Operator {op_name} run failed with underlying error: {e!r}",
                     exc_info=True,
                 )
+                storage_obj = run_params.get("storage")
+                available_columns = []
+                try:
+                    if storage_obj and hasattr(storage_obj, "get_keys_from_dataframe"):
+                        available_columns = list(storage_obj.get_keys_from_dataframe() or [])
+                except Exception as inspect_exc:
+                    logger.warning(f"Failed to inspect available columns after operator error: {inspect_exc}")
                 update_execution_status("failed", {
                     "operators_detail": operators_detail,
                     "operator_logs": operator_logs
                 })
-                
+
                 raise DataFlowEngineError(
                     f"执行Operator失败: {op_name}",
                     context={
                         "operator": op_name,
-                        "operator_index": op_idx,
+                        "operator_index": op_index,
                         "total_operators": len(run_op),
-                        "run_params": {k: str(v)[:50] for k, v in run_params.items() if k != "storage"}
+                        "run_params": {k: str(v)[:50] for k, v in run_params.items() if k != "storage"},
+                        "available_columns": available_columns,
                     },
                     original_error=e
                 )

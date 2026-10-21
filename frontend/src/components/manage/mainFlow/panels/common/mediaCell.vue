@@ -64,9 +64,10 @@ export default {
         ...mapState(useAppConfig, ['local']),
         ...mapState(useTheme, ['theme']),
         resolvedModality() {
-            if (this.modality && this.modality !== TEXT) return this.modality
-            // per-value sniff: a text column can still hold the odd path, and a media
-            // column's empty cells must render as text
+            // Trust the backend-provided column modality unconditionally. Sniffing a
+            // value like "thumbnail.png" in a text column would otherwise be treated
+            // as an image and trigger a doomed media fetch.
+            if (this.modality) return this.modality
             return sniffValueModality(this.value)
         },
         text() {

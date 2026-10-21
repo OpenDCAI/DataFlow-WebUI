@@ -103,15 +103,41 @@ def materialize_merge(
         branch_cols.append(seen)
 
     actual_key = resolve_merge_key(merge_key, branch_cols)
+    # Bug 1 fix: a key column that exists but is null in every primary row would
+    # collapse the whole branch to a single {None: last_row} entry. Fall back to
+    # positional alignment in that case.
+    if actual_key and branches[0] and not any(r.get(actual_key) is not None for r in branches[0]):
+        logs.append(
+            f"[MERGE] WARN merge key '{actual_key}' has no non-None values in primary branch; falling back to row-order alignment"
+        )
+        actual_key = None
+
     if actual_key:
         logs.append(f"[MERGE] joining {len(branches)} branches on key='{actual_key}' (rows: {[len(b) for b in branches]})")
+        # Bug 2 fix: duplicate keys silently overwrite earlier rows in the index.
+        if len({r.get(actual_key) for r in branches[0]}) < len(branches[0]):
+            logs.append(
+                f"[MERGE] WARN duplicate merge key values found in primary branch; some rows will be dropped"
+            )
         # Build index from first branch
         index: Dict[Any, Dict[str, Any]] = {r.get(actual_key): dict(r) for r in branches[0]}
+        # Bug 3 fix: a column collides if it was already contributed by *any* earlier
+        # branch, not only branch 0. Decide per branch (not per row) so a genuinely
+        # new column keeps its name for every row.
+        prior_cols = set(branch_cols[0])
         for branch_idx, (branch, node_id) in enumerate(zip(branches[1:], branch_node_ids[1:]), 1):
-            cols = branch_cols[branch_idx]
-            base_cols = branch_cols[0]
-            for col in cols[:branch_idx]:
-                _ = col  # already handled
+            dest_by_col: Dict[str, str] = {}
+            for col in branch_cols[branch_idx]:
+                if col == actual_key:
+                    dest_by_col[col] = col  # merge key is never renamed
+                elif col in prior_cols:
+                    dest_by_col[col] = conflict_column_name(col, node_id)
+                    logs.append(
+                        f"[MERGE] WARN column '{col}' from branch '{node_id}' collides with an existing column; renamed to '{dest_by_col[col]}'"
+                    )
+                else:
+                    dest_by_col[col] = col
+            prior_cols.update(branch_cols[branch_idx])
             for record in branch:
                 key_val = record.get(actual_key)
                 if key_val not in index:
@@ -120,8 +146,7 @@ def materialize_merge(
                 for col, value in record.items():
                     if col == actual_key:
                         continue
-                    dest = conflict_column_name(col, node_id) if col in base_cols else col
-                    index[key_val][dest] = value
+                    index[key_val][dest_by_col.get(col, col)] = value
         merged = list(index.values())
     else:
         # Row-order alignment
@@ -132,12 +157,25 @@ def materialize_merge(
             )
         n = min(lengths)
         merged = []
+        prior_cols = set(branch_cols[0])
+        dest_maps: List[Dict[str, str]] = []
+        for branch_idx, node_id in enumerate(branch_node_ids[1:], 1):
+            dest_by_col: Dict[str, str] = {}
+            for col in branch_cols[branch_idx]:
+                if col in prior_cols:
+                    dest_by_col[col] = conflict_column_name(col, node_id)
+                    logs.append(
+                        f"[MERGE] WARN column '{col}' from branch '{node_id}' collides with an existing column; renamed to '{dest_by_col[col]}'"
+                    )
+                else:
+                    dest_by_col[col] = col
+            prior_cols.update(branch_cols[branch_idx])
+            dest_maps.append(dest_by_col)
         for i in range(n):
             row = dict(branches[0][i])
-            for branch_idx, (branch, node_id) in enumerate(zip(branches[1:], branch_node_ids[1:]), 1):
+            for dest_by_col, branch in zip(dest_maps, branches[1:]):
                 for col, value in branch[i].items():
-                    dest = conflict_column_name(col, node_id) if col in branch_cols[0] else col
-                    row[dest] = value
+                    row[dest_by_col.get(col, col)] = value
             merged.append(row)
         logs.append(f"[MERGE] aligned by row order ({n} rows, {len(branches)} branches)")
 

@@ -65,7 +65,7 @@ class PipelineInputDataset(BaseModel):
 
 class PipelineConfig(BaseModel):
     """Pipeline配置模型"""
-    file_path: str = Field(..., description="Pipeline文件路径")
+    file_path: str = Field(default="", description="Pipeline文件路径")
     input_dataset: Union[str, PipelineInputDataset] = Field(..., description="输入数据集ID或配置")
     # 不提供 edges 时，用 list 的顺序代表算子执行顺序（串行链）
     operators: List[PipelineOperator] = Field(default_factory=list, description="算子执行序列")

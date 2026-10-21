@@ -40,9 +40,13 @@ _SAFE_MODULE_SEGMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # Imports that would let a "just an operator" snippet reach the host.
 _BANNED_IMPORTS = {
     "subprocess", "socket", "shutil", "pty", "multiprocessing",
-    "ctypes", "pickle", "marshal", "shelve",
+    "ctypes", "pickle", "marshal", "shelve", "importlib",
 }
+# ``open`` is deliberately NOT banned: media-generating operators must write
+# image/audio/video files (see mm_stubs). This check narrows the blast radius
+# for accidental host access, it is not a sandbox.
 _BANNED_CALLS = {"eval", "exec", "compile", "__import__", "breakpoint", "input"}
+_BANNED_ATTRS = {"system", "popen"}  # os.system, os.popen
 _BANNED_DUNDERS = {
     "__subclasses__", "__globals__", "__builtins__", "__loader__",
     "__spec__", "__reduce__", "__reduce_ex__", "__getattribute__",
@@ -110,14 +114,20 @@ def _static_safety_check(tree: ast.AST, class_name: str) -> None:
                 raise OperatorRegistrationError(
                     f"不允许调用 '{func.id}'：算子不应动态执行代码。"
                 )
-            if isinstance(func, ast.Attribute) and func.attr in _BANNED_CALLS:
+            if isinstance(func, ast.Attribute) and func.attr in _BANNED_CALLS | _BANNED_ATTRS:
                 raise OperatorRegistrationError(
-                    f"不允许调用 '*.{func.attr}'：算子不应动态执行代码。"
+                    f"不允许调用 '*.{func.attr}'：算子不应动态执行代码或直接访问系统。"
                 )
         elif isinstance(node, ast.Attribute):
             if node.attr in _BANNED_DUNDERS:
                 raise OperatorRegistrationError(
                     f"不允许访问 '{node.attr}'。"
+                )
+        elif isinstance(node, ast.Subscript):
+            # Catch __builtins__["eval"] and similar subscript access to banned dunders
+            if isinstance(node.value, ast.Name) and node.value.id in _BANNED_DUNDERS:
+                raise OperatorRegistrationError(
+                    f"不允许下标访问 '{node.value.id}'。"
                 )
 
 
@@ -208,23 +218,41 @@ def _invalidates_ops_cache() -> None:
             logger.warning(f"Could not remove operator cache {path}: {exc}")
 
 
-def hot_reload_operator(module_name: str, class_name: str) -> None:
+def hot_reload_operator(module_name: str, class_name: str, target_file_path: str) -> None:
     """(Re)import the module so the decorated class registers, replacing any old one.
 
     ``Registry._do_register`` silently ignores a name that already exists, so a
     re-submitted operator would otherwise keep running the previous code.
+
+    Uses spec_from_file_location + exec_module instead of importlib.reload to force
+    a fresh load from the updated file (reload uses stale .pyc bytecode cache).
     """
+    import importlib.util
     import sys
 
     from dataflow.utils.registry import OPERATOR_REGISTRY  # type: ignore[import]
 
+    # Remove old class from registry first
     OPERATOR_REGISTRY._obj_map.pop(class_name, None)
 
-    module = sys.modules.get(module_name)
-    if module is not None:
-        importlib.reload(module)
-    else:
-        importlib.import_module(module_name)
+    # Clear stale bytecode cache so the file is actually re-read
+    try:
+        cache_file = importlib.util.cache_from_source(str(target_file_path))
+        if os.path.exists(cache_file):
+            os.remove(cache_file)
+    except Exception as e:
+        logger.warning(f"Could not remove bytecode cache: {e}")
+
+    # Force a fresh load from the file
+    spec = importlib.util.spec_from_file_location(module_name, str(target_file_path))
+    if spec is None or spec.loader is None:
+        raise OperatorRegistrationError(f"Could not load module spec from {target_file_path}")
+
+    new_module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = new_module
+    spec.loader.exec_module(new_module)
+
+    _invalidates_ops_cache()
 
 
 def register_operator(
@@ -250,6 +278,16 @@ def register_operator(
 
     validate_operator_source(code, name)
 
+    # Keep the previous file so a failed import can be rolled back instead of
+    # leaving an orphan that makes the next non-overwrite call fail.
+    previous_source: Optional[str] = None
+    if os.path.exists(target):
+        try:
+            with open(target, "r", encoding="utf-8") as f:
+                previous_source = f.read()
+        except OSError:
+            previous_source = None
+
     _ensure_package_files(package, module_rel, EXTENSIONS_ROOT)
     with open(target, "w", encoding="utf-8") as f:
         f.write(code.rstrip() + "\n")
@@ -260,7 +298,19 @@ def register_operator(
     from app.core.extension_loader import _ensure_path
     _ensure_path()
 
-    hot_reload_operator(module_name, name)
+    try:
+        hot_reload_operator(module_name, name, target)
+    except Exception:
+        # Roll back the file so a failed import does not leave an orphan.
+        try:
+            if previous_source is None:
+                os.remove(target)
+            else:
+                with open(target, "w", encoding="utf-8") as f:
+                    f.write(previous_source)
+        except OSError as exc:
+            logger.error(f"Could not roll back {target} after failed import: {exc}")
+        raise
 
     from app.core.container import container
     if container.operator_registry is not None:

@@ -351,7 +351,7 @@ async def execute_pipeline(request: Request, pipeline_id):
                             },
                             "completed_at": datetime.now().isoformat()
                         })
-                        container.pipeline_registry._write(data)
+                        container.task_registry._write(data)
                 except Exception as update_error:
                     logger.error(f"Failed to update execution status: {update_error}")
             

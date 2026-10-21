@@ -551,9 +551,40 @@ export default {
                 }
             })
             // Only include edges when there is a genuine branch (not just a linear chain).
-            const isLinearChain = configEdges.every((e, i) =>
-                i === 0 || configEdges[i - 1].target === e.source
-            )
+            // VueFlow does not guarantee edge iteration order, so build a source→target
+            // map and verify connectivity instead of comparing adjacent array entries.
+            let isLinearChain = true
+            const edgeMap = {}
+            const incoming = {}
+            for (const e of configEdges) {
+                // More than one outgoing edge from a source, or more than one incoming
+                // edge to a target, means a real branch/merge — not a linear chain.
+                if (edgeMap[e.source] !== undefined || incoming[e.target] !== undefined) {
+                    isLinearChain = false
+                    break
+                }
+                edgeMap[e.source] = e.target
+                incoming[e.target] = e.source
+            }
+            if (isLinearChain && configEdges.length > 0) {
+                // Walk the chain from its head and ensure every edge is reachable.
+                const heads = configEdges.filter((e) => incoming[e.source] === undefined)
+                if (heads.length !== 1) {
+                    isLinearChain = false
+                } else {
+                    let visited = 0
+                    let cur = heads[0].source
+                    while (edgeMap[cur] !== undefined) {
+                        cur = edgeMap[cur]
+                        visited += 1
+                        if (visited > configEdges.length) {  // defensive: cycle
+                            isLinearChain = false
+                            break
+                        }
+                    }
+                    if (visited !== configEdges.length) isLinearChain = false
+                }
+            }
             return { operators: nodeOperators, edges: isLinearChain ? null : configEdges }
         },
         async handleSaveClick() {
@@ -599,6 +630,7 @@ export default {
             }
             if (cancel) return false
             const sorted = this.sortPipeline()
+            if (!sorted) return false  // cycle detected, sortPipeline already warned
             const flow = useVueFlow(this.flowId)
             let dbNode = flow.findNode('db-node')
             const configPayload = {

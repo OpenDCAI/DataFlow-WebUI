@@ -78,6 +78,8 @@ def test_rejects_missing_run_and_get_desc():
     "from socket import socket",
     "import shutil",
     "import ctypes",
+    "import importlib",
+    "from importlib import import_module",
 ])
 def test_rejects_dangerous_imports(import_line):
     code = GOOD_CODE.replace("import os\n", "")  # no-op guard
@@ -86,11 +88,38 @@ def test_rejects_dangerous_imports(import_line):
         reg.validate_operator_source(code, "MyUppercaseOperator")
 
 
-@pytest.mark.parametrize("call", ["eval(x)", "exec(x)", "__import__('os')"])
+@pytest.mark.parametrize("call", [
+    "eval(x)",
+    "exec(x)",
+    "__import__('os')",
+])
 def test_rejects_dynamic_execution(call):
     code = GOOD_CODE.replace(
         "        df[output_key] = df[input_key].astype(str).str.upper()",
         f"        df[output_key] = df[input_key].astype(str).str.upper()\n        {call}",
+    )
+    with pytest.raises(reg.OperatorRegistrationError, match="不允许"):
+        reg.validate_operator_source(code, "MyUppercaseOperator")
+
+
+@pytest.mark.parametrize("call", [
+    "os.system('id')",
+    "os.popen('id')",
+])
+def test_rejects_shell_execution(call):
+    code = "import os\n" + GOOD_CODE.replace(
+        "        df[output_key] = df[input_key].astype(str).str.upper()",
+        f"        df[output_key] = df[input_key].astype(str).str.upper()\n        {call}",
+    )
+    with pytest.raises(reg.OperatorRegistrationError, match="不允许"):
+        reg.validate_operator_source(code, "MyUppercaseOperator")
+
+
+def test_rejects_builtins_subscript_escape():
+    code = GOOD_CODE.replace(
+        "        df[output_key] = df[input_key].astype(str).str.upper()",
+        "        fn = __builtins__['eval']\n"
+        "        df[output_key] = df[input_key].astype(str).str.upper()",
     )
     with pytest.raises(reg.OperatorRegistrationError, match="不允许"):
         reg.validate_operator_source(code, "MyUppercaseOperator")
@@ -162,7 +191,7 @@ def test_register_operator_hot_reload(tmp_path, monkeypatch):
     monkeypatch.setattr(reg, "_invalidates_ops_cache", lambda: None)
     monkeypatch.setattr(
         reg, "hot_reload_operator",
-        lambda module_name, class_name: _local_register(module_name, class_name, tmp_path),
+        lambda module_name, class_name, target_file_path: _local_register(module_name, class_name, tmp_path),
     )
 
     result = reg.register_operator(
