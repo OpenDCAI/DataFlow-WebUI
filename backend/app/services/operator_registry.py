@@ -101,8 +101,8 @@ def _gather_single_operator(
         parts = cls.__module__.split(".")
         if len(parts) >= 3 and parts[0] == "dataflow" and parts[1] == "operators":
             category = parts[2]
-        elif len(parts) >= 3 and parts[0] == "mm_stubs":
-            # mm_stubs.<level_1>.<file> → map to the same category names used by DataFlow
+        elif len(parts) >= 3:
+            # <extension>.<level_1>.<file> uses the same categories as DataFlow
             category = parts[1]  # e.g. "core_vision", "core_speech", "core_text" 
 
     # 2) Description (using staticmethod logic)
@@ -112,8 +112,9 @@ def _gather_single_operator(
     op_type_category = OPERATOR_REGISTRY.get_type_of_objects().get(op_name, "Unknown/Unknown")
     # Format: ['dataflow', 'operators', 'core_text', 'generate', 'text2qa_generator']
     # [0]=dataflow prefix, [1]=operators, [2]=level_1 category, [3]=level_2 type, [4]=concrete name
-    type1 = op_type_category[2] if len(op_type_category) > 2 else "Unknown"
-    type2 = op_type_category[3] if len(op_type_category) > 3 else "Unknown"
+    offset = 2 if op_type_category[:2] == ["dataflow", "operators"] else 1
+    type1 = op_type_category[offset] if len(op_type_category) > offset else "Unknown"
+    type2 = op_type_category[offset + 1] if len(op_type_category) > offset + 1 else "Unknown"
 
     allowed_prompt_templates = getattr(cls, "ALLOWED_PROMPTS", [])
     allowed_prompt_templates = [prompt_name.__name__ for prompt_name in allowed_prompt_templates]
@@ -182,8 +183,9 @@ class OperatorRegistry:
             op_type_category = self.op_to_type.get(op_name, "Unknown/Unknown")
 
             # Format: ['dataflow', 'operators', 'core_text', 'generate', 'text2qa_generator']
-            type1 = op_type_category[2] if len(op_type_category) > 2 else "Unknown"
-            type2 = op_type_category[3] if len(op_type_category) > 3 else "Unknown"
+            offset = 2 if op_type_category[:2] == ["dataflow", "operators"] else 1
+            type1 = op_type_category[offset] if len(op_type_category) > offset else "Unknown"
+            type2 = op_type_category[offset + 1] if len(op_type_category) > offset + 1 else "Unknown"
 
             # Description
             if hasattr(op_cls, "get_desc") and callable(op_cls.get_desc):

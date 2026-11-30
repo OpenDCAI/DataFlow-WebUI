@@ -561,7 +561,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         # 真正执行前拦下，给出精确的 key 错误——保证「能跑通的才跑」，而不是
         # 跑到某个算子中途才崩。compile 只登记 key 图、不会真正执行算子/调 LLM。
         try:
-            compile_result = compile_check(run_op, storage)
+            compile_result = compile_check(run_op, storage, graph=_graph)
         except Exception as _ce:
             # 兜底:预检自身不该成为新的失败点
             logger.warning(f"[compile] pre-check raised, skipping: {_ce!r}", exc_info=True)
@@ -613,6 +613,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
             try:
                 _node = _graph.nodes.get(node_id) if _graph.valid else None
                 _node_id = node_id
+                operators_detail[op_key]["node_id"] = node_id
                 op_index = _node.index if _node else step_idx
 
                 _input_file, _merge_logs = node_input_file(
@@ -628,6 +629,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 for _ml in _merge_logs:
                     add_log("run", _ml, op_key)
                     logger.info(_ml)
+                operators_detail[op_key]["input_file"] = _input_file
                 _node_storage = build_node_storage(_input_file, settings.CACHE_DIR, task_id, _node_id)
                 run_params["storage"] = _node_storage.step()
                 add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
@@ -646,6 +648,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 
                 api_pipeline_path = os.path.join(settings.DATAFLOW_CORE_DIR, "api_pipelines")
                 print(api_pipeline_path)
+                _previous_cwd = os.getcwd()
                 try:
                     os.chdir(api_pipeline_path)
 
@@ -684,7 +687,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                         if last_progress_info:
                             operators_detail[op_key]["progress"] = last_progress_info
                 finally:
-                    os.chdir(settings.BASE_DIR)
+                    os.chdir(_previous_cwd)
 
                 # ✅ 获取处理后的数据量
                 # 尝试从 output file 获取
@@ -775,11 +778,14 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     "operator_logs": operator_logs
                 })
 
+                operators_detail[op_key]["available_columns"] = available_columns
+
                 raise DataFlowEngineError(
                     f"执行Operator失败: {op_name}",
                     context={
                         "operator": op_name,
                         "operator_index": op_index,
+                        "node_id": node_id,
                         "total_operators": len(run_op),
                         "run_params": {k: str(v)[:50] for k, v in run_params.items() if k != "storage"},
                         "available_columns": available_columns,
@@ -816,14 +822,14 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
              # Find matching key in operators_detail or iterate
             target_key = None
             for k, v in operators_detail.items():
-                if v["name"] == error_op_name:
+                if v["name"] == error_op_name and (e.context.get("operator_index") is None or v.get("index") == e.context["operator_index"]):
                     target_key = k
                     break
             
             if target_key:
                 add_log("run", f"[{completed_at}] ERROR: {e.message}", target_key)
                 operators_detail[target_key]["status"] = "failed"
-                operators_detail[target_key]["error"] = e.message
+                operators_detail[target_key]["error"] = str(e.original_error) if e.original_error else e.message
         
         logs.append(error_log)
         

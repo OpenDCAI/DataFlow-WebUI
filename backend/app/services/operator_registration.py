@@ -19,6 +19,10 @@ from __future__ import annotations
 
 import ast
 import importlib
+import hashlib
+import json
+import tempfile
+from threading import RLock
 import os
 import re
 from typing import Any, Dict, List, Optional, Tuple
@@ -33,6 +37,9 @@ EXTENSIONS_ROOT = os.path.normpath(
         "dataflow_extensions",
     )
 )
+
+REGISTRATION_LOCK = RLock()
+MANIFEST_NAME = ".registered_operators.json"
 
 DEFAULT_PACKAGE = "user_ops"
 _SAFE_MODULE_SEGMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -232,30 +239,79 @@ def hot_reload_operator(module_name: str, class_name: str, target_file_path: str
 
     from dataflow.utils.registry import OPERATOR_REGISTRY  # type: ignore[import]
 
-    # Remove old class from registry first
-    OPERATOR_REGISTRY._obj_map.pop(class_name, None)
-
-    # Clear stale bytecode cache so the file is actually re-read
+    # Import parents so relative imports work for newly created packages.
+    importlib.import_module(module_name.rpartition(".")[0])
+    previous_objects = dict(OPERATOR_REGISTRY._obj_map)
+    previous_module = sys.modules.get(module_name)
     try:
+        # A module may contain several operators; reload all of them together.
+        for name, cls in list(OPERATOR_REGISTRY._obj_map.items()):
+            if getattr(cls, "__module__", None) == module_name:
+                OPERATOR_REGISTRY._obj_map.pop(name)
         cache_file = importlib.util.cache_from_source(str(target_file_path))
         if os.path.exists(cache_file):
             os.remove(cache_file)
-    except Exception as e:
-        logger.warning(f"Could not remove bytecode cache: {e}")
+        spec = importlib.util.spec_from_file_location(module_name, str(target_file_path))
+        if spec is None or spec.loader is None:
+            raise OperatorRegistrationError(f"Could not load module spec from {target_file_path}")
+        new_module = importlib.util.module_from_spec(spec)
+        sys.modules[module_name] = new_module
+        spec.loader.exec_module(new_module)
+        registered = OPERATOR_REGISTRY._obj_map.get(class_name)
+        if registered is None or registered is not getattr(new_module, class_name, None):
+            raise OperatorRegistrationError(f"Operator {class_name} was not registered by {module_name}")
+        with open(target_file_path, "rb") as source:
+            new_module.__dataflow_source_digest__ = hashlib.sha256(source.read()).hexdigest()
+    except Exception:
+        OPERATOR_REGISTRY._obj_map.clear()
+        OPERATOR_REGISTRY._obj_map.update(previous_objects)
+        if previous_module is None:
+            sys.modules.pop(module_name, None)
+        else:
+            sys.modules[module_name] = previous_module
+        raise
 
-    # Force a fresh load from the file
-    spec = importlib.util.spec_from_file_location(module_name, str(target_file_path))
-    if spec is None or spec.loader is None:
-        raise OperatorRegistrationError(f"Could not load module spec from {target_file_path}")
 
-    new_module = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = new_module
-    spec.loader.exec_module(new_module)
+def _write_operator_source(target: str, source: str) -> None:
+    # A Ray worker must see either the old complete source or the new one.
+    fd, temporary = tempfile.mkstemp(dir=os.path.dirname(target), prefix=".operator-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as output:
+            output.write(source)
+        os.replace(temporary, target)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
 
-    _invalidates_ops_cache()
+
+def _persist_registration(module_name: str, name: str, target: str) -> None:
+    """Atomically persist modules loaded at startup and before each Ray task."""
+    manifest_path = os.path.join(EXTENSIONS_ROOT, MANIFEST_NAME)
+    manifest = {}
+    if os.path.exists(manifest_path):
+        with open(manifest_path, encoding="utf-8") as source:
+            manifest = json.load(source)
+    manifest[module_name] = {"name": name, "path": os.path.relpath(target, EXTENSIONS_ROOT)}
+    fd, temporary = tempfile.mkstemp(dir=EXTENSIONS_ROOT, prefix=".operators-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as output:
+            json.dump(manifest, output, indent=2)
+        os.replace(temporary, manifest_path)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
 
 
 def register_operator(
+    name: str, code: str, extension_package: Optional[str] = None,
+    module_path: Optional[str] = None, overwrite: bool = False,
+) -> Dict[str, Any]:
+    # FastAPI dispatches sync requests concurrently; serialize writes and imports.
+    with REGISTRATION_LOCK:
+        return _register_operator(name, code, extension_package, module_path, overwrite)
+
+
+def _register_operator(
     name: str,
     code: str,
     extension_package: Optional[str] = None,
@@ -278,19 +334,24 @@ def register_operator(
 
     validate_operator_source(code, name)
 
+    from dataflow.utils.registry import OPERATOR_REGISTRY
+    import sys
+    module_name = f"{package}." + module_rel.replace("/", ".")
+    existing = OPERATOR_REGISTRY.get_obj_map().get(name)
+    if existing is not None and getattr(existing, "__module__", None) != module_name:
+        raise OperatorRegistrationError(f"算子名 {name!r} 已由其他模块注册，请使用新的类名。")
+    previous_objects = dict(OPERATOR_REGISTRY.get_obj_map())
+    previous_module = sys.modules.get(module_name)
+
     # Keep the previous file so a failed import can be rolled back instead of
     # leaving an orphan that makes the next non-overwrite call fail.
     previous_source: Optional[str] = None
     if os.path.exists(target):
-        try:
-            with open(target, "r", encoding="utf-8") as f:
-                previous_source = f.read()
-        except OSError:
-            previous_source = None
+        with open(target, "r", encoding="utf-8") as f:
+            previous_source = f.read()
 
     _ensure_package_files(package, module_rel, EXTENSIONS_ROOT)
-    with open(target, "w", encoding="utf-8") as f:
-        f.write(code.rstrip() + "\n")
+    _write_operator_source(target, code.rstrip() + "\n")
 
     module_name = f"{package}." + module_rel.replace("/", ".")
 
@@ -300,14 +361,20 @@ def register_operator(
 
     try:
         hot_reload_operator(module_name, name, target)
+        _persist_registration(module_name, name, target)
     except Exception:
+        OPERATOR_REGISTRY._obj_map.clear()
+        OPERATOR_REGISTRY._obj_map.update(previous_objects)
+        if previous_module is None:
+            sys.modules.pop(module_name, None)
+        else:
+            sys.modules[module_name] = previous_module
         # Roll back the file so a failed import does not leave an orphan.
         try:
             if previous_source is None:
                 os.remove(target)
             else:
-                with open(target, "w", encoding="utf-8") as f:
-                    f.write(previous_source)
+                _write_operator_source(target, previous_source)
         except OSError as exc:
             logger.error(f"Could not roll back {target} after failed import: {exc}")
         raise

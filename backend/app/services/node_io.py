@@ -117,10 +117,13 @@ def materialize_merge(
         # Bug 2 fix: duplicate keys silently overwrite earlier rows in the index.
         if len({r.get(actual_key) for r in branches[0]}) < len(branches[0]):
             logs.append(
-                f"[MERGE] WARN duplicate merge key values found in primary branch; some rows will be dropped"
+                f"[MERGE] WARN duplicate merge key values found in primary branch; preserving all primary rows"
             )
         # Build index from first branch
-        index: Dict[Any, Dict[str, Any]] = {r.get(actual_key): dict(r) for r in branches[0]}
+        merged = [dict(row) for row in branches[0]]
+        index: Dict[Any, List[Dict[str, Any]]] = {}
+        for row in merged:
+            index.setdefault(row.get(actual_key), []).append(row)
         # Bug 3 fix: a column collides if it was already contributed by *any* earlier
         # branch, not only branch 0. Decide per branch (not per row) so a genuinely
         # new column keeps its name for every row.
@@ -146,8 +149,8 @@ def materialize_merge(
                 for col, value in record.items():
                     if col == actual_key:
                         continue
-                    index[key_val][dest_by_col.get(col, col)] = value
-        merged = list(index.values())
+                    for primary_row in index[key_val]:
+                        primary_row[dest_by_col.get(col, col)] = value
     else:
         # Row-order alignment
         lengths = [len(b) for b in branches]

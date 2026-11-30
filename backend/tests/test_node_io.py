@@ -135,3 +135,14 @@ def test_node_output_file_layout(tmp_path):
     assert node_output_file(cache_root, task_id, node_id).startswith(
         node_cache_dir(cache_root, task_id, node_id)
     )
+
+
+def test_merge_preserves_duplicate_primary_keys_and_row_order(tmp_path):
+    a = _write(str(tmp_path / "a.jsonl"), [
+        {"id": 1, "text": "first"}, {"id": 2, "text": "second"}, {"id": 1, "text": "third"},
+    ])
+    b = _write(str(tmp_path / "b.jsonl"), [{"id": 1, "caption": "shared"}, {"id": 2, "caption": "other"}])
+    records, logs = materialize_merge([a, b], ["a", "b"], str(tmp_path / "out.jsonl"), merge_key="id")
+    assert [r["text"] for r in records] == ["first", "second", "third"]
+    assert [r["caption"] for r in records] == ["shared", "other", "shared"]
+    assert any("duplicate merge key" in line for line in logs)

@@ -48,3 +48,7 @@ AGENTS.md
 # .mcp.json and .cursor/mcp.json are tracked. Codex MCP config is never written
 # here — Codex only reads ~/.codex/config.toml. (.codex/skills/ IS written, and
 # is ignored above as generated output.)
+
+# Runtime registry of API-created operators
+backend/dataflow_extensions/.registered_operators.json
+backend/dataflow_extensions/.operators-*.json

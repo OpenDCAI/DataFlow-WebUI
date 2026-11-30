@@ -155,3 +155,18 @@ After execution:
 - `operators_detail` carries `node_id`, `output_file`, `input_count`, and `conversion_rate` for each node.
 
 Run `backend/tests/test_mm_stubs_e2e.py` to reproduce this end-to-end (requires `open-dataflow` installed; the test is skipped automatically if the package is absent).
+
+
+## Operators registered through MCP
+
+`register_operator` persists a module manifest at
+`backend/dataflow_extensions/.registered_operators.json`. Keep that file together
+with the generated Python packages when moving a deployment. The shared extension
+loader reads it on application startup and before each Ray task. Reused workers
+compare source hashes and reload changed modules before execution. Ray workers
+must share the backend extension directory with the API process.
+
+A failed import restores the previous source, module and operator registry.
+An operator name owned by another module is rejected, including when overwrite
+is requested; choose a new class name. API-created extension modules use the same
+`<package>/<category>/<module>.py` convention as the built-in multimodal stubs.

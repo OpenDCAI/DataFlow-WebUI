@@ -79,7 +79,9 @@ def test_mm_stubs_have_bilingual_desc():
         assert en and "Stub" in en, f"{name}.get_desc('en') missing or no Stub marker"
 
 
-def test_fanout_merge_imagegen_e2e(tmp_path, monkeypatch):
+@pytest.mark.parametrize("executor", ["sync", "worker"])
+@pytest.mark.parametrize("case", ["normal", "shuffled", "merge_failure", "root_failure", "repeated_failure"])
+def test_fanout_merge_imagegen_e2e(tmp_path, monkeypatch, executor, case):
     """Fan-out (cap, asr) → merge → gen pipeline runs end-to-end via DataFlowEngine."""
     import dataflow as _df  # noqa: F401 ensure importable
 
@@ -159,10 +161,56 @@ def test_fanout_merge_imagegen_e2e(tmp_path, monkeypatch):
             ],
         }
 
-        result = engine.run(
-            pipeline_config=pipeline_config,
-            task_id=task_id,
-        )
+        failure_node = {"merge_failure": "gen", "root_failure": "cap", "repeated_failure": "gen_fail"}.get(case)
+        if case == "repeated_failure":
+            import copy
+            extra = copy.deepcopy(pipeline_config["operators"][-1])
+            extra["id"] = "gen_fail"
+            pipeline_config["operators"].append(extra)
+            pipeline_config["edges"].append({"source": "gen", "target": "gen_fail"})
+        if case == "shuffled":
+            pipeline_config["operators"].reverse()
+        if failure_node:
+            from dataflow.utils.registry import OPERATOR_REGISTRY
+            name = "ImageCaptionStub" if failure_node == "cap" else "ImageGenStub"
+            cls = OPERATOR_REGISTRY.get(name)
+            original_run = cls.run
+            from functools import wraps
+            @wraps(original_run)
+            def fail_selected_node(self, storage, **kwargs):
+                if os.path.basename(storage.cache_path) == failure_node:
+                    raise RuntimeError("review runtime failure")
+                return original_run(self, storage, **kwargs)
+            monkeypatch.setattr(cls, "run", fail_selected_node)
+        caller_cwd = os.getcwd()
+        if executor == "sync":
+            result = engine.run(pipeline_config=pipeline_config, task_id=task_id)
+        else:
+            from app.services.ray_pipeline_executor import dataflow_pipeline_execute
+            runtime = {"storage": {
+                "first_entry_file_name": str(ds_file), "cache_path": str(task_dir),
+                "file_name_prefix": "dataflow_cache_step", "cache_type": "jsonl",
+            }}
+            result = dataflow_pipeline_execute(pipeline_config, runtime, task_id, execution_path=None)
+        assert os.getcwd() == caller_cwd
+        if failure_node:
+            assert result["status"] == "failed", result
+            entries = result["output"]["operators_detail"]
+            failed = [v for v in entries.values() if v["status"] == "failed"]
+            assert len(failed) == 1
+            assert failed[0]["node_id"] == failure_node
+            assert os.path.isfile(failed[0]["input_file"])
+            task_reg._write({"tasks": {task_id: {**result, "pipeline_config": pipeline_config}}})
+            from app.api.v1.endpoints.tasks import get_execution_error_detail
+            diagnosis = get_execution_error_detail(task_id, input_sample_limit=3).data["failed_operator"]
+            assert diagnosis["node_id"] == failure_node
+            assert diagnosis["index"] == failed[0]["index"]
+            assert diagnosis["error"] == "review runtime failure"
+            assert len(diagnosis["input_sample"]) == 3
+            if failure_node in ("gen", "gen_fail"):
+                assert "caption" in diagnosis["input_sample"][0]
+                assert "transcript" in diagnosis["input_sample"][0]
+            return
     finally:
         container.dataset_registry = original_ds_reg
         container.task_registry = original_task_reg

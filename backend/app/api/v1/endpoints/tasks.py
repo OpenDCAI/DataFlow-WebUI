@@ -57,7 +57,7 @@ def get_execution_status(task_id: str):
         raise HTTPException(500, f"Failed to get task status: {str(e)}")
 
 @router.get("/execution/{task_id}/error_detail", response_model=ApiResponse[Dict], operation_id="get_execution_error_detail", summary="查询失败任务的详细错误信息，供 Agent 分析原因并修复 pipeline")
-def get_execution_error_detail(task_id: str, input_sample_limit: int = 3):
+def get_execution_error_detail(task_id: str, input_sample_limit: int = Query(default=3, ge=0, le=20)):
     """
     获取失败任务的诊断信息，供 Agent 自愈流程使用。
 
@@ -108,9 +108,11 @@ def get_execution_error_detail(task_id: str, input_sample_limit: int = 3):
                         break
 
             available_columns = (failed_op_info or {}).get("available_columns") or error_context.get("available_columns", [])
-            node_id = (failed_op_info or {}).get("node_id") or error_context.get("operator")
+            node_id = (failed_op_info or {}).get("node_id") or error_context.get("node_id")
             op_name = (failed_op_info or {}).get("name") or error_context.get("operator")
-            op_index = (failed_op_info or {}).get("index") or error_context.get("operator_index")
+            op_index = (failed_op_info or {}).get("index")
+            if op_index is None:
+                op_index = error_context.get("operator_index")
 
             # Try to read a small sample from the failing operator's input file.
             input_sample = []
@@ -119,13 +121,11 @@ def get_execution_error_detail(task_id: str, input_sample_limit: int = 3):
                 # Fall back to trying to find it via task_outputs
                 from app.core.config import settings
                 from app.services.task_outputs import resolve_output_file
-                _, _, prev_info = resolve_output_file(
+                input_file, _, _ = resolve_output_file(
                     settings.CACHE_DIR, task_id, output,
                     step=max((op_index or 1) - 1, 0) if op_index else None,
                     fallback_to_input=True,
                 )
-                if prev_info:
-                    input_file = prev_info.get("output_file")
             if input_file and os.path.exists(input_file):
                 import json as _json
                 try:
