@@ -82,6 +82,25 @@ harness 的 DAG 编排：多分支、merge、逐节点存储、节点级媒体�
 上面各模态的算子都可以在画布中串并联。需求表中举例的“视频转文本 → 摘要 → 生图”
 链路受 5.1.5.2 的视频缺口影响，暂时无法搭建。
 
+## 真实 API 跑通情况（2026-12-02）
+
+用一个 OpenAI 兼容网关（`gpt-image-2`、`doubao-seedance-2-5`、`gpt-4o-mini-transcribe`、
+`zcloud-voice-mini-tts`、`gpt-5.4-mini` / `gemini-3.5-flash` VLM）逐条跑 harness DAG：
+
+| 链路 | 结果 | 备注 |
+|---|---|---|
+| 文生图 → 产物过滤 → 图文一致性评估 / VQA 描述 | 通过（sync 与 worker 两种执行器） | 空 prompt 行被产物过滤剔除，空输入节点现在记为 skipped |
+| 图注 → 检索清洗 → 图文/图搜文 Recall@K | 通过 | 人工混入的 2 条错配对被剔除；小样本，指标只证明链路正确 |
+| 文本 → TTS → 音频元数据 → ASR → 中译英 | 通过 | |
+| 录音 → 预处理 → 切分 → ASR → 记录级翻译 → 顺滑 | 通过 | 使用 webrtc VAD；silero 未安装 |
+| 中文视觉 CoT 四步 | 见运行记录 | 需要 VLM serving；聊天模型会因缺少 `generate_from_conversations` 报错，校验器现在会提示 |
+| 文生视频 → 产物过滤 | 通过 | seedance 异步提交 + 轮询 |
+
+模型选择：网关上 `gpt-image-2` 可用，`gpt-image-2.5` / `qwen-image-3-pro` /
+`seedream-v5-pro` 返回 502。网关不提供 embedding 模型，检索链路用本地
+`clip-vit-large-patch14` 起一个 jina 协议的 `/v1/embeddings` 服务验证；正式部署需接入
+真正的多模态 embedding 服务（jina / dashscope / vllm 协议均已支持）。
+
 ## 接入时做的工程改动（摘要）
 
 - serving：按参数名（`*_serving` / `*_servings`）或类型注解识别；构造任意已注册的
