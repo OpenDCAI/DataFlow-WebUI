@@ -775,6 +775,12 @@ class DataFlowEngine:
                         add_log("run", _ml, op_key)
                         logger.info(_ml)
                     operators_detail[op_key]["input_file"] = _input_file
+                    from app.services.node_io import count_jsonl_rows, skip_empty_input
+                    if skip_empty_input(_input_file, _settings.CACHE_DIR, task_id, _node_id, operators_detail[op_key]):
+                        _done_outputs[_node_id] = operators_detail[op_key]["output_file"]
+                        add_log("run", f"Skipping {op_name}: input has 0 rows (filtered out upstream)", op_key)
+                        logger.info(f"Skipping {op_name} ({_node_id}): empty input")
+                        continue
                     _node_storage = build_node_storage(_input_file, _settings.CACHE_DIR, task_id, _node_id, type(operator).__module__)
                     run_params["storage"] = _node_storage.step()
                     add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
@@ -836,7 +842,7 @@ class DataFlowEngine:
                          if f_path and os.path.exists(f_path):
                              try:
                                  with open(f_path, 'r', encoding='utf-8') as f:
-                                     sample_count = sum(1 for _ in f)
+                                     sample_count = sum(1 for _line in f if _line.strip())
                              except Exception as e:
                                  logger.warning(f"Failed to count lines in {f_path}: {e}")
                                  add_log("run", f"WARN: Failed to read output file: {e}", op_key)
@@ -846,7 +852,7 @@ class DataFlowEngine:
                     try:
                         operators_detail[op_key]["output_file"] = node_output_file(_settings.CACHE_DIR, task_id, _node_id)
                         _done_outputs[_node_id] = operators_detail[op_key]["output_file"]
-                        _input_count = sum(1 for _ in open(_input_file, encoding='utf-8')) if os.path.exists(_input_file) else 0
+                        _input_count = count_jsonl_rows(_input_file)
                         operators_detail[op_key]["input_count"] = _input_count
                         if _input_count:
                             operators_detail[op_key]["conversion_rate"] = round(sample_count / _input_count, 4)

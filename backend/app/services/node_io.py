@@ -40,6 +40,39 @@ def node_cache_dir(cache_root: str, task_id: str, node_id: str) -> str:
     return os.path.join(cache_root, f"{task_id}_output", "nodes", node_id)
 
 
+def count_jsonl_rows(path: str) -> int:
+    """Number of non-blank lines; DataFlow writes a lone newline for 0 rows."""
+    if not path or not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as handle:
+        return sum(1 for line in handle if line.strip())
+
+
+def skip_empty_input(
+    input_file: str, cache_root: str, task_id: str, node_id: str, detail: Dict[str, Any]
+) -> bool:
+    """Mark a node skipped when its input has no rows.
+
+    Writes an empty output file so downstream nodes see 0 rows and skip too
+    (operators commonly fail on an empty frame, e.g. "missing required
+    columns").  Returns True when the node must not run.
+    """
+    if count_jsonl_rows(input_file) > 0:
+        return False
+    output = node_output_file(cache_root, task_id, node_id)
+    os.makedirs(os.path.dirname(output), exist_ok=True)
+    open(output, "w", encoding="utf-8").close()
+    detail.update(
+        status="skipped",
+        skip_reason="empty input: an upstream node produced 0 rows",
+        node_id=node_id,
+        input_count=0,
+        sample_count=0,
+        output_file=output,
+    )
+    return True
+
+
 def node_output_file(cache_root: str, task_id: str, node_id: str) -> str:
     """Absolute path where the node's operator will write its output.
 
