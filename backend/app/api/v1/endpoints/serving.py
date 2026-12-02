@@ -15,7 +15,11 @@ from app.schemas.serving import (
     ServingTestSchema,
     ServingUpdateSchema
 )
-from app.services.serving_registry import SERVING_CLS_REGISTRY
+from app.services.serving_registry import (
+    CHAT_SERVING_CLASSES,
+    make_serving_resolver,
+    takes_api_key,
+)
 
 router = APIRouter(tags=["serving"])
 
@@ -24,6 +28,24 @@ def _mask_key(key: str) -> str:
     if not key or len(key) <= 8:
         return "****"
     return key[:3] + "****" + key[-4:]
+
+
+def _present_params(cls_name: str, params: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Hide the env-var name and mask the key for classes that take an API key."""
+    if not takes_api_key(cls_name):
+        return params
+    rest = [p for p in params if p['name'] != 'key_name_of_api_key']
+    for p in rest:
+        if p['name'] == 'api_key':
+            raw = p.get('value') or p.get('default_value') or ''
+            p['value'] = _mask_key(str(raw))
+            p['masked'] = True
+    api_key_p = next((p for p in rest if p['name'] == 'api_key'), None)
+    if api_key_p:
+        rest.remove(api_key_p)
+        idx = next((i for i, p in enumerate(rest) if p['name'] == 'model_name'), len(rest))
+        rest.insert(idx, api_key_p)
+    return rest
 
 @router.get(
     "/",
@@ -40,22 +62,7 @@ def list_serving_instances():
             for k, v in serving_list.items():
                 v_copy = copy.deepcopy(v)
                 v_copy['id'] = k
-                if v_copy.get('cls_name') == 'APILLMServing_request':
-                    v_copy['params'] = [p for p in v_copy.get('params', []) if p['name'] != 'key_name_of_api_key']
-                    api_key_p = None
-                    rest = []
-                    for p in v_copy['params']:
-                        if p['name'] == 'api_key':
-                            raw = p.get('value') or p.get('default_value') or ''
-                            p['value'] = _mask_key(str(raw))
-                            p['masked'] = True
-                            api_key_p = p
-                        else:
-                            rest.append(p)
-                    if api_key_p:
-                        idx = next((i for i, p in enumerate(rest) if p['name'] == 'model_name'), len(rest))
-                        rest.insert(idx, api_key_p)
-                    v_copy['params'] = rest
+                v_copy['params'] = _present_params(v_copy.get('cls_name'), v_copy.get('params', []))
                 for p in v_copy.get('params', []):
                     if 'value' not in p or p['value'] is None:
                         p['value'] = p.get('default_value')
@@ -85,13 +92,20 @@ def list_serving_classes():
     """
     try:
         classes_info = copy.deepcopy(container.serving_registry.get_serving_classes())
-        api_llm_info = [x for x in classes_info if x['cls_name'] == 'APILLMServing_request']
-        for item in api_llm_info:
+        for item in classes_info:
+            if not takes_api_key(item['cls_name']):
+                continue
             item['params'] = [p for p in item['params'] if p['name'] != 'key_name_of_api_key']
-            api_key_param = {"name": "api_key", "type": "str", "default_value": "", "required": True}
+            # Only the chat serving historically required a key; speech/embedding
+            # endpoints are often self-hosted and keyless, and fall back to the
+            # class's default env var when no key is stored.
+            api_key_param = {
+                "name": "api_key", "type": "str", "default_value": "",
+                "required": item['cls_name'] == 'APILLMServing_request',
+            }
             idx = next((i for i, p in enumerate(item['params']) if p['name'] == 'model_name'), len(item['params']))
             item['params'].insert(idx, api_key_param)
-        return ok(api_llm_info)
+        return ok(classes_info)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -113,14 +127,7 @@ def get_serving_detail(id: str):
             raise HTTPException(status_code=404, detail=f"Serving instance with id {id} not found")
         
         resp_data = copy.deepcopy(serving_data)
-        if resp_data.get('cls_name') == 'APILLMServing_request':
-            resp_data['params'] = [p for p in resp_data.get('params', []) if p['name'] != 'key_name_of_api_key']
-            for p in resp_data['params']:
-                if p['name'] == 'api_key':
-                    raw = p.get('value') or p.get('default_value') or ''
-                    p['value'] = _mask_key(str(raw))
-                    p['masked'] = True
-            
+        resp_data['params'] = _present_params(resp_data.get('cls_name'), resp_data.get('params', []))
         return ok(resp_data)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -247,46 +254,24 @@ def test_serving_instance(id: str, body: ServingTestSchema):
     try:
         prompt: str = body.prompt or "Hello, which model are you?"
         serving_info = container.serving_registry._get(id)
-        params_dict = {}
-        
-        ## This part of code is only for APILLMServing_request
-        if serving_info['cls_name'] == 'APILLMServing_request':
-            api_key_val = None
-            key_name_var = f"DF_API_KEY_{id}"
-            
-            # First pass: find values
-            for params in serving_info['params']:
-                # Check 'value' first, then fallback to 'default_value'
-                current_val = params.get('value') if params.get('value') is not None else params.get('default_value')
-                
-                if params['name'] == 'api_key':
-                    api_key_val = current_val
-                elif params['name'] == 'key_name_of_api_key':
-                    key_name_var = current_val
-            
-            # Set env var if api_key is provided
-            if api_key_val:
-                os.environ[key_name_var] = api_key_val
-                
-            # Build params dict for init
-            for params in serving_info['params']:
-                if params['name'] != 'api_key':
-                    params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-        else:
-            for params in serving_info['params']:
-                 params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-
-        serving_instance = SERVING_CLS_REGISTRY[serving_info['cls_name']](**params_dict)
-        responses = serving_instance.generate_from_input([prompt])
-        if not serving_instance:
+        if not serving_info:
             raise HTTPException(status_code=404, detail=f"Serving instance with id {id} not found")
+        serving_instance = make_serving_resolver(container.serving_registry._get).instance(id)
+        if serving_info['cls_name'] in CHAT_SERVING_CLASSES:
+            response_text = serving_instance.generate_from_input([prompt])[0]
+        else:
+            # Speech/embedding servings take audio paths or structured inputs, not
+            # a chat prompt; a successful build confirms the config is loadable.
+            response_text = f"{serving_info['cls_name']} instance created; no live probe for this class."
         response = {
             'id': id,
             'name': serving_info['name'],
             'cls_name': serving_info['cls_name'],
-            'response': responses[0]
+            'response': response_text
         }
         return ok(response)
+    except HTTPException:
+        raise
     except Exception as e:
         print(e)
         raise HTTPException(status_code=500, detail=str(e))

@@ -41,8 +41,18 @@ def _build_operator_agent_tips(op: Dict[str, Any]) -> tuple[list[str], str | Non
     tips: list[str] = [
         "先确认这个算子是否真的属于你当前已选 category，再决定是否继续保留它。",
     ]
-    if any(name in init_params for name in ("llm_serving", "embedding_serving")):
-        tips.append("这是依赖 serving 的算子；先调用 list_serving，填真实 id，不要留空也不要写占位符。")
+    serving_params = [
+        item for item in parameter.get("init", [])
+        if item.get("serving") or item.get("name") in ("llm_serving", "embedding_serving")
+    ]
+    if serving_params:
+        names = ", ".join(item["name"] for item in serving_params)
+        tips.append(
+            f"这是依赖 serving 的算子（{names}）；先调用 list_serving，按 cls_name 选对类型"
+            "（如 vlm_serving 选 APIVLMServing_openai、tts_serving 选 APITTSServing），填真实 id，不要留空也不要写占位符。"
+        )
+        if any((item.get("serving") or {}).get("multi") for item in serving_params):
+            tips.append("名字以 _servings 结尾的参数接受 serving id 列表，例如 [\"id1\", \"id2\"]。")
     if "prompt_template" in init_params:
         tips.append("如果需要 prompt_template，只能传类名字符串或包含 cls_name 的结构化对象；优先直接用 system_prompt。")
     if any(name in init_params for name in ("process_fn", "filter_rules")):

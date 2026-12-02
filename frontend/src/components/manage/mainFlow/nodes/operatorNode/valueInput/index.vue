@@ -99,7 +99,14 @@ export default {
         ...mapState(useAppConfig, ['local']),
         ...mapState(useDataflow, ['servingList', 'currentServing', 'dataManagerList', 'jsonSchemaList']),
         computedUIType() {
-            if (this.itemObj.name === 'llm_serving' || this.itemObj.name === 'embedding_serving') {
+            // Backend marks serving-typed init params (vlm_serving, tts_serving,
+            // teacher_servings, ...) with `serving`; names are a fallback for old caches.
+            const name = this.itemObj.name || ''
+            const multi = this.itemObj.serving ? this.itemObj.serving.multi : /_servings$/.test(name)
+            if (multi) {
+                return 'text'  // list of serving ids, e.g. ["id1", "id2"]
+            }
+            if (this.itemObj.serving || name === 'serving' || /_serving$/.test(name)) {
                 return 'llm_serving'
             }
             if (this.itemObj.name === 'database_manager') {
@@ -136,7 +143,10 @@ export default {
         computedServingItem(item) {
             let selectedItem = this.servingList.find((it) => it.key === item.value)
             if (selectedItem) return selectedItem
-            if (this.currentServing) {
+            // Only auto-fill required servings; optional ones (e.g. retry_serving)
+            // stay empty so the operator keeps its own default.
+            const optional = item.serving && item.serving.required === false
+            if (this.currentServing && !optional) {
                 item.value = this.currentServing.key
                 return this.currentServing
             }

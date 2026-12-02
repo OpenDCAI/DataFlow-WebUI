@@ -122,6 +122,14 @@ def _gather_single_operator(
     # 4) Command parameters
     init_params = _get_method_params(getattr(cls, "__init__", None), skip_first_self=True)
     run_params = _get_method_params(getattr(cls, "run", None), skip_first_self=True)
+    # Mark serving-typed init params so the UI renders a serving picker and the
+    # validator / agent know to expect serving ids (a list for *_servings).
+    from app.services.serving_params import serving_param_specs
+    serving_specs = serving_param_specs(getattr(cls, "__init__", None))
+    for item in init_params:
+        spec = serving_specs.get(item["name"])
+        if spec:
+            item["serving"] = {"multi": spec.multi, "required": spec.required}
 
     info = {
         "node": node_index,
@@ -145,6 +153,29 @@ def _gather_single_operator(
 
 # --- 3. Public service class ---
 
+def _load_all_operators(registry) -> None:
+    """Import every operator; one broken module must not hide the rest.
+
+    Newer DataFlow versions skip failing classes themselves, but older ones
+    raise from ``_get_all`` on the first import error (e.g. an operator whose
+    optional dependency is missing).  Fall back to per-class imports then.
+    """
+    if hasattr(registry, "_init_loaders"):
+        registry._init_loaders()
+    if not hasattr(registry, "_get_all"):
+        return
+    try:
+        registry._get_all()
+    except Exception as e:
+        log.warning(f"Bulk operator import failed ({e}); importing operators one by one")
+        for loader in getattr(registry, "loader_map", {}).values():
+            for cls_name in getattr(loader, "__all__", []):
+                try:
+                    getattr(loader, cls_name)
+                except Exception as err:
+                    log.warning(f"Skipping operator {cls_name}: {err}")
+
+
 class OperatorRegistry:
     """
     Encapsulates all operator-related business logic,
@@ -153,23 +184,17 @@ class OperatorRegistry:
     def __init__(self):
         self._op_registry = OPERATOR_REGISTRY
         self._prompt_registry = PROMPT_REGISTRY
-        
+
         log.info("Initializing OperatorRegistry, loading all operators...")
-        if hasattr(self._op_registry, "_init_loaders"):
-            self._op_registry._init_loaders()
-        if hasattr(self._op_registry, "_get_all"):
-            self._op_registry._get_all()
-        
+        _load_all_operators(self._op_registry)
+
         self.op_obj_map = self._op_registry.get_obj_map()
         self.op_to_type = self._op_registry.get_type_of_objects()
         log.info(f"Loaded {len(self.op_obj_map)} operators.")
 
 
     def refresh(self):
-        if hasattr(self._op_registry, "_init_loaders"):
-            self._op_registry._init_loaders()
-        if hasattr(self._op_registry, "_get_all"):
-            self._op_registry._get_all()
+        _load_all_operators(self._op_registry)
         self.op_obj_map = self._op_registry.get_obj_map()
         self.op_to_type = self._op_registry.get_type_of_objects()
         return {"num_ops": len(self.op_obj_map)}

@@ -178,74 +178,23 @@ class DataFlowEngine:
     def __init__(self):
         self.execution_map : Dict[str, ExecutionStatus] = {}
         
-    def init_serving_instance(self, serving_id: Any, is_embedding: bool = False) -> APILLMServing_request:
-        """初始化 Serving 实例"""
+    def init_serving_instance(self, serving_id: Any, is_embedding: bool = False) -> Any:
+        """Build one serving from the registry (any class in SERVING_CLS_REGISTRY)."""
+        from app.services.serving_params import ServingParamSpec
+        from app.services.serving_registry import make_serving_resolver
+
         try:
-            params_dict = {}
-            if serving_id is None:
-                if settings.DEFAULT_SERVING_FILLING:
-                    # Get The first serving in SERVING_REGISTRY
-                    all_servings = container.serving_registry._get_all()
-                    if not all_servings:
-                        raise DataFlowEngineError(
-                            f"No available Serving configuration",
-                            context={"serving_id": serving_id}
-                        )
-                    # Get the first serving ID from the dictionary
-                    if is_embedding:
-                        first_serving_id = list(all_servings.keys())[1]
-                    else:
-                        first_serving_id = next(iter(all_servings))
-                    serving_info = container.serving_registry._get(first_serving_id)
-                    logger.info(f"Using default serving: {first_serving_id}", serving_info)
-                else:
-                    raise DataFlowEngineError(
-                        f"Serving configuration not found",
-                        context={"serving_id": serving_id}
-                    )
-            else:
-                serving_info = container.serving_registry._get(serving_id)
-            
-            ## This part of code is only for APILLMServing_request
-            if serving_info['cls_name'] == 'APILLMServing_request':
-                api_key_val = None
-                # Use the serving_id from serving_info (set by _get method)
-                actual_serving_id = serving_info.get('id', serving_id)
-                key_name_var = f"DF_API_KEY_{actual_serving_id}"
-                
-                # First pass: find values
-                for params in serving_info['params']:
-                    # Check 'value' first, then fallback to 'default_value'
-                    current_val = params.get('value') if params.get('value') is not None else params.get('default_value')
-                    
-                    if params['name'] == 'api_key':
-                        api_key_val = current_val
-                    elif params['name'] == 'key_name_of_api_key':
-                        key_name_var = current_val
-                        params['value'] = key_name_var
-                    
-                # Build params dict for init
-                for params in serving_info['params']:
-                    if params['name'] != 'api_key':
-                        params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-                
-                logger.info(f"Initializing serving with params: {params_dict}")
-                os.environ[key_name_var] = api_key_val
-                logger.info(f"Environment variable {key_name_var} set to {api_key_val}")
-                serving_instance = SERVING_CLS_REGISTRY[serving_info['cls_name']](**params_dict)
-                
-            return serving_instance
-            
-        except DataFlowEngineError:
-            raise
+            resolver = make_serving_resolver(
+                container.serving_registry._get,
+                container.serving_registry._get_all,
+                default_filling=settings.DEFAULT_SERVING_FILLING,
+            )
+            name = "embedding_serving" if is_embedding else "llm_serving"
+            return resolver.resolve(ServingParamSpec(name, multi=False, required=True), serving_id)
         except Exception as e:
             raise DataFlowEngineError(
                 f"Failed to initialize Serving instance",
-                context={
-                    "serving_id": serving_id,
-                    "serving_info": serving_info if 'serving_info' in locals() else None,
-                    "params_dict": params_dict if 'params_dict' in locals() else None
-                },
+                context={"serving_id": serving_id},
                 original_error=e
             )
 
@@ -332,68 +281,66 @@ class DataFlowEngine:
             )
             
         operators = pipeline_config.get("operators", [])
+        from app.services.serving_params import collect_serving_ids, iter_serving_params
+        from app.services.serving_registry import pick_default_serving_id
+
+        dataflow_runtime["serving_defaults"] = {}
+        registry = container.serving_registry
 
         for op_idx, op in enumerate(operators):
             op_name = op.get("name", f"Operator_{op_idx}")
-            logger.info(f"[{op_idx+1}/{len(operators)}] Initializing operator: {op_name}")                
-                # 处理 init 参数
-            for param in op.get("params", {}).get("init", []):
+            logger.info(f"[{op_idx+1}/{len(operators)}] Initializing operator: {op_name}")
+            init_entries = op.get("params", {}).get("init", [])
+            op_cls = OPERATOR_REGISTRY.get(extract_class_name(op_name))
+
+            # Serving-typed params (llm_serving, vlm_serving, teacher_servings, ...):
+            # copy every referenced registry entry, including servings nested in
+            # other servings, so the Ray worker can build them without the registry.
+            for spec, entry in iter_serving_params(op_cls, init_entries):
+                value = entry.get("value")
+                try:
+                    if value in (None, "", []):
+                        if not spec.required:
+                            continue
+                        if not settings.DEFAULT_SERVING_FILLING:
+                            raise DataFlowEngineError(
+                                "Serving configuration not found",
+                                context={"operator": op_name, "param_name": spec.name},
+                            )
+                        value = pick_default_serving_id(registry._get_all(), spec.name)
+                        if not value:
+                            raise DataFlowEngineError(
+                                "No available Serving configuration",
+                                context={"operator": op_name, "param_name": spec.name},
+                            )
+                        dataflow_runtime["serving_defaults"][spec.name] = value
+                        logger.info(f"Operator {op_name}: {spec.name} defaults to serving {value}")
+                    for serving_id in collect_serving_ids(value, registry._get, SERVING_CLS_REGISTRY):
+                        info = registry._get(serving_id)
+                        if not info:
+                            raise DataFlowEngineError(
+                                "Serving configuration not found",
+                                context={"operator": op_name, "param_name": spec.name, "serving_id": serving_id},
+                            )
+                        dataflow_runtime["serving_map"][serving_id] = info
+                        if spec.name == "embedding_serving":
+                            dataflow_runtime["embedding_serving_map"][serving_id] = info
+                except DataFlowEngineError:
+                    raise
+                except Exception as e:
+                    raise DataFlowEngineError(
+                        f"Failed to process parameter: {spec.name}",
+                        context={"operator": op_name, "operator_index": op_idx,
+                                 "param_name": spec.name, "param_value": str(value)[:100]},
+                        original_error=e,
+                    )
+
+            for param in init_entries:
                 param_name = param.get("name")
                 param_value = param.get("value")
-                
+
                 try:
-                    if param_name == "llm_serving":
-                        serving_id = param_value
-                        logger.info(f"Operator {op_name}: initializing serving {serving_id}")
-                        if serving_id not in dataflow_runtime["serving_map"]:
-                            if serving_id is None:
-                                if settings.DEFAULT_SERVING_FILLING:
-                                    # Get The first serving in SERVING_REGISTRY
-                                    all_servings = container.serving_registry._get_all()
-                                    if not all_servings:
-                                        raise DataFlowEngineError(
-                                            f"No available Serving configuration",
-                                            context={"serving_id": serving_id}
-                                        )
-                                    first_serving_id = next(iter(all_servings))
-                                    serving_info = container.serving_registry._get(first_serving_id)
-                                    logger.info(f"Using default serving: {first_serving_id}", serving_info)
-                                else:
-                                    raise DataFlowEngineError(
-                                        f"Serving configuration not found",
-                                        context={"serving_id": serving_id}
-                                    )
-                            else:
-                                serving_info = container.serving_registry._get(serving_id)
-                            dataflow_runtime["serving_map"][serving_id] = serving_info
-
-                    elif param_name == "embedding_serving":
-                        serving_id = param_value
-                        logger.info(f"Operator {op_name}: initializing embedding serving {serving_id}")
-                        if serving_id not in dataflow_runtime["embedding_serving_map"]:
-                            if serving_id is None:
-                                if settings.DEFAULT_SERVING_FILLING:
-                                    # Get The first serving in SERVING_REGISTRY
-                                    all_servings = container.serving_registry._get_all()
-                                    if not all_servings:
-                                        raise DataFlowEngineError(
-                                            f"No available Serving configuration",
-                                            context={"serving_id": serving_id}
-                                        )
-                                    first_serving_id = list(all_servings.keys())[1]
-                                    serving_info = container.serving_registry._get(first_serving_id)
-                                    logger.info(f"Using default serving: {first_serving_id}", serving_info)
-                                else:
-                                    raise DataFlowEngineError(
-                                        f"Serving configuration not found",
-                                        context={"serving_id": serving_id}
-                                    )
-                            else:
-                                serving_info = container.serving_registry._get(serving_id)
-
-                            dataflow_runtime["embedding_serving_map"][serving_id] = serving_info
-
-                    elif param_name == "database_manager":
+                    if param_name == "database_manager":
                         dm_val = param_value
                         if isinstance(dm_val, list) or dm_val is None:
                             cache_key = tuple(dm_val) if isinstance(dm_val, list) else None
@@ -548,8 +495,17 @@ class DataFlowEngine:
             logs.append(f"[{datetime.now().isoformat()}] Step 2: Initializing operators...")
             logger.info(f"Step 2: Initializing operators...")
             
-            serving_instance_map: Dict[str, APILLMServing_request] = {}
-            embedding_serving_instance_map: Dict[str, APILLMServing_request] = {}
+            serving_instance_map: Dict[str, Any] = {}
+            embedding_serving_instance_map: Dict[str, Any] = {}
+            from app.services.serving_registry import make_serving_resolver
+            # One resolver per run: a serving shared by several operators is built
+            # once.  Registry lookups are deferred so pipelines without serving
+            # params do not need a serving registry at all.
+            serving_resolver = make_serving_resolver(
+                lambda sid: container.serving_registry._get(sid),
+                lambda: container.serving_registry._get_all(),
+                default_filling=settings.DEFAULT_SERVING_FILLING,
+            )
             db_manager_instance_map: Dict[Any, DatabaseManager] = {}
             run_op = []
             _node_run_map: Dict[str, tuple] = {}  # node_id → (operator, run_params, op_name, op_key)
@@ -585,7 +541,9 @@ class DataFlowEngine:
 
                     init_sig = inspect.signature(getattr(operator_cls, "__init__", lambda: None))
                     run_sig = inspect.signature(getattr(operator_cls, "run", lambda: None))
-                    
+                    from app.services.serving_params import serving_param_specs
+                    serving_specs = serving_param_specs(getattr(operator_cls, "__init__", None))
+
                     # 处理 init 参数
                     init_accepts_var_kw = any(
                         p.kind == inspect.Parameter.VAR_KEYWORD
@@ -595,29 +553,17 @@ class DataFlowEngine:
                         param_name = param.get("name")
                         param_value = param.get("value")
                         default_value = param.get("default_value")
-                        
-                        try:
-                            if param_name == "llm_serving":
-                                # Agents sometimes pass `{"id": "<serving_id>"}`
-                                # instead of the bare string id. Normalize.
-                                serving_id = param_value
-                                if isinstance(serving_id, dict):
-                                    serving_id = serving_id.get("id") or serving_id.get("serving_id")
-                                logger.info(f"Operator {op_name}: initializing serving {serving_id}")
-                                add_log("init", f"[{datetime.now().isoformat()}]   - Initializing LLM serving: {serving_id}", op_key)
-                                if serving_id not in serving_instance_map:
-                                    serving_instance_map[serving_id] = self.init_serving_instance(serving_id)
-                                param_value = serving_instance_map[serving_id]
 
-                            elif param_name == "embedding_serving":
-                                serving_id = param_value
-                                if isinstance(serving_id, dict):
-                                    serving_id = serving_id.get("id") or serving_id.get("serving_id")
-                                logger.info(f"Operator {op_name}: initializing embedding serving {serving_id}")
-                                add_log("init", f"[{datetime.now().isoformat()}]   - Initializing embedding serving: {serving_id}", op_key)
-                                if serving_id not in embedding_serving_instance_map:
-                                    embedding_serving_instance_map[serving_id] = self.init_serving_instance(serving_id, is_embedding=True)
-                                param_value = embedding_serving_instance_map[serving_id]
+                        try:
+                            if param_name in serving_specs:
+                                # Any serving-typed param: llm_serving, vlm_serving,
+                                # tts_serving, teacher_servings (list), ...
+                                spec = serving_specs[param_name]
+                                logger.info(f"Operator {op_name}: initializing {param_name} -> {param_value}")
+                                add_log("init", f"[{datetime.now().isoformat()}]   - Initializing {param_name}: {param_value}", op_key)
+                                param_value = serving_resolver.resolve(spec, param_value)
+                                if param_value is inspect.Parameter.empty:
+                                    continue  # optional serving left empty: keep operator default
 
                             elif param_name == "database_manager":
                                 dm_val = param_value
@@ -682,7 +628,6 @@ class DataFlowEngine:
                             if (param_name not in init_sig.parameters
                                     and not init_accepts_var_kw
                                     and param_name not in (
-                                        "llm_serving", "embedding_serving",
                                         "database_manager", "prompt_template",
                                         "process_fn", "filter_rules",
                                     )):

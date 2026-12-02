@@ -243,8 +243,15 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         logs.append(f"[{datetime.now().isoformat()}] Step 2: Initializing operators...")
         logger.info(f"Step 2: Initializing operators...")
         
-        serving_instance_map: Dict[str, Any] = {}
-        embedding_serving_instance_map: Dict[str, Any] = {}
+        from app.services.serving_params import ServingResolver, serving_param_specs
+        from app.services.serving_registry import SERVING_CLS_REGISTRY
+        _serving_map = dataflow_runtime.get("serving_map") or {}
+        _serving_defaults = dataflow_runtime.get("serving_defaults") or {}
+        serving_resolver = ServingResolver(
+            lambda sid: _serving_map.get(sid),
+            SERVING_CLS_REGISTRY,
+            default_id=lambda spec: _serving_defaults.get(spec.name),
+        )
         db_manager_instance_map: Dict[Any, DatabaseManager] = {}
         run_op = []
         _node_run_map: Dict[str, tuple] = {}  # node_id → (operator, run_params, op_name, op_key)
@@ -253,7 +260,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         add_log("init", f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
         logs.append(f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
         logger.info(f"Initializing {len(operators)} operators...")
-        OPERATOR_REGISTRY._get_all()
+        from app.services.operator_registry import _load_all_operators
+        _load_all_operators(OPERATOR_REGISTRY)
         from app.services.execution_graph import build_graph
         _graph = build_graph(pipeline_config)
         for op_idx, op in enumerate(operators):
@@ -279,6 +287,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     )
                 init_sig = inspect.signature(getattr(operator_cls, "__init__", lambda: None))
                 run_sig = inspect.signature(getattr(operator_cls, "run", lambda: None))
+                serving_specs = serving_param_specs(getattr(operator_cls, "__init__", None))
                 # 该算子的 run() 是否接受 **kwargs（VAR_KEYWORD）。若不接受，
                 # 则任何不在签名里的 run 参数都会导致 run(**run_params) 抛
                 # "unexpected keyword argument"。Agent 有时会把 serving_name /
@@ -301,8 +310,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     # 让算子用自己的默认值即可。（llm_serving 等有专门分支，不受影响）
                     if (
                         param_value is None
-                        and param_name not in ("llm_serving", "embedding_serving",
-                                               "process_fn", "filter_rules")
+                        and param_name not in serving_specs
+                        and param_name not in ("process_fn", "filter_rules")
                         and param_name in init_sig.parameters
                         and init_sig.parameters[param_name].default
                             not in (None, inspect.Parameter.empty)
@@ -314,82 +323,17 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                         )
                         continue
                     try:
-                        if param_name == "llm_serving":
-                            serving_id = param_value
-                            logger.info(f"Operator {op_name}: initializing serving {serving_id}")
-                            add_log("init", f"[{datetime.now().isoformat()}]   - Initializing LLM serving: {serving_id}", op_key)
-                            if serving_id not in serving_instance_map:
-                                serving_info = dataflow_runtime['serving_map'][serving_id]
-                                params_dict = {}
-                                if serving_info['cls_name'] == 'APILLMServing_request':
-                                    api_key_val = None
-                                    # Use the serving_id from serving_info (set by _get method)
-                                    actual_serving_id = serving_info.get('id', serving_id)
-                                    key_name_var = f"DF_API_KEY_{actual_serving_id}"
-                                    
-                                    # First pass: find values
-                                    for params in serving_info['params']:
-                                        # Check 'value' first, then fallback to 'default_value'
-                                        current_val = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                        
-                                        if params['name'] == 'api_key':
-                                            api_key_val = current_val
-                                        elif params['name'] == 'key_name_of_api_key':
-                                            key_name_var = current_val
-                                            params['value'] = key_name_var
-                                        
-                                    # Build params dict for init
-                                    for params in serving_info['params']:
-                                        if params['name'] != 'api_key':
-                                            params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                    
-                                    logger.info(f"Initializing serving with params: {params_dict}")
-                                    os.environ[key_name_var] = api_key_val
-                                    logger.info(f"Environment variable {key_name_var} set to {api_key_val}")
-                                    serving_instance = APILLMServing_request(**params_dict)
-                                else:
-                                    raise DataFlowEngineError(f"Unsupported serving class: {serving_info['cls_name']}")
-                                serving_instance_map[serving_id] = serving_instance
-                            param_value = serving_instance_map[serving_id]
-
-                        elif param_name == "embedding_serving":
-                            serving_id = param_value
-                            logger.info(f"Operator {op_name}: initializing embedding serving {serving_id}")
-                            add_log("init", f"[{datetime.now().isoformat()}]   - Initializing embedding serving: {serving_id}", op_name)
-                            logs.append(f"[{datetime.now().isoformat()}]   - Initializing embedding serving: {serving_id}")
-                            if serving_id not in embedding_serving_instance_map:
-                                serving_info = dataflow_runtime['embedding_serving_map'][serving_id]
-                                params_dict = {}
-                                if serving_info['cls_name'] == 'APILLMServing_request':
-                                    api_key_val = None
-                                    # Use the serving_id from serving_info (set by _get method)
-                                    actual_serving_id = serving_info.get('id', serving_id)
-                                    key_name_var = f"DF_API_KEY_{actual_serving_id}"
-                                    
-                                    # First pass: find values
-                                    for params in serving_info['params']:
-                                        # Check 'value' first, then fallback to 'default_value'
-                                        current_val = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                        
-                                        if params['name'] == 'api_key':
-                                            api_key_val = current_val
-                                        elif params['name'] == 'key_name_of_api_key':
-                                            key_name_var = current_val
-                                            params['value'] = key_name_var
-                                        
-                                    # Build params dict for init
-                                    for params in serving_info['params']:
-                                        if params['name'] != 'api_key':
-                                            params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                    
-                                    logger.info(f"Initializing serving with params: {params_dict}")
-                                    os.environ[key_name_var] = api_key_val
-                                    logger.info(f"Environment variable {key_name_var} set to {api_key_val}")
-                                    serving_instance = APILLMServing_request(**params_dict)
-                                else:
-                                    raise DataFlowEngineError(f"Unsupported serving class: {serving_info['cls_name']}")
-                                embedding_serving_instance_map[serving_id] = serving_instance
-                            param_value = embedding_serving_instance_map[serving_id]
+                        if param_name in serving_specs:
+                            # Any serving-typed param: llm_serving, vlm_serving,
+                            # tts_serving, teacher_servings (list), ...  Registry
+                            # entries were copied into dataflow_runtime by the API
+                            # process, so the worker never reads the registry file.
+                            spec = serving_specs[param_name]
+                            logger.info(f"Operator {op_name}: initializing {param_name} -> {param_value}")
+                            add_log("init", f"[{datetime.now().isoformat()}]   - Initializing {param_name}: {param_value}", op_key)
+                            param_value = serving_resolver.resolve(spec, param_value)
+                            if param_value is inspect.Parameter.empty:
+                                continue  # optional serving left empty: keep operator default
 
                         elif param_name == "database_manager":
                             dm_val = param_value

@@ -17,11 +17,89 @@ Registry Yaml Format:
 """
 SERVING_MODULE = importlib.import_module("dataflow.serving")
 
-SERVING_MODULE_ALL = ["APILLMServing_request"]
+# API-backed serving classes exposed to pipelines.  Local GPU servings (vLLM,
+# sglang, ...) are left out: the harness targets API-only deployments.
+# Classes missing from the installed DataFlow version are skipped, so the
+# harness still starts against an older open-dataflow.
+SERVING_MODULE_ALL = [
+    "APILLMServing_request",
+    "APIVLMServing_openai",         # vision-language chat (VQA, image verification)
+    "APIASRServing",                # speech -> text
+    "APITTSServing",                # text -> speech
+    "APIForcedAlignerServing",      # word/char timestamps
+    "APIDiarizationServing",        # speaker segments
+    "APISEDServing",                # sound event detection
+    "APIEmbeddingServing",          # text / multimodal embeddings
+    "APIRerankServing",
+    "LocalVectorRetrievalServing",  # retrieval over an index built by VectorIndexGenerator
+]
 
-SERVING_CLS_REGISTRY = dict(zip(SERVING_MODULE_ALL,
-                               [getattr(SERVING_MODULE, cls_name) for cls_name in SERVING_MODULE_ALL]))
-    
+SERVING_CLS_REGISTRY = {
+    cls_name: getattr(SERVING_MODULE, cls_name)
+    for cls_name in SERVING_MODULE_ALL
+    if hasattr(SERVING_MODULE, cls_name)
+}
+
+
+
+# Serving classes a parameter most likely wants, used only when
+# DEFAULT_SERVING_FILLING picks a serving for an empty required parameter.
+_PREFERRED_CLASSES = {
+    "vlm_serving": ("APIVLMServing_openai",),
+    "tts_serving": ("APITTSServing",),
+    "asr_serving": ("APIASRServing",),
+    "alignment_serving": ("APIForcedAlignerServing",),
+    "rerank_serving": ("APIRerankServing",),
+    "embedding_serving": ("APIEmbeddingServing",),
+}
+
+# Classes whose test endpoint can send a plain text prompt.
+CHAT_SERVING_CLASSES = ("APILLMServing_request", "APIVLMServing_openai")
+
+
+def takes_api_key(cls_name: str) -> bool:
+    """True when a serving class reads its key from ``key_name_of_api_key``.
+
+    For those classes the UI and API expose a write-only ``api_key`` field
+    instead of the env-var name; the harness sets the env var at build time.
+    """
+    cls = SERVING_CLS_REGISTRY.get(cls_name)
+    if cls is None:
+        return False
+    try:
+        return "key_name_of_api_key" in inspect.signature(cls.__init__).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def pick_default_serving_id(all_servings: Dict[str, Any] | None, param_name: str) -> str | None:
+    """Pick a serving for an empty required parameter (DEFAULT_SERVING_FILLING)."""
+    if not all_servings:
+        return None
+    preferred = _PREFERRED_CLASSES.get(param_name)
+    if preferred:
+        for sid, info in all_servings.items():
+            if (info or {}).get("cls_name") in preferred:
+                return sid
+    ids = list(all_servings)
+    if param_name == "embedding_serving" and len(ids) > 1:
+        return ids[1]  # legacy convention: the second registered serving is the embedder
+    return ids[0]
+
+
+def make_serving_resolver(lookup, all_servings_fn=None, default_filling: bool = False):
+    """ServingResolver bound to SERVING_CLS_REGISTRY.
+
+    ``lookup(id)`` returns a registry entry; ``all_servings_fn()`` returns the
+    whole registry and is only needed when ``default_filling`` is on.
+    """
+    from app.services.serving_params import ServingResolver
+
+    default_id = None
+    if default_filling and all_servings_fn is not None:
+        def default_id(spec):
+            return pick_default_serving_id(all_servings_fn(), spec.name)
+    return ServingResolver(lookup, SERVING_CLS_REGISTRY, default_id=default_id)
 
 
 def register_serving_class(cls_name: str, cls) -> None:

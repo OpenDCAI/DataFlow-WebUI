@@ -1088,74 +1088,74 @@ class PipelineRegistry:
                     available_fields=current_fields,
                 ))
 
-        if "llm_serving" in init_def_names:
-            raw_serving = init_params.get("llm_serving")
-            serving_id = self._extract_serving_id(raw_serving)
-            if raw_serving is None:
-                warnings.append(self._make_validation_issue(
-                    level="warning",
-                    code="missing_llm_serving",
-                    message=(
-                        f"算子 '{op_name}' 依赖 llm_serving，但当前配置未显式指定。"
-                        " 运行时可能依赖默认 serving 自动填充，稳定性和可解释性都会变差。"
-                    ),
-                    operator_index=idx,
-                    operator_name=op_name,
-                    param_name="llm_serving",
-                    available_fields=current_fields,
-                ))
-            elif not serving_id:
+        # Serving-typed init params (llm_serving, vlm_serving, tts_serving,
+        # teacher_servings, ...).  The registry marks them with a ``serving``
+        # entry; fall back to the name convention for stale operator caches.
+        from app.services.serving_params import extract_serving_ids, is_serving_param_name
+        for init_def in init_defs:
+            param_name = init_def.get("name")
+            if not param_name:
+                continue
+            serving_meta = init_def.get("serving")
+            if serving_meta is None:
+                if not is_serving_param_name(param_name):
+                    continue
+                serving_meta = {
+                    "multi": param_name.endswith("_servings"),
+                    "required": param_name == "llm_serving" or init_def.get("default_value") is None,
+                }
+            raw_serving = init_params.get(param_name)
+            if raw_serving in (None, "", []):
+                if serving_meta.get("required"):
+                    warnings.append(self._make_validation_issue(
+                        level="warning",
+                        code="missing_llm_serving" if param_name == "llm_serving" else "missing_serving",
+                        message=(
+                            f"算子 '{op_name}' 依赖 {param_name}，但当前配置未显式指定。"
+                            " 运行时可能依赖默认 serving 自动填充，稳定性和可解释性都会变差。"
+                        ),
+                        operator_index=idx,
+                        operator_name=op_name,
+                        param_name=param_name,
+                        available_fields=current_fields,
+                    ))
+                continue
+            if isinstance(raw_serving, (list, tuple)) and not serving_meta.get("multi"):
                 errors.append(self._make_validation_issue(
                     level="error",
                     code="invalid_serving_reference",
-                    message=(
-                        f"算子 '{op_name}' 的 llm_serving 不是可解析的 serving id。"
-                        " 请输入真实的 serving id，或传入带 `id` / `serving_id` 的对象。"
-                    ),
+                    message=f"算子 '{op_name}' 的 {param_name} 只接受一个 serving id，不能传列表。",
                     operator_index=idx,
                     operator_name=op_name,
-                    param_name="llm_serving",
+                    param_name=param_name,
                     available_fields=current_fields,
                 ))
-            elif not container.serving_registry or not container.serving_registry._get(serving_id):
-                errors.append(self._make_validation_issue(
-                    level="error",
-                    code="serving_not_found",
-                    message=f"算子 '{op_name}' 引用了不存在的 llm_serving '{serving_id}'。",
-                    operator_index=idx,
-                    operator_name=op_name,
-                    param_name="llm_serving",
-                    field_name=serving_id,
-                    available_fields=current_fields,
-                ))
-
-        if "embedding_serving" in init_def_names:
-            raw_embedding_serving = init_params.get("embedding_serving")
-            embedding_serving_id = self._extract_serving_id(raw_embedding_serving)
-            if raw_embedding_serving is not None and not embedding_serving_id:
-                errors.append(self._make_validation_issue(
-                    level="error",
-                    code="invalid_serving_reference",
-                    message=(
-                        f"算子 '{op_name}' 的 embedding_serving 不是可解析的 serving id。"
-                        " 请输入真实的 serving id，或传入带 `id` / `serving_id` 的对象。"
-                    ),
-                    operator_index=idx,
-                    operator_name=op_name,
-                    param_name="embedding_serving",
-                    available_fields=current_fields,
-                ))
-            elif embedding_serving_id and (not container.serving_registry or not container.serving_registry._get(embedding_serving_id)):
-                errors.append(self._make_validation_issue(
-                    level="error",
-                    code="serving_not_found",
-                    message=f"算子 '{op_name}' 引用了不存在的 embedding_serving '{embedding_serving_id}'。",
-                    operator_index=idx,
-                    operator_name=op_name,
-                    param_name="embedding_serving",
-                    field_name=embedding_serving_id,
-                    available_fields=current_fields,
-                ))
+                continue
+            for serving_id in extract_serving_ids(raw_serving):
+                if not serving_id:
+                    errors.append(self._make_validation_issue(
+                        level="error",
+                        code="invalid_serving_reference",
+                        message=(
+                            f"算子 '{op_name}' 的 {param_name} 不是可解析的 serving id。"
+                            " 请输入真实的 serving id，或传入带 `id` / `serving_id` 的对象。"
+                        ),
+                        operator_index=idx,
+                        operator_name=op_name,
+                        param_name=param_name,
+                        available_fields=current_fields,
+                    ))
+                elif not container.serving_registry or not container.serving_registry._get(serving_id):
+                    errors.append(self._make_validation_issue(
+                        level="error",
+                        code="serving_not_found",
+                        message=f"算子 '{op_name}' 引用了不存在的 {param_name} '{serving_id}'。",
+                        operator_index=idx,
+                        operator_name=op_name,
+                        param_name=param_name,
+                        field_name=serving_id,
+                        available_fields=current_fields,
+                    ))
 
         if "prompt_template" in init_def_names and init_params.get("prompt_template") is not None:
             prompt_template_value = init_params.get("prompt_template")
