@@ -232,14 +232,15 @@ class ServingResolver:
                 kwargs[name] = value
 
         if api_key:
-            # Servings read secrets from the env var named by key_name_of_api_key.
-            # Without an explicit name, use a per-serving variable so two
-            # servings of the same class do not overwrite each other's key.
-            if not key_name:
+            # Servings read secrets from the env var named by key_name_of_api_key,
+            # some lazily at request time.  A stored name is usually the class
+            # default shared by every serving of that class, so export each key
+            # under a per-serving name to keep servings from overwriting each other.
+            if "key_name_of_api_key" in sig.parameters or accepts_kwargs:
                 key_name = f"DF_API_KEY_{info.get('id') or serving_id}"
-                if "key_name_of_api_key" in sig.parameters or accepts_kwargs:
-                    kwargs["key_name_of_api_key"] = key_name
-            self._environ[key_name] = str(api_key)
+                kwargs["key_name_of_api_key"] = key_name
+            if key_name:
+                self._environ[key_name] = str(api_key)
         return cls(**kwargs)
 
 
@@ -267,12 +268,24 @@ def collect_serving_ids(
     return seen
 
 
+def serving_specs_for(op_cls: Any, init_params: Iterable[Dict[str, Any]]) -> Dict[str, ServingParamSpec]:
+    """Serving specs from the signature plus serving-named params the config sets
+    (operators taking ``**kwargs``).  Shared by validation-free decode, the
+    in-process engine and the Ray worker so all three agree."""
+    specs = dict(serving_param_specs(getattr(op_cls, "__init__", None)))
+    owner = getattr(op_cls, "__name__", "") or ""
+    for entry in init_params:
+        name = entry.get("name") or ""
+        if name not in specs and is_serving_param_name(name):
+            specs[name] = ServingParamSpec(name, name.endswith("_servings"), True, owner)
+    return specs
+
+
 def iter_serving_params(op_cls: Any, init_params: Iterable[Dict[str, Any]]):
     """Yield ``(spec, entry)`` for each configured init param that is a serving."""
-    specs = serving_param_specs(getattr(op_cls, "__init__", None))
-    for entry in init_params:
+    entries = list(init_params)
+    specs = serving_specs_for(op_cls, entries)
+    for entry in entries:
         spec = specs.get(entry.get("name"))
-        if spec is None and is_serving_param_name(entry.get("name") or ""):
-            spec = ServingParamSpec(entry["name"], entry["name"].endswith("_servings"), True)
         if spec:
             yield spec, entry

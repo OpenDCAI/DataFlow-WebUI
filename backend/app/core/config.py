@@ -38,7 +38,13 @@ class Settings(BaseSettings):
     # Read JSON/JSONL node inputs as written (no pandas dtype inference), so ids such
     # as "001" stay strings and nested records (speech_result, ...) round-trip intact.
     # Only applied when the installed DataFlow FileStorage supports it.
-    STORAGE_PRESERVE_JSON_TYPES: bool = True
+    # Applied only to nodes whose operator module starts with one of these prefixes:
+    # preserving types makes FileStorage.write reject NaN / numpy values, which
+    # ordinary text pipelines produce.
+    STORAGE_PRESERVE_JSON_TYPES_MODULES: tuple = (
+        "dataflow.operators.core_speech",
+        "dataflow.operators.translation",
+    )
 
     # white list of preset pipelines that can be shown in the frontend pipeline template list
     _PRESET_PIPELINE_NAME_WHITELIST = {

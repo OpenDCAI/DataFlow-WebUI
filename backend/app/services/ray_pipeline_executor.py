@@ -287,7 +287,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     )
                 init_sig = inspect.signature(getattr(operator_cls, "__init__", lambda: None))
                 run_sig = inspect.signature(getattr(operator_cls, "run", lambda: None))
-                serving_specs = serving_param_specs(getattr(operator_cls, "__init__", None))
+                from app.services.serving_params import serving_specs_for
+                serving_specs = serving_specs_for(operator_cls, op.get("params", {}).get("init", []))
                 # 该算子的 run() 是否接受 **kwargs（VAR_KEYWORD）。若不接受，
                 # 则任何不在签名里的 run 参数都会导致 run(**run_params) 抛
                 # "unexpected keyword argument"。Agent 有时会把 serving_name /
@@ -584,7 +585,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     add_log("run", _ml, op_key)
                     logger.info(_ml)
                 operators_detail[op_key]["input_file"] = _input_file
-                _node_storage = build_node_storage(_input_file, settings.CACHE_DIR, task_id, _node_id)
+                _node_storage = build_node_storage(_input_file, settings.CACHE_DIR, task_id, _node_id, type(operator).__module__)
                 run_params["storage"] = _node_storage.step()
                 add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
                 logger.info(f"[{step_idx+1}/{len(run_op)}] Running {op_name}")

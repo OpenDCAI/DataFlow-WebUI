@@ -29,7 +29,8 @@ SERVING_MODULE_ALL = [
     "APIForcedAlignerServing",      # word/char timestamps
     "APIDiarizationServing",        # speaker segments
     "APISEDServing",                # sound event detection
-    "APIEmbeddingServing",          # text / multimodal embeddings
+    "APIEmbeddingServing",          # text embeddings
+    "APIMultimodalEmbeddingServing",  # text / image / video embeddings
     "APIRerankServing",
     "LocalVectorRetrievalServing",  # retrieval over an index built by VectorIndexGenerator
 ]
@@ -47,6 +48,7 @@ SERVING_CLS_REGISTRY = {
 # class.  Operator-specific entries win over the parameter-name entries
 # (Speech2TextGenerator takes its ASR backend through ``llm_serving``).
 _PREFERRED_CLASSES = {
+    "llm_serving": ("APILLMServing_request",),
     "vlm_serving": ("APIVLMServing_openai",),
     "tts_serving": ("APITTSServing",),
     "asr_serving": ("APIASRServing",),

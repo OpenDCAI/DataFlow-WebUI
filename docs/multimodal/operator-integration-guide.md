@@ -152,10 +152,17 @@ left empty keep the operator default.
 Operators run with the working directory switched to `api_pipelines/`. Before an
 operator is built and run, `app/services/path_params.py` rewrites relative
 values of output locations (`save_dir`, `output_dir`, `output_*_dir`,
-`output_*_path`, `progress_dir`, `intermediate_dir`), including operator
+`progress_dir`, `intermediate_dir`), including operator
 defaults that the config does not set, to the node cache directory
 `cache_local/<task>_output/nodes/<node_id>/`. Relative input roots (`image_root`,
-`media_root`, `input_*_path`, ...) resolve against the dataset file's directory.
+`media_root`, `input_*_dir`, ...) resolve against the dataset file's directory.
+File paths such as `output_index_path` / `input_index_path` are not rewritten,
+because servings (e.g. `LocalVectorRetrievalServing`) resolve them on their own;
+give them absolute paths when an index is shared between pipelines.
+
+Node storage keeps JSON types (string ids such as `"001"`) only for operators in
+`STORAGE_PRESERVE_JSON_TYPES_MODULES` (speech and translation by default): with
+it on, DataFlow refuses to write NaN or numpy values, which text pipelines produce.
 Absolute paths and URLs are left unchanged.
 
 Async operators (`async def run`, e.g. `RetrievalGenerator`) are awaited.

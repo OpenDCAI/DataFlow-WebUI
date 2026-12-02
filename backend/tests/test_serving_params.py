@@ -111,13 +111,15 @@ def test_resolve_single_list_and_shared_instances():
     assert r.resolve(specs["retry_serving"], None) is inspect.Parameter.empty
 
 
-def test_api_key_goes_to_named_or_per_serving_env_var():
+def test_api_key_goes_to_per_serving_env_var():
     env = {}
     r = _resolver(env)
     chat = r.instance("chat")
     vlm = r.instance("vlm")
-    assert env == {"DF_API_KEY_chat": "sk-chat", "MY_VLM_KEY": "sk-vlm"}
-    assert chat.key_name == "DF_API_KEY_chat" and vlm.key_name == "MY_VLM_KEY"
+    # a stored key_name_of_api_key (often the shared class default) is replaced
+    # by a per-serving variable so servings never overwrite each other's key
+    assert env == {"DF_API_KEY_chat": "sk-chat", "DF_API_KEY_vlm": "sk-vlm"}
+    assert chat.key_name == "DF_API_KEY_chat" and vlm.key_name == "DF_API_KEY_vlm"
 
 
 def test_nested_serving_is_built_and_collected():
@@ -181,3 +183,33 @@ def test_default_serving_respects_operator_specific_class():
 
 def test_spec_records_owner_class():
     assert serving_param_specs(MultiServingOp.__init__)["vlm_serving"].owner == "MultiServingOp"
+
+
+def test_llm_default_is_chat_even_if_audio_serving_registered_first():
+    from app.services.serving_registry import pick_default_serving_id
+    servings = {"asr": {"cls_name": "APIASRServing"}, "chat": {"cls_name": "APILLMServing_request"}}
+    assert pick_default_serving_id(servings, "llm_serving", "PromptedGenerator") == "chat"
+
+
+def test_api_keys_of_same_class_do_not_collide():
+    env = {}
+    registry = {
+        "a": {"id": "a", "cls_name": "FakeChat", "params": [
+            {"name": "key_name_of_api_key", "value": "DF_API_KEY"}, {"name": "api_key", "value": "k1"}]},
+        "b": {"id": "b", "cls_name": "FakeChat", "params": [
+            {"name": "key_name_of_api_key", "value": "DF_API_KEY"}, {"name": "api_key", "value": "k2"}]},
+    }
+    r = ServingResolver(registry.get, CLASSES, environ=env)
+    a, b = r.instance("a"), r.instance("b")
+    assert env[a.key_name] == "k1" and env[b.key_name] == "k2"
+
+
+def test_serving_named_kwargs_param_resolved_with_owner():
+    from app.services.serving_params import serving_specs_for
+
+    class KwOp:
+        def __init__(self, **kwargs):
+            pass
+
+    specs = serving_specs_for(KwOp, [{"name": "vlm_serving", "value": "x"}, {"name": "k", "value": 1}])
+    assert list(specs) == ["vlm_serving"] and specs["vlm_serving"].owner == "KwOp"

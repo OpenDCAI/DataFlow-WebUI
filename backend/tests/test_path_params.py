@@ -25,9 +25,12 @@ class Segmenter:
 def test_kinds():
     assert path_param_kind("save_dir") == "output"
     assert path_param_kind("output_window_dir") == "output"
-    assert path_param_kind("output_index_path") == "output"
+    assert path_param_kind("output_window_dir") == "output"
     assert path_param_kind("image_root") == "input"
-    assert path_param_kind("input_index_path") == "input"
+    assert path_param_kind("input_frames_dir") == "input"
+    # file paths shared with servings (index files, summaries) are not rewritten
+    assert path_param_kind("output_index_path") is None
+    assert path_param_kind("input_index_path") is None
     # column-name params and shared model caches are not paths to rewrite
     for name in ("output_key", "input_image_key", "model_cache_dir", "tokenizer_cache_dir"):
         assert path_param_kind(name) is None

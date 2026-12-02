@@ -270,6 +270,7 @@ def build_node_storage(
     cache_root: str,
     task_id: str,
     node_id: str,
+    operator_module: str = "",
 ):
     """Construct a FileStorage anchored at ``input_file``, writing to per-node cache dir."""
     FileStorage = build_node_storage_class()
@@ -280,12 +281,12 @@ def build_node_storage(
         cache_path=cache_dir,
         file_name_prefix=CACHE_FILE_PREFIX,
         cache_type=CACHE_FILE_TYPE,
-        **storage_type_options(FileStorage),
+        **storage_type_options(FileStorage, operator_module),
     )
 
 
-def storage_type_options(storage_cls) -> Dict[str, Any]:
-    """Extra FileStorage kwargs supported by the installed DataFlow version."""
+def storage_type_options(storage_cls, operator_module: str = "") -> Dict[str, Any]:
+    """Extra FileStorage kwargs for a node running an operator from ``operator_module``."""
     from app.core.config import settings
     import inspect
 
@@ -293,6 +294,7 @@ def storage_type_options(storage_cls) -> Dict[str, Any]:
         params = inspect.signature(storage_cls.__init__).parameters
     except (TypeError, ValueError):
         return {}
-    if getattr(settings, "STORAGE_PRESERVE_JSON_TYPES", False) and "preserve_json_types" in params:
+    prefixes = tuple(getattr(settings, "STORAGE_PRESERVE_JSON_TYPES_MODULES", ()) or ())
+    if operator_module and prefixes and operator_module.startswith(prefixes) and "preserve_json_types" in params:
         return {"preserve_json_types": True}
     return {}

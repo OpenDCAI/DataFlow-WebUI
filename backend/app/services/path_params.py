@@ -6,14 +6,16 @@ in (or read from) the harness source tree.  Before an operator is constructed
 or run, the executor rewrites such values:
 
 * **output locations** (``save_dir``, ``output_dir``, ``output_*_dir``,
-  ``output_*_path``, ``progress_dir``, ...) -> under the node's own cache dir,
+  ``progress_dir``, ...) -> under the node's own cache dir,
   so generated media lives next to the node output and is served by the
   task media endpoint;
-* **input roots** (``image_root``, ``media_root``, ``input_*_path``, ...) ->
+* **input roots** (``image_root``, ``media_root``, ``input_*_dir``, ...) ->
   relative to the input dataset's directory, the same base used for relative
   media paths in records.
 
-Absolute paths, URLs and ``None`` are left alone.  Model/tokenizer cache
+File paths (``output_index_path``, ``output_summary_path``, ...) are left
+alone: they are often shared with servings or later pipelines that resolve
+them independently.  Absolute paths, URLs and ``None`` are left alone.  Model/tokenizer cache
 directories are not touched: they are shared caches, not per-run outputs.
 """
 from __future__ import annotations
@@ -25,13 +27,13 @@ from typing import Any, Optional
 _OUTPUT_PATTERNS = (
     re.compile(r"^save_dir$"),
     re.compile(r"^output_dir$"),
-    re.compile(r"^output_\w*_(dir|path|folder)$"),
+    re.compile(r"^output_\w*_(dir|folder)$"),
     re.compile(r"^progress_dir$"),
     re.compile(r"^intermediate_dir$"),
 )
 _INPUT_PATTERNS = (
     re.compile(r"^(image|media|audio|video|data)_root$"),
-    re.compile(r"^input_\w*_(dir|path|root)$"),
+    re.compile(r"^input_\w*_(dir|root)$"),
 )
 
 

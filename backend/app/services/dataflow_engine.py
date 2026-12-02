@@ -542,7 +542,8 @@ class DataFlowEngine:
                     init_sig = inspect.signature(getattr(operator_cls, "__init__", lambda: None))
                     run_sig = inspect.signature(getattr(operator_cls, "run", lambda: None))
                     from app.services.serving_params import serving_param_specs
-                    serving_specs = serving_param_specs(getattr(operator_cls, "__init__", None))
+                    from app.services.serving_params import serving_specs_for
+                    serving_specs = serving_specs_for(operator_cls, op.get("params", {}).get("init", []))
 
                     # 处理 init 参数
                     init_accepts_var_kw = any(
@@ -774,7 +775,7 @@ class DataFlowEngine:
                         add_log("run", _ml, op_key)
                         logger.info(_ml)
                     operators_detail[op_key]["input_file"] = _input_file
-                    _node_storage = build_node_storage(_input_file, _settings.CACHE_DIR, task_id, _node_id)
+                    _node_storage = build_node_storage(_input_file, _settings.CACHE_DIR, task_id, _node_id, type(operator).__module__)
                     run_params["storage"] = _node_storage.step()
                     add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
                     logger.info(f"[{step_idx+1}/{len(run_op)}] Running {op_name}")
