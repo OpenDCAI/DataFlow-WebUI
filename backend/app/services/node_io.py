@@ -280,4 +280,19 @@ def build_node_storage(
         cache_path=cache_dir,
         file_name_prefix=CACHE_FILE_PREFIX,
         cache_type=CACHE_FILE_TYPE,
+        **storage_type_options(FileStorage),
     )
+
+
+def storage_type_options(storage_cls) -> Dict[str, Any]:
+    """Extra FileStorage kwargs supported by the installed DataFlow version."""
+    from app.core.config import settings
+    import inspect
+
+    try:
+        params = inspect.signature(storage_cls.__init__).parameters
+    except (TypeError, ValueError):
+        return {}
+    if getattr(settings, "STORAGE_PRESERVE_JSON_TYPES", False) and "preserve_json_types" in params:
+        return {"preserve_json_types": True}
+    return {}

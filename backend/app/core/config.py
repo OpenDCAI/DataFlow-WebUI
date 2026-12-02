@@ -35,6 +35,10 @@ class Settings(BaseSettings):
     # non-empty, the media endpoints only serve files under one of these directories.
     MEDIA_ALLOWED_ROOTS: list[str] = []
     MEDIA_SAMPLE_ROWS: int = 20  # rows sampled for field-modality inference / media validation
+    # Read JSON/JSONL node inputs as written (no pandas dtype inference), so ids such
+    # as "001" stay strings and nested records (speech_result, ...) round-trip intact.
+    # Only applied when the installed DataFlow FileStorage supports it.
+    STORAGE_PRESERVE_JSON_TYPES: bool = True
 
     # white list of preset pipelines that can be shown in the frontend pipeline template list
     _PRESET_PIPELINE_NAME_WHITELIST = {
