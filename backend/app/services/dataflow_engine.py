@@ -694,10 +694,20 @@ class DataFlowEngine:
                         if isinstance(vk_val, dict):
                             run_params.update(vk_val)
 
+                    # Anchor relative output dirs (save_dir, output_dir, ...) to this
+                    # node's cache dir and input roots (image_root, ...) to the
+                    # dataset dir; the operator runs with cwd switched to api_pipelines/.
+                    _node = _graph.by_index(op_idx) if _graph.valid else None
+                    from app.services.node_io import node_cache_dir as _node_cache_dir
+                    from app.services.path_params import anchor_operator_params
+                    _cache_dir = _node_cache_dir(settings.CACHE_DIR, task_id, _node.id if _node else f"op_{op_idx}")
+                    _dataset_dir = os.path.dirname(os.path.abspath(dataset['root']))
+                    init_params = anchor_operator_params(operator_cls.__init__, init_params, _cache_dir, _dataset_dir)
+                    run_params = anchor_operator_params(operator_cls.run, run_params, _cache_dir, _dataset_dir)
+
                     # 实例化 Operator
                     operator_instance = operator_cls(**init_params)
                     run_op.append((operator_instance, run_params, op_name, op_key))
-                    _node = _graph.by_index(op_idx) if _graph.valid else None
                     _node_run_map[_node.id if _node else f"op_{op_idx}"] = (
                         operator_instance, run_params, op_name, op_key
                     )

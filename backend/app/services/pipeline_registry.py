@@ -628,6 +628,7 @@ class PipelineRegistry:
         media_ctx: Dict[str, Any],
         errors: List[PipelineValidationIssue],
         warnings: List[PipelineValidationIssue],
+        default_value: Any = None,
     ) -> None:
         """Media checks for an operator param that reads a dataset column.
 
@@ -639,10 +640,15 @@ class PipelineRegistry:
         # Only dataset columns are sampled; fields produced upstream are unknown here.
         if not media_ctx.get("records") or field_name not in modalities:
             return
-        expected = media_assets.infer_param_modality(param_name)
+        expected = media_assets.infer_param_modality(param_name, default_value)
         actual = modalities.get(field_name, media_assets.TEXT)
+        # A modality guessed only from a generic param's default column name
+        # (input_key='image_path') may legitimately take another media type
+        # (GeneratedArtifactFilter on videos); only flag text columns then.
+        from_default = media_assets.infer_param_modality(param_name) == media_assets.TEXT
+        mismatch = actual != expected and not (from_default and actual in media_assets.MEDIA_MODALITIES)
 
-        if expected in media_assets.MEDIA_MODALITIES and actual != expected:
+        if expected in media_assets.MEDIA_MODALITIES and mismatch:
             candidates = [name for name, kind in modalities.items() if kind == expected]
             warnings.append(self._make_validation_issue(
                 level="warning",
@@ -1248,7 +1254,13 @@ class PipelineRegistry:
                     repair_hint=repair_hint,
                 ))
             elif media_ctx is not None:
-                self._check_media_field(idx, op_name, param_name, field_name, current_fields, media_ctx, errors, warnings)
+                param_default = next(
+                    (d.get("default_value") for d in run_defs if d.get("name") == param_name), None
+                )
+                self._check_media_field(
+                    idx, op_name, param_name, field_name, current_fields, media_ctx, errors, warnings,
+                    default_value=param_default,
+                )
 
         for param_name, field_name in self._collect_output_field_refs(run_params):
             if field_name in current_fields:

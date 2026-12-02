@@ -122,7 +122,7 @@ export default {
             return 'text'
         },
         mediaModality() {
-            return inferParamModality(this.itemObj.name)
+            return inferParamModality(this.itemObj.name, this.itemObj.default_value)
         }
     },
     mounted() {

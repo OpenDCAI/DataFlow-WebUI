@@ -40,9 +40,14 @@ export function sniffValueModality(value) {
     return EXT_TO_MODALITY[extension(v)] || TEXT
 }
 
-export function inferParamModality(paramName) {
+export function inferParamModality(paramName, defaultValue) {
     const name = String(paramName || '').toLowerCase()
     for (const [modality, re] of PARAM_PATTERNS) if (re.test(name)) return modality
+    // Generic input_key whose default column is media-like (input_key='audio_path').
+    if (typeof defaultValue === 'string' && name.startsWith('input') && name.endsWith('_key')) {
+        const value = defaultValue.toLowerCase()
+        for (const [modality, re] of PARAM_PATTERNS) if (re.test(value)) return modality
+    }
     return TEXT
 }
 

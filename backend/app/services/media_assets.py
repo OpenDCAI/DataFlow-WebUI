@@ -149,15 +149,19 @@ def infer_field_modalities(records: Sequence[Dict[str, Any]]) -> Dict[str, str]:
     return result
 
 
-def infer_param_modality(param_name: str) -> str:
+def infer_param_modality(param_name: str, default_value: Any = None) -> str:
     """Modality an operator run() parameter expects, by naming convention.
 
     ``input_image_key`` -> image, ``input_audio_key`` -> audio, ``input_key`` -> text.
+    A generic ``input_key`` whose default column name is media-like
+    (``input_key='audio_path'``) takes the modality of that default.
     """
     name = str(param_name).lower()
     for modality, pattern in _PARAM_PATTERNS:
         if pattern.search(name):
             return modality
+    if isinstance(default_value, str) and name.startswith("input") and name.endswith("_key"):
+        return infer_field_modality_from_name(default_value)
     return TEXT
 
 
