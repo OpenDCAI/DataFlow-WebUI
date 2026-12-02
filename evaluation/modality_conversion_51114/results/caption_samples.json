@@ -1,0 +1,50 @@
+[
+  {
+    "id": "coco_10684",
+    "ours": "A man rides a surfboard on a breaking wave in the ocean.",
+    "blip": "a man surfing in the ocean",
+    "reference_0": "A man riding a wave on top of a surfboard."
+  },
+  {
+    "id": "coco_12115",
+    "ours": "A man stands in a crowded market surrounded by bird cages.",
+    "blip": "a man in a bird market",
+    "reference_0": "Man in a coat walking with other people in the background."
+  },
+  {
+    "id": "coco_13490",
+    "ours": "A knife spreads nut butter on green bread beside jars on a cutting board.",
+    "blip": "a sandwich and a knife on a cutting board",
+    "reference_0": "A white plate topped with mint angel food cake."
+  },
+  {
+    "id": "coco_14781",
+    "ours": "A newspaper lies on the tiled floor in front of a toilet.",
+    "blip": "a toilet in a bathroom",
+    "reference_0": "A news paper sitting on a floor next to a toilet."
+  },
+  {
+    "id": "coco_15017",
+    "ours": "A man holding a tennis racket on a clay tennis court.",
+    "blip": "a man playing tennis on a tennis court",
+    "reference_0": "A tennis ball is coming toward a man"
+  },
+  {
+    "id": "coco_18519",
+    "ours": "A man on inline skates jumps above a concrete skatepark bowl.",
+    "blip": "a skateboarder doing a trick",
+    "reference_0": "A young man riding a skateboard down the side of a ramp."
+  },
+  {
+    "id": "coco_39202",
+    "ours": "A cook prepares burgers at a counter in a commercial kitchen.",
+    "blip": "a woman cooking in a kitchen",
+    "reference_0": "A very pretty girl working with some food in a kitchen."
+  },
+  {
+    "id": "coco_54899",
+    "ours": "A man and woman hold game controllers inside a living room.",
+    "blip": "two people playing a video game",
+    "reference_0": "Couple of people standing in room playing with the Wii"
+  }
+]

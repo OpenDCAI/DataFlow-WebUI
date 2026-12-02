@@ -59,8 +59,8 @@ harness 的 skills（`generating-dataflow-pipeline`、`dataflow-operator-builder
 | 中文视觉 CoT 数据链 | `ImageQAQualityFilter` → `ChineseImageQARefiner` → `VisualCoTDifficultyFilter` → `VisualCoTTaskGenerator`，以及 `VisualCoTCandidateEvaluator` |
 | 模板 | Chinese Visual Cot Pipeline |
 
-**缺口：视频理解（视频描述、时序推理）算子尚无实现。** harness 中只有占位算子
-`VideoCaptionStub`。此项已反馈给需求方。
+视频理解：`VideoCaptionGenerator`（视频描述，按时间顺序）、`VideoQAGenerator`（视频问答）。
+默认均匀抽帧后发一次多图 VLM 请求；可选原生 `video_url` 输入。
 
 ## 5.1.5.3 音频 ↔ 文本
 
@@ -81,6 +81,15 @@ harness 的 skills（`generating-dataflow-pipeline`、`dataflow-operator-builder
 harness 的 DAG 编排：多分支、merge、逐节点存储、节点级媒体预览，以及转化率 / 留存率记录。
 上面各模态的算子都可以在画布中串并联。需求表中举例的“视频转文本 → 摘要 → 生图”
 链路受 5.1.5.2 的视频缺口影响，暂时无法搭建。
+
+## 指标评测
+
+各需求指标的评测结果汇总在 [`evaluation/README.md`](../../evaluation/README.md)，每项都有独立目录，包含 README、脚本和结果。
+本轮未达标或仅部分达标的有两项：
+- 视频检索 R@10 ≥92% 只在视频→文本口径下达标；
+- 生成质量在 n-gram 指标（CIDEr、BLEU）上没有胜过 BLIP。
+
+5.1.5.2 的视频理解缺口已由 `VideoCaptionGenerator` / `VideoQAGenerator` 补上。
 
 ## 真实 API 跑通情况（2026-12-02）
 

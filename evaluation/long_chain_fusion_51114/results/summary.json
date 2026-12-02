@@ -1,0 +1,162 @@
+{
+  "metric": "5.1.1.1.4-5 长链融合：多模态推理任务中性能提升 >= 5%（相对单模态基线）",
+  "benchmark": "ScienceQA test split, IMG subset (questions with an image), random sample",
+  "n": 400,
+  "answer_model": "gpt-5.4-mini",
+  "vlm_model": "gpt-5.4-mini",
+  "baseline_text_only_acc": 0.7175,
+  "fusion_long_chain_acc": 0.935,
+  "absolute_gain_points": 21.75,
+  "relative_gain_pct": 30.31,
+  "abs_gain_95ci_points_paired_bootstrap": [
+    17.25,
+    26.25
+  ],
+  "mcnemar": {
+    "fixed_by_fusion": 93,
+    "broken_by_fusion": 6,
+    "p_value_exact": 3.773842968353187e-21
+  },
+  "unparsed": {
+    "baseline": 0,
+    "fusion": 0
+  },
+  "avg_words": {
+    "image_desc": 378.8,
+    "baseline_chain": 108.6,
+    "fusion_chain": 106.1
+  },
+  "threshold_points": 5.0,
+  "met_absolute": true,
+  "met_relative": true,
+  "by_subject": {
+    "language science": {
+      "n": 7,
+      "baseline_acc": 0.8571,
+      "fusion_acc": 1.0,
+      "direct_vlm_acc": 1.0
+    },
+    "natural science": {
+      "n": 240,
+      "baseline_acc": 0.725,
+      "fusion_acc": 0.9583,
+      "direct_vlm_acc": 0.975
+    },
+    "social science": {
+      "n": 153,
+      "baseline_acc": 0.6993,
+      "fusion_acc": 0.8954,
+      "direct_vlm_acc": 0.9216
+    }
+  },
+  "top_categories": {
+    "State capitals": {
+      "n": 63,
+      "baseline_acc": 1.0,
+      "fusion_acc": 1.0
+    },
+    "Magnets": {
+      "n": 32,
+      "baseline_acc": 0.4062,
+      "fusion_acc": 0.9375
+    },
+    "Materials": {
+      "n": 24,
+      "baseline_acc": 0.5833,
+      "fusion_acc": 0.9583
+    },
+    "Adaptations": {
+      "n": 20,
+      "baseline_acc": 1.0,
+      "fusion_acc": 1.0
+    },
+    "Ecosystems": {
+      "n": 16,
+      "baseline_acc": 0.8125,
+      "fusion_acc": 0.875
+    },
+    "Basic economic principles": {
+      "n": 16,
+      "baseline_acc": 0.8125,
+      "fusion_acc": 0.75
+    },
+    "Solutions": {
+      "n": 13,
+      "baseline_acc": 0.5385,
+      "fusion_acc": 0.8462
+    },
+    "Physical Geography": {
+      "n": 13,
+      "baseline_acc": 0.1538,
+      "fusion_acc": 0.9231
+    },
+    "Atoms and molecules": {
+      "n": 12,
+      "baseline_acc": 1.0,
+      "fusion_acc": 1.0
+    },
+    "Designing experiments": {
+      "n": 11,
+      "baseline_acc": 1.0,
+      "fusion_acc": 1.0
+    },
+    "Particle motion and energy": {
+      "n": 11,
+      "baseline_acc": 0.0,
+      "fusion_acc": 1.0
+    },
+    "English colonies in North America": {
+      "n": 10,
+      "baseline_acc": 0.6,
+      "fusion_acc": 1.0
+    }
+  },
+  "harness_run": {
+    "task_id": "lcf51114_1796205839",
+    "status": "completed",
+    "elapsed_s": 5277.1,
+    "n_rows": 400,
+    "answer_model": "gpt-5.4-mini",
+    "vlm_model": "gpt-5.4-mini",
+    "nodes": [
+      {
+        "node_id": "describe",
+        "name": "PromptedVQAGenerator",
+        "status": "completed",
+        "input_count": 400,
+        "sample_count": 400,
+        "conversion_rate": 1.0,
+        "output_file": "/data/hrm/eval-data/long_chain_fusion_51114/work_full/cache/lcf51114_1796205839_output/nodes/describe/dataflow_cache_step_step1.jsonl"
+      },
+      {
+        "node_id": "baseline",
+        "name": "FormatStrPromptedGenerator",
+        "status": "completed",
+        "input_count": 400,
+        "sample_count": 400,
+        "conversion_rate": 1.0,
+        "output_file": "/data/hrm/eval-data/long_chain_fusion_51114/work_full/cache/lcf51114_1796205839_output/nodes/baseline/dataflow_cache_step_step1.jsonl"
+      },
+      {
+        "node_id": "fuse",
+        "name": "FormatStrPromptedGenerator",
+        "status": "completed",
+        "input_count": 400,
+        "sample_count": 400,
+        "conversion_rate": 1.0,
+        "output_file": "/data/hrm/eval-data/long_chain_fusion_51114/work_full/cache/lcf51114_1796205839_output/nodes/fuse/dataflow_cache_step_step1.jsonl"
+      },
+      {
+        "node_id": "verify",
+        "name": "PandasOperator",
+        "status": "completed",
+        "input_count": 400,
+        "sample_count": 374,
+        "conversion_rate": 0.935,
+        "output_file": "/data/hrm/eval-data/long_chain_fusion_51114/work_full/cache/lcf51114_1796205839_output/nodes/verify/dataflow_cache_step_step1.jsonl"
+      }
+    ]
+  },
+  "reference_direct_vlm_with_image_acc": 0.955,
+  "reference_direct_vlm_missing": 0
+}

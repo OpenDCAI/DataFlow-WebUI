@@ -1,0 +1,32 @@
+{
+  "task": "msrvtt",
+  "model": "clip-vit-large-patch14",
+  "method": "dual softmax (DSL) inference re-ranking",
+  "temperature": 100.0,
+  "num_texts": 1000,
+  "num_media": 1000,
+  "text_to_video": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.356,
+      "recall@5": 0.58,
+      "recall@10": 0.673
+    },
+    "dsl": {
+      "recall@1": 0.405,
+      "recall@5": 0.63,
+      "recall@10": 0.727
+    }
+  },
+  "video_to_text": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.305,
+      "recall@5": 0.547,
+      "recall@10": 0.651
+    },
+    "dsl": {
+      "recall@1": 0.407,
+      "recall@5": 0.65,
+      "recall@10": 0.754
+    }
+  }
+}

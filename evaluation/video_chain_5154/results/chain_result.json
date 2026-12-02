@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "elapsed_s": 94,
+  "models": {
+    "caption_vlm": "gpt-5.4-mini",
+    "summary_llm": "gpt-5.4-mini",
+    "image": "gpt-image-2"
+  },
+  "nodes": [
+    {
+      "node_id": "caption",
+      "name": "VideoCaptionGenerator",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 3,
+      "conversion_rate": 1.0
+    },
+    {
+      "node_id": "summary",
+      "name": "PromptedGenerator",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 3,
+      "conversion_rate": 1.0
+    },
+    {
+      "node_id": "image",
+      "name": "SkillRouteImageGenerator",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 3,
+      "conversion_rate": 1.0
+    },
+    {
+      "node_id": "keep",
+      "name": "GeneratedArtifactFilter",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 2,
+      "conversion_rate": 0.6667
+    }
+  ],
+  "samples": [
+    {
+      "id": "v0",
+      "video_path": "/data/hrm/claude-tmp/real_e2e/cache/video_sync_1796194884_output/nodes/gen/dataflow_output/decompose_synthesize_video/000000_cafa11e4.mp4",
+      "video_caption": "画面展现了一个阳光明媚的户外草地场景。环境开阔，地面覆盖着绿色草坪，远处排列着一排茂密的绿色树木，树冠高低错落。天空呈浅蓝色，光线明亮柔和，整体呈现出自然、宁静的公园氛围。\n\n画面中出现一只棕红色与白色相间的犬只，外形类似柴犬。它体型中等，身体健壮，毛发短而浓密，背部、头部和身体两侧呈橙棕色，胸口、腹部、口鼻周围及四肢部分呈浅奶油白色，耳朵直立，尾巴向上卷曲。它的眼睛呈深色，鼻子为黑色，嘴巴张开，露出牙齿和舌头。\n\n在画面右上方的空中，有一个白色椭圆形飞盘，飞盘边缘略微向上弯曲，底部呈浅棕色阴影。\n\n按照画面时间顺序，首先，犬只出现在画面左侧，身体朝向右方，目光注视着前方空中的白色飞盘。它张着嘴，耳朵竖起，身体向前移动，呈现出正在追逐飞盘的姿态。飞盘悬在画面右上方，与犬只之间保持一定距离。\n\n随后，犬只继续向前奔跑，身体位置和四肢姿态发生变化，前腿向前迈出，后腿配合蹬地，身体呈现明显的运动状态。它始终面向右侧，头部抬起，目光仍然朝向飞盘。与此同时，飞盘依然悬浮在犬只前方的空中，位置相较于前一画面有所变化。\n\n整个过程中，背景中的草坪、远处树木和天空保持稳定，没有明显变化。画面主要呈现一只犬只在户外草地上追逐空中飞盘的连续动作。\n\n画面中没有出现可辨认的文字、字幕或标识。",
+      "video_summary": "阳光明媚的公园草地上，一只棕红白相间的柴犬张嘴奔跑、奋力追逐右上方的白色飞盘，耳朵竖起，尾巴卷翘，绿树蓝天映衬出活泼欢快的瞬间。",
+      "skill_id": "creative_composition",
+      "image_path": "/data/hrm/claude-tmp/video5154/work2/images/000000_cad79f24.png",
+      "kept_by_filter": true
+    },
+    {
+      "id": "testsrc",
+      "video_path": "/data/hrm/claude-tmp/video5154/work2/testsrc_counter.mp4",
+      "video_caption": "画面呈现一个由纯色几何图形和渐变色彩组成的电视测试图案，背景为黑色，没有人物、真实物体或自然环境。\n\n画面中央是一个大型圆形图案，圆形横向占据画面大部分区域，上下延伸至画面边缘之外。圆形内部由多条竖直排列的彩色条带组成，依次可以看到红色、青色、洋红色、蓝色、黄色、绿色和红色等鲜艳色块。圆形左侧有明显的白色区域，右侧有黑色区域，与彩色条带形成鲜明对比。\n\n圆形右侧靠近边缘的位置有一个白色像素风格的数字或符号，外形类似数字「0」，由粗白色方块线条构成，内部为黑色，周围也有黑色区域。该符号的位置和形状在画面中保持不变。\n\n画面中下部横向贯穿着一条较宽的彩虹渐变色带，覆盖了圆形图案的一部分。色带从左向右呈现连续的颜色过渡，包括橙色、黄色、绿色、青色、蓝色、紫色和红色等。\n\n按照画面出现的先后顺序：\n\n1. 第一幅画面中，中央圆形彩色测试图案、右侧白色像素状「0」形符号以及横向彩虹渐变色带同时出现。横向色带左侧以橙色为主，随后逐渐过渡到黄色、绿色、青色、蓝色、紫色和红色。\n2. 随后，中央圆形图案、竖直彩色条带、黑白区域以及右侧白色符号均保持原有位置和外观。横向彩虹色带中的颜色分布发生变化，整体渐变色彩呈现向左移动的视觉效果：左侧由原先的橙色变为偏黄色和绿色，其他颜色也随之重新排列，右侧出现橙红色调。\n3. 第二幅画面中，色带仍然横贯画面中下部，其他图形元素没有明显变化。\n\n整个画面没有可辨认的文字说明、字幕或其他语言文字，只有右侧一个外形类似数字「0」的白色像素图形。整体以高饱和度的红、绿、蓝、黄、青、洋红等纯色为主，呈现出静态测试图案与横向彩虹渐变色带变化相结合的视觉效果。",
+      "video_summary": "黑色背景上的电视测试图案，中央巨大圆形由红、青、洋红、蓝、黄、绿竖条组成，右侧有白色像素风「0」，中下部横贯一条流动变化的彩虹渐变色带。",
+      "skill_id": "aesthetic_style",
+      "image_path": "/data/hrm/claude-tmp/video5154/work2/images/000001_aab81203.png",
+      "kept_by_filter": true
+    },
+    {
+      "id": "empty",
+      "video_path": "",
+      "video_caption": null,
+      "video_summary": "",
+      "skill_id": null,
+      "image_path": "",
+      "kept_by_filter": false
+    }
+  ]
+}

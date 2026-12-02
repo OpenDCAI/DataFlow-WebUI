@@ -1,0 +1,16 @@
+{
+  "model": "gpt-5.4-mini",
+  "operator": "PromptedVQAGenerator",
+  "system_prompt": "You are an image captioning system. Write exactly ONE short English sentence (about 8-14 words) that describes the main subjects, what they are doing and the setting of the image, in the plain, literal style of COCO captions, for example: 'A man riding a motorcycle down a dirt road.' or 'Two plates of food on a wooden table.' Do not speculate, do not add mood or style words, and output only the caption.",
+  "n": 100,
+  "empty": 0,
+  "nodes": {
+    "caption": {
+      "name": "PromptedVQAGenerator",
+      "status": "completed",
+      "input_count": 100,
+      "sample_count": 100,
+      "conversion_rate": 1.0
+    }
+  }
+}

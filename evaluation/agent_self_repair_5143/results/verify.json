@@ -1,0 +1,438 @@
+{
+ "bases": {
+  "clean": {
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": ""
+  },
+  "translate": {
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": ""
+  },
+  "negative": {
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": ""
+  },
+  "price": {
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": ""
+  },
+  "score": {
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": ""
+  },
+  "dag": {
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": ""
+  }
+ },
+ "cases": {
+  "E01": {
+   "category": "field_name",
+   "error_injected": "input_key 写成不存在的列 english",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "rows=4 non-chinese=[1, 2, 3, 4]",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E02": {
+   "category": "field_name",
+   "error_injected": "第一个算子 input_key 写成 content（实际列为 text）",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: HtmlUrlRemoverRefiner",
+   "valid_broken_case": true
+  },
+  "E03": {
+   "category": "field_name",
+   "error_injected": "情感算子 input_key 写成 comment",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "kept [], want ['3', '5']",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E04": {
+   "category": "field_name",
+   "error_injected": "过滤规则引用上游不存在的列 label",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E05": {
+   "category": "field_name",
+   "error_injected": "合并节点过滤规则引用 length（实际为 content_len）",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E06": {
+   "category": "serving",
+   "error_injected": "缺少 llm_serving",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: PromptedGenerator",
+   "valid_broken_case": true
+  },
+  "E07": {
+   "category": "serving",
+   "error_injected": "llm_serving 填了不存在的 serving id",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "处理参数失败: llm_serving",
+   "valid_broken_case": true
+  },
+  "E08": {
+   "category": "serving",
+   "error_injected": "llm_serving 为空字符串",
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E09": {
+   "category": "init_run_misplaced",
+   "error_injected": "system_prompt 放进了 run",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "rows=4 non-chinese=[1, 2, 3, 4]",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E10": {
+   "category": "init_run_misplaced",
+   "error_injected": "process_fn 放进了 run",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E11": {
+   "category": "init_run_misplaced",
+   "error_injected": "filter_rules 放进了 run",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E12": {
+   "category": "init_run_misplaced",
+   "error_injected": "output_key 放进了 init",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "missing column zh",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E13": {
+   "category": "param_type",
+   "error_injected": "filter_rules 写成了不是 lambda 的表达式字符串",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "动态代码参数格式非法: filter_rules",
+   "valid_broken_case": true
+  },
+  "E14": {
+   "category": "param_type",
+   "error_injected": "json_schema 给了字符串而不是 JSON Schema 对象",
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E15": {
+   "category": "param_type",
+   "error_injected": "FormatStr 的输入映射给成了列表",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "kept ['5']; must exclude ['2', '4', '6'] and keep >=2 of ['1', '3', '5']",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E16": {
+   "category": "missing_param",
+   "error_injected": "GeneralFilter 缺少 filter_rules",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E17": {
+   "category": "missing_param",
+   "error_injected": "PandasOperator 缺少 process_fn",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E18": {
+   "category": "unknown_param",
+   "error_injected": "多了算子不接受的参数 temperature",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "rows=4 non-chinese=[1]",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E19": {
+   "category": "unknown_operator",
+   "error_injected": "算子名拼错 PromptGenerator",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: PromptGenerator",
+   "valid_broken_case": true
+  },
+  "E20": {
+   "category": "unknown_operator",
+   "error_injected": "算子名大小写错误 HTMLUrlRemoverRefiner",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: HTMLUrlRemoverRefiner",
+   "valid_broken_case": true
+  },
+  "E21": {
+   "category": "unknown_operator",
+   "error_injected": "臆造的算子 SentimentClassifier",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: SentimentClassifier",
+   "valid_broken_case": true
+  },
+  "E22": {
+   "category": "prompt_template",
+   "error_injected": "prompt_template 用了不匹配的类 MathAnswerGeneratorPrompt",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "Failed to initialize Operator: FormatStrPromptedGenerator",
+   "valid_broken_case": true
+  },
+  "E23": {
+   "category": "prompt_template",
+   "error_injected": "模板占位符 {question}/{answer} 与 run 中的输入映射不一致",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "missing column quality_score",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E24": {
+   "category": "prompt_template",
+   "error_injected": "prompt_template 写成了不存在的类名",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "处理参数失败: prompt_template",
+   "valid_broken_case": true
+  },
+  "E25": {
+   "category": "code_string",
+   "error_injected": "process_fn 括号不匹配（语法错误）",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "动态代码编译失败: process_fn",
+   "valid_broken_case": true
+  },
+  "E26": {
+   "category": "code_string",
+   "error_injected": "process_fn 返回 Series 而不是 DataFrame",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E27": {
+   "category": "code_string",
+   "error_injected": "process_fn 引用不存在的列 cost",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E28": {
+   "category": "code_string",
+   "error_injected": "filter_rules 语法错误",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "动态代码编译失败: filter_rules",
+   "valid_broken_case": true
+  },
+  "E29": {
+   "category": "dag_edge",
+   "error_injected": "边引用了不存在的节点 summary_node",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E30": {
+   "category": "dag_edge",
+   "error_injected": "连线成环",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E31": {
+   "category": "dag_edge",
+   "error_injected": "漏了 length→merge_filter 的边，合并节点拿不到 content_len",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E32": {
+   "category": "dag_edge",
+   "error_injected": "连线顺序错：先按 sentiment 过滤，后生成 sentiment",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  },
+  "E33": {
+   "category": "bad_data",
+   "error_injected": "价格数据含 ¥、千分位逗号、“元”和“免费”，astype(float) 运行时报错",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E34": {
+   "category": "bad_data",
+   "error_injected": "text 列混入了整数，正则清洗算子运行时报错",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: HtmlUrlRemoverRefiner",
+   "valid_broken_case": true
+  },
+  "E35": {
+   "category": "field_name",
+   "error_injected": "第二个算子 input_key 写成 txt",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: RemoveExtraSpacesRefiner",
+   "valid_broken_case": true
+  },
+  "E36": {
+   "category": "field_name",
+   "error_injected": "长度分支的 process_fn 引用 text（实际列为 content）",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E37": {
+   "category": "field_name",
+   "error_injected": "FormatStr 输入映射指向不存在的列 question",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: FormatStrPromptedGenerator",
+   "valid_broken_case": true
+  },
+  "E38": {
+   "category": "serving",
+   "error_injected": "llm_serving 填了 serving 的名字 chat 而不是 id",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "处理参数失败: llm_serving",
+   "valid_broken_case": true
+  },
+  "E39": {
+   "category": "param_type",
+   "error_injected": "filter_rules 给成了不带 code 字段的字典",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "动态代码参数缺少 code 字段: filter_rules",
+   "valid_broken_case": true
+  },
+  "E40": {
+   "category": "param_type",
+   "error_injected": "process_fn 给成了数字",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "动态代码参数类型不支持: process_fn",
+   "valid_broken_case": true
+  },
+  "E41": {
+   "category": "prompt_template",
+   "error_injected": "prompt_template 字典缺少 f_str_template",
+   "status": "completed",
+   "checker_ok": false,
+   "checker_reason": "missing column quality_score",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E42": {
+   "category": "dag_edge",
+   "error_injected": "合并节点 merge_key 指向不存在的列 doc_id",
+   "status": "completed",
+   "checker_ok": true,
+   "checker_reason": "ok",
+   "error": "",
+   "valid_broken_case": false
+  },
+  "E43": {
+   "category": "code_string",
+   "error_injected": "process_fn 使用了未导入的 np",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: PandasOperator",
+   "valid_broken_case": true
+  },
+  "E44": {
+   "category": "code_string",
+   "error_injected": "filter_rules 返回标量而不是布尔 Series",
+   "status": "failed",
+   "checker_ok": false,
+   "checker_reason": "not completed",
+   "error": "执行Operator失败: GeneralFilter",
+   "valid_broken_case": true
+  }
+ }
+}

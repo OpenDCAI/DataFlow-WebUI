@@ -1,0 +1,52 @@
+{
+  "task": "msrvtt_multicap",
+  "model": "clip-vit-large-patch14",
+  "embed_protocol": "jina (APIMultimodalEmbeddingServing)",
+  "elapsed_seconds": 118.5,
+  "dataset": "MSR-VTT 1K-A test videos x all 20 reference captions (MSRVTT_data.json)",
+  "num_videos": 1000,
+  "num_captions": 20000,
+  "num_video_frames": 12,
+  "frame_pooling": "mean of L2-normalised frame embeddings",
+  "text_to_video": {
+    "recall@1": 0.36105,
+    "recall@5": 0.59175,
+    "recall@10": 0.6787,
+    "num_queries": 20000,
+    "num_candidates": 1000,
+    "num_excluded": 0,
+    "direction_hint": "text_embedding -> video_embedding"
+  },
+  "video_to_text": {
+    "recall@1": 0.617,
+    "recall@5": 0.837,
+    "recall@10": 0.906,
+    "num_queries": 1000,
+    "num_candidates": 20000,
+    "num_excluded": 0,
+    "direction_hint": "video_embedding -> text_embedding"
+  },
+  "nodes": {
+    "txt_emb": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 20000,
+      "sample_count": 20000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_multicap_clip-vit-large-patch14/cache/msrvtt_multicap_clip-vit-large-patch14_1796207706_output/nodes/txt_emb/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_fwd": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 20000,
+      "sample_count": 20000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_multicap_clip-vit-large-patch14/cache/msrvtt_multicap_clip-vit-large-patch14_1796207706_output/nodes/eval_fwd/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_bwd": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 20000,
+      "sample_count": 20000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_multicap_clip-vit-large-patch14/cache/msrvtt_multicap_clip-vit-large-patch14_1796207706_output/nodes/eval_bwd/dataflow_cache_step_step1.jsonl"
+    }
+  }
+}

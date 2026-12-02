@@ -1,0 +1,59 @@
+{
+  "task": "msrvtt",
+  "model": "siglip-so400m-patch14-384",
+  "embed_protocol": "jina (APIMultimodalEmbeddingServing)",
+  "elapsed_seconds": 2219.3,
+  "dataset": "MSR-VTT 1K-A test (JSFusion split)",
+  "num_videos": 1000,
+  "num_captions": 1000,
+  "num_video_frames": 12,
+  "frame_pooling": "mean of L2-normalised frame embeddings",
+  "text_to_video": {
+    "recall@1": 0.413,
+    "recall@5": 0.638,
+    "recall@10": 0.723,
+    "num_queries": 1000,
+    "num_candidates": 1000,
+    "num_excluded": 0,
+    "direction_hint": "text_embedding -> video_embedding"
+  },
+  "video_to_text": {
+    "recall@1": 0.359,
+    "recall@5": 0.602,
+    "recall@10": 0.697,
+    "num_queries": 1000,
+    "num_candidates": 1000,
+    "num_excluded": 0,
+    "direction_hint": "video_embedding -> text_embedding"
+  },
+  "nodes": {
+    "vid_emb": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_siglip-so400m-patch14-384/cache/msrvtt_siglip-so400m-patch14-384_1796206135_output/nodes/vid_emb/dataflow_cache_step_step1.jsonl"
+    },
+    "txt_emb": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_siglip-so400m-patch14-384/cache/msrvtt_siglip-so400m-patch14-384_1796206135_output/nodes/txt_emb/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_fwd": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_siglip-so400m-patch14-384/cache/msrvtt_siglip-so400m-patch14-384_1796206135_output/nodes/eval_fwd/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_bwd": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/msrvtt_siglip-so400m-patch14-384/cache/msrvtt_siglip-so400m-patch14-384_1796206135_output/nodes/eval_bwd/dataflow_cache_step_step1.jsonl"
+    }
+  }
+}

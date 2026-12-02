@@ -1,0 +1,740 @@
+{
+ "baseline_minutes": {
+  "rule": 30,
+  "llm": 45,
+  "combo": 75,
+  "newop": 120
+ },
+ "models": {
+  "gpt-5.4-mini": {
+   "tasks": 19,
+   "pass@1": 18,
+   "pass@2": 19,
+   "baseline_total_min": 1200.0,
+   "effective_total_min": 83.8,
+   "time_reduction": 0.93,
+   "median_agent_min_successful": 2.99,
+   "max_agent_min_successful": 11.57,
+   "prompt_tokens": 8049832,
+   "completion_tokens": 201302,
+   "by_category": {
+    "rule": {
+     "n": 5,
+     "pass1": 5,
+     "pass2": 5,
+     "agent_min": 13.4,
+     "eff_min": 13.4,
+     "base_min": 150.0,
+     "reduction": 0.911
+    },
+    "llm": {
+     "n": 6,
+     "pass1": 5,
+     "pass2": 6,
+     "agent_min": 33.8,
+     "eff_min": 33.8,
+     "base_min": 270.0,
+     "reduction": 0.875
+    },
+    "combo": {
+     "n": 4,
+     "pass1": 4,
+     "pass2": 4,
+     "agent_min": 16.5,
+     "eff_min": 16.5,
+     "base_min": 300.0,
+     "reduction": 0.945
+    },
+    "newop": {
+     "n": 4,
+     "pass1": 4,
+     "pass2": 4,
+     "agent_min": 20.2,
+     "eff_min": 20.2,
+     "base_min": 480.0,
+     "reduction": 0.958
+    }
+   },
+   "per_task": [
+    {
+     "task": "R1",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.98,
+     "baseline_minutes": 30,
+     "effective_minutes": 0.98,
+     "turns": 8,
+     "tool_calls": 12,
+     "ops": [
+      "GeneralFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R2",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.73,
+     "baseline_minutes": 30,
+     "effective_minutes": 2.73,
+     "turns": 12,
+     "tool_calls": 24,
+     "ops": [
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R3",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.38,
+     "baseline_minutes": 30,
+     "effective_minutes": 1.38,
+     "turns": 10,
+     "tool_calls": 13,
+     "ops": [
+      "HashDeduplicateFilter",
+      "GeneralFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R4",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 7.23,
+     "baseline_minutes": 30,
+     "effective_minutes": 7.23,
+     "turns": 10,
+     "tool_calls": 13,
+     "ops": [
+      "GeneralFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R5",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.03,
+     "baseline_minutes": 30,
+     "effective_minutes": 1.03,
+     "turns": 10,
+     "tool_calls": 15,
+     "ops": [
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L1",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.57,
+     "baseline_minutes": 45,
+     "effective_minutes": 1.57,
+     "turns": 8,
+     "tool_calls": 12,
+     "ops": [
+      "TranslationGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L2",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 7.62,
+     "baseline_minutes": 45,
+     "effective_minutes": 7.62,
+     "turns": 20,
+     "tool_calls": 30,
+     "ops": [
+      "PromptedGenerator",
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L3",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 5.78,
+     "baseline_minutes": 45,
+     "effective_minutes": 5.78,
+     "turns": 20,
+     "tool_calls": 24,
+     "ops": [
+      "PromptedGenerator",
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L4",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.99,
+     "baseline_minutes": 45,
+     "effective_minutes": 2.99,
+     "turns": 14,
+     "tool_calls": 17,
+     "ops": [
+      "PromptedGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L5",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 4.26,
+     "baseline_minutes": 45,
+     "effective_minutes": 4.26,
+     "turns": 18,
+     "tool_calls": 25,
+     "ops": [
+      "PromptedGenerator",
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L6",
+     "category": "llm",
+     "pass@1": false,
+     "pass@2": true,
+     "attempts": 2,
+     "agent_minutes": 11.57,
+     "baseline_minutes": 45,
+     "effective_minutes": 11.57,
+     "turns": 33,
+     "tool_calls": 47,
+     "ops": [
+      "FormatStrPromptedGenerator",
+      "PandasOperator",
+      "GeneralFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C1",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.07,
+     "baseline_minutes": 75,
+     "effective_minutes": 2.07,
+     "turns": 11,
+     "tool_calls": 20,
+     "ops": [
+      "GeneralFilter",
+      "TranslationGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C2",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 10.43,
+     "baseline_minutes": 75,
+     "effective_minutes": 10.43,
+     "turns": 23,
+     "tool_calls": 35,
+     "ops": [
+      "PandasOperator",
+      "ShortTextSingleQAGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C3",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.65,
+     "baseline_minutes": 75,
+     "effective_minutes": 2.65,
+     "turns": 11,
+     "tool_calls": 18,
+     "ops": [
+      "GeneralFilter",
+      "PromptedFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C4",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.34,
+     "baseline_minutes": 75,
+     "effective_minutes": 1.34,
+     "turns": 9,
+     "tool_calls": 12,
+     "ops": [
+      "AlpacaMessagesGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N1",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 9.2,
+     "baseline_minutes": 120,
+     "effective_minutes": 9.2,
+     "turns": 10,
+     "tool_calls": 15,
+     "ops": [
+      "MobilePhoneMaskRefiner"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N2",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 4.94,
+     "baseline_minutes": 120,
+     "effective_minutes": 4.94,
+     "turns": 11,
+     "tool_calls": 16,
+     "ops": [
+      "ChineseCharacterCountOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N3",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 3.76,
+     "baseline_minutes": 120,
+     "effective_minutes": 3.76,
+     "turns": 11,
+     "tool_calls": 18,
+     "ops": [
+      "PriceStringToFloatOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N4",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.27,
+     "baseline_minutes": 120,
+     "effective_minutes": 2.27,
+     "turns": 10,
+     "tool_calls": 16,
+     "ops": [
+      "TagsListToStringOperator"
+     ],
+     "reason_last": "ok"
+    }
+   ]
+  },
+  "gpt-5.6-sol": {
+   "tasks": 19,
+   "pass@1": 19,
+   "pass@2": 19,
+   "baseline_total_min": 1200.0,
+   "effective_total_min": 24.2,
+   "time_reduction": 0.98,
+   "median_agent_min_successful": 0.71,
+   "max_agent_min_successful": 5.47,
+   "prompt_tokens": 5362634,
+   "completion_tokens": 34744,
+   "by_category": {
+    "rule": {
+     "n": 5,
+     "pass1": 5,
+     "pass2": 5,
+     "agent_min": 2.8,
+     "eff_min": 2.8,
+     "base_min": 150.0,
+     "reduction": 0.981
+    },
+    "llm": {
+     "n": 6,
+     "pass1": 6,
+     "pass2": 6,
+     "agent_min": 13.4,
+     "eff_min": 13.4,
+     "base_min": 270.0,
+     "reduction": 0.95
+    },
+    "combo": {
+     "n": 4,
+     "pass1": 4,
+     "pass2": 4,
+     "agent_min": 5.3,
+     "eff_min": 5.3,
+     "base_min": 300.0,
+     "reduction": 0.982
+    },
+    "newop": {
+     "n": 4,
+     "pass1": 4,
+     "pass2": 4,
+     "agent_min": 2.7,
+     "eff_min": 2.7,
+     "base_min": 480.0,
+     "reduction": 0.994
+    }
+   },
+   "per_task": [
+    {
+     "task": "R1",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.63,
+     "baseline_minutes": 30,
+     "effective_minutes": 0.63,
+     "turns": 8,
+     "tool_calls": 11,
+     "ops": [
+      "CharNumberFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R2",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.52,
+     "baseline_minutes": 30,
+     "effective_minutes": 0.52,
+     "turns": 8,
+     "tool_calls": 13,
+     "ops": [
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R3",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.46,
+     "baseline_minutes": 30,
+     "effective_minutes": 0.46,
+     "turns": 8,
+     "tool_calls": 11,
+     "ops": [
+      "HashDeduplicateFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R4",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.54,
+     "baseline_minutes": 30,
+     "effective_minutes": 0.54,
+     "turns": 8,
+     "tool_calls": 11,
+     "ops": [
+      "GeneralFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "R5",
+     "category": "rule",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.63,
+     "baseline_minutes": 30,
+     "effective_minutes": 0.63,
+     "turns": 8,
+     "tool_calls": 12,
+     "ops": [
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L1",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.15,
+     "baseline_minutes": 45,
+     "effective_minutes": 1.15,
+     "turns": 12,
+     "tool_calls": 17,
+     "ops": [
+      "TranslationGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L2",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.29,
+     "baseline_minutes": 45,
+     "effective_minutes": 2.29,
+     "turns": 25,
+     "tool_calls": 28,
+     "ops": [
+      "PromptedGenerator",
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L3",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.33,
+     "baseline_minutes": 45,
+     "effective_minutes": 2.33,
+     "turns": 17,
+     "tool_calls": 22,
+     "ops": [
+      "PromptedGenerator",
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L4",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 5.47,
+     "baseline_minutes": 45,
+     "effective_minutes": 5.47,
+     "turns": 7,
+     "tool_calls": 11,
+     "ops": [
+      "PromptedGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L5",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.27,
+     "baseline_minutes": 45,
+     "effective_minutes": 1.27,
+     "turns": 8,
+     "tool_calls": 12,
+     "ops": [
+      "PromptedGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "L6",
+     "category": "llm",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.93,
+     "baseline_minutes": 45,
+     "effective_minutes": 0.93,
+     "turns": 8,
+     "tool_calls": 14,
+     "ops": [
+      "AlpagasusSampleEvaluator",
+      "GeneralFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C1",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 1.14,
+     "baseline_minutes": 75,
+     "effective_minutes": 1.14,
+     "turns": 12,
+     "tool_calls": 19,
+     "ops": [
+      "CharNumberFilter",
+      "TranslationGenerator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C2",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 2.86,
+     "baseline_minutes": 75,
+     "effective_minutes": 2.86,
+     "turns": 20,
+     "tool_calls": 31,
+     "ops": [
+      "PandasOperator",
+      "PromptedGenerator",
+      "PandasOperator",
+      "PromptedGenerator",
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C3",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.77,
+     "baseline_minutes": 75,
+     "effective_minutes": 0.77,
+     "turns": 8,
+     "tool_calls": 15,
+     "ops": [
+      "CharNumberFilter",
+      "PromptedFilter"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "C4",
+     "category": "combo",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.51,
+     "baseline_minutes": 75,
+     "effective_minutes": 0.51,
+     "turns": 8,
+     "tool_calls": 11,
+     "ops": [
+      "PandasOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N1",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.71,
+     "baseline_minutes": 120,
+     "effective_minutes": 0.71,
+     "turns": 10,
+     "tool_calls": 13,
+     "ops": [
+      "ChineseMobileMaskingOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N2",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.61,
+     "baseline_minutes": 120,
+     "effective_minutes": 0.61,
+     "turns": 9,
+     "tool_calls": 12,
+     "ops": [
+      "ChineseCharacterCountOperator"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N3",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.67,
+     "baseline_minutes": 120,
+     "effective_minutes": 0.67,
+     "turns": 9,
+     "tool_calls": 13,
+     "ops": [
+      "PriceStringParser"
+     ],
+     "reason_last": "ok"
+    },
+    {
+     "task": "N4",
+     "category": "newop",
+     "pass@1": true,
+     "pass@2": true,
+     "attempts": 1,
+     "agent_minutes": 0.68,
+     "baseline_minutes": 120,
+     "effective_minutes": 0.68,
+     "turns": 10,
+     "tool_calls": 14,
+     "ops": [
+      "StringListJoinOperator"
+     ],
+     "reason_last": "ok"
+    }
+   ]
+  }
+ }
+}

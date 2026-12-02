@@ -1,0 +1,32 @@
+{
+  "task": "flickr30k",
+  "model": "clip-vit-large-patch14",
+  "method": "dual softmax (DSL) inference re-ranking",
+  "temperature": 100.0,
+  "num_texts": 5000,
+  "num_media": 1000,
+  "text_to_image": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.647,
+      "recall@5": 0.871,
+      "recall@10": 0.9216
+    },
+    "dsl": {
+      "recall@1": 0.6828,
+      "recall@5": 0.9012,
+      "recall@10": 0.9432
+    }
+  },
+  "image_to_text": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.853,
+      "recall@5": 0.973,
+      "recall@10": 0.993
+    },
+    "dsl": {
+      "recall@1": 0.916,
+      "recall@5": 0.986,
+      "recall@10": 0.994
+    }
+  }
+}

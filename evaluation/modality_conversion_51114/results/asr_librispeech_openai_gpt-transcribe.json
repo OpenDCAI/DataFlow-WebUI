@@ -1,0 +1,74 @@
+{
+  "requirement": "5.1.1.1.4 (4) speech transcription error rate <= 5%",
+  "corpus": "librispeech",
+  "language": "en",
+  "metric": "WER",
+  "asr_model": "openai/gpt-transcribe",
+  "utterances_in": 200,
+  "utterances_scored": 200,
+  "scoring_default": {
+    "corpus_rate_normalized": 0.020861555134109998,
+    "corpus_rate_basic": 0.021915584415584416,
+    "ci95_normalized": [
+      0.014714204867006225,
+      0.027192748600373233
+    ],
+    "counts": {
+      "basic": {
+        "substitutions": 60,
+        "deletions": 16,
+        "insertions": 5,
+        "errors": 81,
+        "reference_units": 3696,
+        "rate": 0.021915584415584416
+      },
+      "normalized": {
+        "substitutions": 60,
+        "deletions": 12,
+        "insertions": 5,
+        "errors": 77,
+        "reference_units": 3691,
+        "rate": 0.020861555134109998
+      }
+    },
+    "utterances_with_errors": 47,
+    "truncated_or_empty_outputs": {
+      "n": 0,
+      "errors": 0,
+      "ids": []
+    }
+  },
+  "primary": "scoring_default",
+  "primary_rate": 0.020861555134109998,
+  "pass": true,
+  "nodes": {
+    "prep": {
+      "name": "SpeechInputPreparer",
+      "status": "completed",
+      "input_count": 200,
+      "sample_count": 200,
+      "conversion_rate": 1.0
+    },
+    "seg": {
+      "name": "SpeechSegmentGenerator",
+      "status": "completed",
+      "input_count": 200,
+      "sample_count": 200,
+      "conversion_rate": 1.0
+    },
+    "asr": {
+      "name": "Speech2TextGenerator",
+      "status": "completed",
+      "input_count": 200,
+      "sample_count": 200,
+      "conversion_rate": 1.0
+    },
+    "score": {
+      "name": "BenchmarkErrorRateEvaluator",
+      "status": "completed",
+      "input_count": 200,
+      "sample_count": 200,
+      "conversion_rate": 1.0
+    }
+  }
+}

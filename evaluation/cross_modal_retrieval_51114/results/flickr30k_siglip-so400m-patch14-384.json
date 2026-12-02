@@ -1,0 +1,57 @@
+{
+  "task": "flickr30k",
+  "model": "siglip-so400m-patch14-384",
+  "embed_protocol": "jina (APIMultimodalEmbeddingServing)",
+  "elapsed_seconds": 174.2,
+  "dataset": "Flickr30K 1K test (Karpathy split)",
+  "num_images": 1000,
+  "num_captions": 5000,
+  "text_to_image": {
+    "recall@1": 0.8302,
+    "recall@5": 0.961,
+    "recall@10": 0.9794,
+    "num_queries": 5000,
+    "num_candidates": 1000,
+    "num_excluded": 0,
+    "direction_hint": "text_embedding -> image_embedding"
+  },
+  "image_to_text": {
+    "recall@1": 0.943,
+    "recall@5": 0.997,
+    "recall@10": 0.998,
+    "num_queries": 1000,
+    "num_candidates": 5000,
+    "num_excluded": 0,
+    "direction_hint": "image_embedding -> text_embedding"
+  },
+  "nodes": {
+    "img_emb": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 5000,
+      "sample_count": 5000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/flickr30k_siglip-so400m-patch14-384/cache/flickr30k_siglip-so400m-patch14-384_1796205952_output/nodes/img_emb/dataflow_cache_step_step1.jsonl"
+    },
+    "txt_emb": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 5000,
+      "sample_count": 5000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/flickr30k_siglip-so400m-patch14-384/cache/flickr30k_siglip-so400m-patch14-384_1796205952_output/nodes/txt_emb/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_fwd": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 5000,
+      "sample_count": 5000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/flickr30k_siglip-so400m-patch14-384/cache/flickr30k_siglip-so400m-patch14-384_1796205952_output/nodes/eval_fwd/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_bwd": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 5000,
+      "sample_count": 5000,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/flickr30k_siglip-so400m-patch14-384/cache/flickr30k_siglip-so400m-patch14-384_1796205952_output/nodes/eval_bwd/dataflow_cache_step_step1.jsonl"
+    }
+  }
+}
