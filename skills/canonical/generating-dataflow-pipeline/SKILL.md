@@ -255,6 +255,29 @@ before binding parameters:
   sampled paths) — treat both as real signals, not noise
 - relative media paths resolve against the dataset file's directory; do not
   "fix" a path by making it absolute against the current working directory
+- a generic `input_key` whose default is a media column name
+  (`input_key='audio_path'`, `'image_path'`) expects that modality too
+
+### Multimodal servings (MCP mode)
+
+Multimodal operators take backends through init params other than
+`llm_serving`. `get_operator_detail_by_name` marks every such param with
+`"serving": {"multi": ..., "required": ...}`:
+
+- fill each marked param with a serving **id** from `list_serving`, choosing
+  the `cls_name` the operator needs, e.g. `vlm_serving` → `APIVLMServing_openai`,
+  `tts_serving` → `APITTSServing`, `alignment_serving` →
+  `APIForcedAlignerServing`, `embedding_serving` of `MultimodalEmbeddingGenerator`
+  → `APIMultimodalEmbeddingServing`. `Speech2TextGenerator.llm_serving` takes an
+  `APIASRServing`, not a chat model.
+- `"multi": true` (names ending in `_servings`, e.g. `teacher_servings`) takes a
+  list of ids: `["id1", "id2"]`
+- `"required": false` (e.g. `retry_serving`) may be omitted
+- if the needed class is missing from `list_serving`, ask the user to create it
+  (`list_serving_classes` shows its params); do not substitute a chat serving
+- leave output directories (`save_dir`, `output_dir`, `output_*_dir`) at their
+  defaults: the harness puts relative ones under the node's cache directory, so
+  generated media is previewable per node
 
 ### Execution-failure repair loop (MANDATORY — MCP mode)
 

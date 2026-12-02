@@ -107,13 +107,18 @@ If your extension uses a different namespace, extend the `_gather_single_operato
 
 ## Serving registration
 
-Multimodal operators that call external VLM or ASR APIs need a serving instance. The harness provides a registration hook:
+The serving registry exposes the API servings shipped with DataFlow:
+`APILLMServing_request`, `APIVLMServing_openai`, `APIASRServing`,
+`APITTSServing`, `APIForcedAlignerServing`, `APIDiarizationServing`,
+`APISEDServing`, `APIEmbeddingServing`, `APIMultimodalEmbeddingServing`,
+`APIRerankServing` and `LocalVectorRetrievalServing`. Classes missing from the
+installed DataFlow are skipped. An extension can add more:
 
 ```python
 from app.services.serving_registry import register_serving_class
 
 class MultimodalAPIServing(LLMServingABC):
-    def __init__(self, api_key: str, model: str = "gpt-4o", ...):
+    def __init__(self, api_url: str, key_name_of_api_key: str = "DF_MY_KEY", ...):
         ...
     def generate_from_input(self, user_inputs, system_prompt):
         ...
@@ -122,7 +127,38 @@ class MultimodalAPIServing(LLMServingABC):
 register_serving_class("MultimodalAPIServing", MultimodalAPIServing)
 ```
 
-Once registered, `MultimodalAPIServing` appears in the serving registry under that cls_name and pipeline configs can reference it via `llm_serving`. Because multimodal operators (`Speech2TextGenerator`, `PromptedVQAGenerator`, stub operators) receive their serving instance through the standard `llm_serving` init parameter, the existing serving dispatch path works with no harness changes.
+### How operators receive servings
+
+`app/services/serving_params.py` treats an operator `__init__` parameter as a
+serving reference when its name is `serving`, ends in `_serving` (one id) or
+`_servings` (a list of ids), or its annotation is `LLMServingABC` or a
+`*ServingProtocol`. The pipeline config stores serving **ids**; the engine and
+the Ray worker build one instance per id per run, so operators sharing a serving
+share the instance. Servings that themselves take a serving
+(`LocalVectorRetrievalServing.embedding_serving`) are resolved recursively.
+
+API keys: for every class with a `key_name_of_api_key` parameter the API exposes a
+write-only `api_key` field. At build time the key is exported to the env var named
+by `key_name_of_api_key`, or `DF_API_KEY_<serving id>` if none is set.
+
+Empty required serving params are filled when `DEFAULT_SERVING_FILLING` is on,
+preferring a serving of the class the operator expects
+(`expected_serving_classes()` in `serving_registry.py`; e.g.
+`Speech2TextGenerator.llm_serving` → `APIASRServing`). Optional serving params
+left empty keep the operator default.
+
+## Paths written by operators
+
+Operators run with the working directory switched to `api_pipelines/`. Before an
+operator is built and run, `app/services/path_params.py` rewrites relative
+values of output locations (`save_dir`, `output_dir`, `output_*_dir`,
+`output_*_path`, `progress_dir`, `intermediate_dir`), including operator
+defaults that the config does not set, to the node cache directory
+`cache_local/<task>_output/nodes/<node_id>/`. Relative input roots (`image_root`,
+`media_root`, `input_*_path`, ...) resolve against the dataset file's directory.
+Absolute paths and URLs are left unchanged.
+
+Async operators (`async def run`, e.g. `RetrievalGenerator`) are awaited.
 
 ## Pipeline validation
 

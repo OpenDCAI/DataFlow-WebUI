@@ -50,6 +50,7 @@ Not sure which? The [root README](../README.md) has a 30-second comparison, or r
 | [multimodal/data-format-spec.md](multimodal/data-format-spec.md) | Record schema, path conventions, modality inference, merge semantics |
 | [multimodal/operator-integration-guide.md](multimodal/operator-integration-guide.md) | Building and packaging multimodal operators, serving hook, demo pipeline |
 | [multimodal/conversion-retention-rules.md](multimodal/conversion-retention-rules.md) | 转化率/留存率 calculation rules and acceptance verification procedure |
+| [multimodal/requirements-mapping.md](multimodal/requirements-mapping.md) | 需求清单逐条对应的算子 / harness 能力、缺口与待定口径 |
 
 ## Editing docs and skills
 

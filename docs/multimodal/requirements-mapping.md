@@ -1,0 +1,96 @@
+# 需求清单 ↔ 实现对照（fgw 语料技术攻关及功能清单 0817）
+
+本文把需求表 8 行逐条对到 harness（本仓库）和多模态算子仓
+（DataFlow-KPS-2026）中的实现，并列出尚未覆盖的部分和待定口径。
+验收指标的测试方案、benchmark 定义和第三方测评不在本文范围内。
+
+接入方式：在 harness 的 Python 环境中以 editable 方式安装 KPS 算子仓
+（`pip install -e <DataFlow-KPS-2026>`，或 `uv pip install -e`）。
+启动时 `dataflow_setup.sync_new_api_pipelines` 会把算子仓新增的示例
+pipeline 复制到 `data/dataflow_core/api_pipelines/`，它们随后作为模板出现在画布中。
+
+## 5.1.1.1.4 跨模态数据对齐与融合
+
+| 能力 | 实现 |
+|---|---|
+| 图 / 文 / 视频统一向量 | `MultimodalEmbeddingGenerator` + `APIMultimodalEmbeddingServing`（jina / dashscope / vllm 协议；无原生视频支持时抽帧后均值池化） |
+| 清洗未对齐的图文、视文对 | `CrossModalSimilarityFilter`（余弦相似度低于阈值的行被剔除） |
+| 图文匹配 Recall@1、视频检索 Recall@10 | `CrossModalRetrievalEvaluator`（逐行排名 + 汇总 JSON；支持一图多描述分组，可评测双向检索） |
+| 多分支融合 | harness DAG 的 merge 节点：按 `id` 键或行序对齐，列名冲突时自动重命名 |
+| 示例 | 模板 Cross Modal Retrieval Pipeline |
+
+未覆盖 / 待定：Recall 和语音错误率的达标依赖所选模型与 benchmark，“主流 benchmark”的定义待讨论；“长链融合相对单模态提升 ≥5%”需要训练或评测实验来支撑。
+
+## 5.1.4.1 自然语言 → 算法代码
+
+harness 的 skills（`generating-dataflow-pipeline`、`dataflow-operator-builder`），
+加上 MCP 工具和算子库。这部分能力在多模态改造前已具备，本轮未改动。
+待定：开发周期缩短 60% 的测试方案。
+
+## 5.1.4.2 算法代码 → 可复用算子
+
+`register_operator` MCP 工具（持久化 manifest，并对 Ray worker 热加载）以及
+`dataflow-operator-builder` skill。多模态算子约定见
+`skills/canonical/dataflow-operator-builder/references/multimodal-contract.md`。
+10 个行业案例由库帕思提供。
+
+## 5.1.4.3 自驱动调试与自愈
+
+`get_execution_error_detail` MCP 工具（返回失败节点、输入样本、报错信息）
+以及 skill 中的执行失败修复循环；每个节点的 `conversion_rate` 记录在 `operators_detail`
+（口径见 `conversion-retention-rules.md`）。
+待定：“低质量数据转化率 ≥85%、高质量语料留存率 ≥90%”放在本行的含义及其测试方法。
+
+## 5.1.5.1 自然语言生成视觉内容
+
+| 能力 | 算子 |
+|---|---|
+| 文生图（技能路由 / 分解-验证迭代） | `SkillRouteImageGenerator`、`DecomposeVerifyImageGenerator` |
+| 文生视频 | `SkillRouteVideoGenerator`、`DecomposeSynthesizeVideoGenerator` |
+| 产物校验 | `GeneratedArtifactFilter` |
+| 图文一致性评估 | `ImageMatchEvaluator`（VLM 判定）、`CrossModalSimilarityFilter`（向量相似度） |
+| 模板 | Agent Image / Video Generation Pipeline |
+
+## 5.1.5.2 图像 / 视频 → 文本
+
+| 能力 | 算子 |
+|---|---|
+| 图像 VQA | `PromptedVQAGenerator` |
+| 中文视觉 CoT 数据链 | `ImageQAQualityFilter` → `ChineseImageQARefiner` → `VisualCoTDifficultyFilter` → `VisualCoTTaskGenerator`，以及 `VisualCoTCandidateEvaluator` |
+| 模板 | Chinese Visual Cot Pipeline |
+
+**缺口：视频理解（视频描述、时序推理）算子尚无实现。** harness 中只有占位算子
+`VideoCaptionStub`。此项已反馈给需求方。
+
+## 5.1.5.3 音频 ↔ 文本
+
+| 能力 | 算子 |
+|---|---|
+| 语音转写（含切分、VAD、声音事件、说话人、强制对齐） | `SpeechInputPreparer`、`SpeechSegmentGenerator`、`Speech2TextGenerator`、`SoundEventDetectionGenerator`、`SpeakerDiarizationGenerator`、`SpeechForcedAlignmentGenerator`、`SpeechTimelineMapper` |
+| 顺滑 | `TranscriptSmoothingRefiner` |
+| 中英翻译（文本 / 语音记录） | `TranslationGenerator`、`SpeechTranslationGenerator`、`TranslationQualityEvaluator` |
+| 语音合成 | `TTSGenerator`、`AudioFormatNormalizer`、`AudioMetadataEvaluator` |
+| 质量与 CER/WER | `ASRQualityEvaluator`、`BenchmarkErrorRateEvaluator` |
+| 语音 RAG | `TranscriptChunkGenerator`、`SpeechRAGDocumentGenerator`、`SpeechRAGAnswerGenerator` |
+| 模板 | Core Speech ASR Generate / Benchmark / TTS / RAG Build / RAG Query |
+
+待定：方言识别的覆盖范围取决于所接 ASR 模型；CER 测试集需自定义。
+
+## 5.1.5.4 算子驱动的长链编排
+
+harness 的 DAG 编排：多分支、merge、逐节点存储、节点级媒体预览，以及转化率 / 留存率记录。
+上面各模态的算子都可以在画布中串并联。需求表中举例的“视频转文本 → 摘要 → 生图”
+链路受 5.1.5.2 的视频缺口影响，暂时无法搭建。
+
+## 接入时做的工程改动（摘要）
+
+- serving：按参数名（`*_serving` / `*_servings`）或类型注解识别；构造任意已注册的
+  serving 类（VLM / ASR / TTS / 对齐 / 分离 / SED / embedding / rerank / 检索）；
+  按算子推断默认 serving 类型。
+- 路径：相对输出目录统一落到节点缓存目录下，相对输入根目录按数据集目录解析。
+- 存储：节点读取 JSONL 时保留 JSON 类型（字符串 id、嵌套语音记录）。
+- 异步：支持 `async def run` 的算子。
+- 算子仓：单个算子导入失败不再导致整个注册表无法枚举（distflow）。
+- 已知遗留：算子仓 `test_register.py` 对 10 个语音 / 视觉生成算子报 run() 参数命名不规范
+  （`resume`、`progress_dir`、`prompt_output_key` 等）。这些问题合并前已存在，
+  需要由算子作者决定是否改名，因为改名会影响已有的调用方。
