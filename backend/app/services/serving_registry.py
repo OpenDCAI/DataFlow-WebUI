@@ -42,16 +42,30 @@ SERVING_CLS_REGISTRY = {
 
 
 
-# Serving classes a parameter most likely wants, used only when
-# DEFAULT_SERVING_FILLING picks a serving for an empty required parameter.
+# Serving classes a parameter expects.  Used to pick a default serving for an
+# empty required parameter and to warn when a configured serving has another
+# class.  Operator-specific entries win over the parameter-name entries
+# (Speech2TextGenerator takes its ASR backend through ``llm_serving``).
 _PREFERRED_CLASSES = {
     "vlm_serving": ("APIVLMServing_openai",),
     "tts_serving": ("APITTSServing",),
     "asr_serving": ("APIASRServing",),
     "alignment_serving": ("APIForcedAlignerServing",),
     "rerank_serving": ("APIRerankServing",),
-    "embedding_serving": ("APIEmbeddingServing",),
+    "embedding_serving": ("APIEmbeddingServing", "APIMultimodalEmbeddingServing"),
 }
+_OPERATOR_PREFERRED_CLASSES = {
+    ("Speech2TextGenerator", "llm_serving"): ("APIASRServing",),
+    ("Speech2TextGenerator", "retry_serving"): ("APIASRServing",),
+    ("SpeakerDiarizationGenerator", "serving"): ("APIDiarizationServing",),
+    ("SoundEventDetectionGenerator", "serving"): ("APISEDServing",),
+    ("MultimodalEmbeddingGenerator", "embedding_serving"): ("APIMultimodalEmbeddingServing",),
+}
+
+
+def expected_serving_classes(operator: str, param_name: str) -> tuple:
+    """Serving classes ``operator.param_name`` expects; empty when unknown."""
+    return _OPERATOR_PREFERRED_CLASSES.get((operator, param_name)) or _PREFERRED_CLASSES.get(param_name, ())
 
 # Classes whose test endpoint can send a plain text prompt.
 CHAT_SERVING_CLASSES = ("APILLMServing_request", "APIVLMServing_openai")
@@ -72,15 +86,19 @@ def takes_api_key(cls_name: str) -> bool:
         return False
 
 
-def pick_default_serving_id(all_servings: Dict[str, Any] | None, param_name: str) -> str | None:
+def pick_default_serving_id(
+    all_servings: Dict[str, Any] | None, param_name: str, operator: str = ""
+) -> str | None:
     """Pick a serving for an empty required parameter (DEFAULT_SERVING_FILLING)."""
     if not all_servings:
         return None
-    preferred = _PREFERRED_CLASSES.get(param_name)
+    preferred = expected_serving_classes(operator, param_name)
     if preferred:
         for sid, info in all_servings.items():
             if (info or {}).get("cls_name") in preferred:
                 return sid
+        if operator and (operator, param_name) in _OPERATOR_PREFERRED_CLASSES:
+            return None  # a chat serving would only fail later with a confusing error
     ids = list(all_servings)
     if param_name == "embedding_serving" and len(ids) > 1:
         return ids[1]  # legacy convention: the second registered serving is the embedder
@@ -98,7 +116,7 @@ def make_serving_resolver(lookup, all_servings_fn=None, default_filling: bool = 
     default_id = None
     if default_filling and all_servings_fn is not None:
         def default_id(spec):
-            return pick_default_serving_id(all_servings_fn(), spec.name)
+            return pick_default_serving_id(all_servings_fn(), spec.name, spec.owner)
     return ServingResolver(lookup, SERVING_CLS_REGISTRY, default_id=default_id)
 
 

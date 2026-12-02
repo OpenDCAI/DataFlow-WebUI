@@ -307,13 +307,13 @@ class DataFlowEngine:
                                 "Serving configuration not found",
                                 context={"operator": op_name, "param_name": spec.name},
                             )
-                        value = pick_default_serving_id(registry._get_all(), spec.name)
+                        value = pick_default_serving_id(registry._get_all(), spec.name, spec.owner)
                         if not value:
                             raise DataFlowEngineError(
                                 "No available Serving configuration",
                                 context={"operator": op_name, "param_name": spec.name},
                             )
-                        dataflow_runtime["serving_defaults"][spec.name] = value
+                        dataflow_runtime["serving_defaults"][f"{spec.owner}.{spec.name}"] = value
                         logger.info(f"Operator {op_name}: {spec.name} defaults to serving {value}")
                     for serving_id in collect_serving_ids(value, registry._get, SERVING_CLS_REGISTRY):
                         info = registry._get(serving_id)
@@ -800,7 +800,8 @@ class DataFlowEngine:
 
                         try:
                             with redirect_stdout(f_stdout), redirect_stderr(f_stderr):
-                                operator.run(**run_params)
+                                from app.services.operator_call import call_operator_run
+                                call_operator_run(operator, **run_params)
                         finally:
                             stdout_str = f_stdout.getvalue()
                             stderr_str = f_stderr.getvalue()

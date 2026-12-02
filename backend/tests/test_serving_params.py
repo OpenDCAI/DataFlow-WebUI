@@ -163,3 +163,21 @@ def test_registry_marks_serving_params_of_multimodal_operators():
     assert set(marked["DecomposeVerifyImageGenerator"]) == {"llm_serving", "vlm_serving"}
     assert marked["VisualCoTTaskGenerator"]["teacher_servings"]["multi"] is True
     assert set(marked["TTSGenerator"]) == {"tts_serving"}
+
+
+def test_default_serving_respects_operator_specific_class():
+    from app.services.serving_registry import pick_default_serving_id
+    servings = {
+        "chat": {"cls_name": "APILLMServing_request"},
+        "asr": {"cls_name": "APIASRServing"},
+        "vlm": {"cls_name": "APIVLMServing_openai"},
+    }
+    assert pick_default_serving_id(servings, "llm_serving", "Speech2TextGenerator") == "asr"
+    assert pick_default_serving_id(servings, "llm_serving", "PromptedGenerator") == "chat"
+    assert pick_default_serving_id(servings, "vlm_serving", "ImageMatchEvaluator") == "vlm"
+    # no ASR serving registered: do not silently hand a chat model to the ASR operator
+    assert pick_default_serving_id({"chat": servings["chat"]}, "llm_serving", "Speech2TextGenerator") is None
+
+
+def test_spec_records_owner_class():
+    assert serving_param_specs(MultiServingOp.__init__)["vlm_serving"].owner == "MultiServingOp"

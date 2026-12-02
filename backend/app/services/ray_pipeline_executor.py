@@ -250,7 +250,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         serving_resolver = ServingResolver(
             lambda sid: _serving_map.get(sid),
             SERVING_CLS_REGISTRY,
-            default_id=lambda spec: _serving_defaults.get(spec.name),
+            default_id=lambda spec: _serving_defaults.get(f"{spec.owner}.{spec.name}"),
         )
         db_manager_instance_map: Dict[Any, DatabaseManager] = {}
         run_op = []
@@ -613,7 +613,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
 
                     try:
                         with redirect_stdout(f_stdout), redirect_stderr(f_stderr):
-                            operator.run(**run_params)
+                            from app.services.operator_call import call_operator_run
+                            call_operator_run(operator, **run_params)
                     finally:
                         stdout_str = f_stdout.getvalue()
                         stderr_str = f_stderr.getvalue()

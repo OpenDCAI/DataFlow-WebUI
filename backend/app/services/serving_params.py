@@ -34,6 +34,7 @@ class ServingParamSpec:
     name: str
     multi: bool       # value is a list of serving ids
     required: bool    # operator has no default for this parameter
+    owner: str = ""   # class whose __init__ declares the parameter
 
 
 def _annotation_mentions_serving(annotation: Any) -> bool:
@@ -66,7 +67,7 @@ def _annotation_is_collection(annotation: Any) -> bool:
         return False
 
 
-def serving_param_spec(param: inspect.Parameter) -> Optional[ServingParamSpec]:
+def serving_param_spec(param: inspect.Parameter, owner: str = "") -> Optional[ServingParamSpec]:
     """Return a spec when ``param`` is a serving reference, else ``None``."""
     name = param.name
     annotation = param.annotation
@@ -86,7 +87,7 @@ def serving_param_spec(param: inspect.Parameter) -> Optional[ServingParamSpec]:
         # without one; the harness has always default-filled it.
         name == "llm_serving" and param.default is None
     )
-    return ServingParamSpec(name=name, multi=multi, required=required)
+    return ServingParamSpec(name=name, multi=multi, required=required, owner=owner)
 
 
 def serving_param_specs(func: Any) -> Dict[str, ServingParamSpec]:
@@ -95,11 +96,12 @@ def serving_param_specs(func: Any) -> Dict[str, ServingParamSpec]:
         sig = inspect.signature(func)
     except (TypeError, ValueError):
         return {}
+    owner = (getattr(func, "__qualname__", "") or "").split(".")[0]
     specs: Dict[str, ServingParamSpec] = {}
     for p in sig.parameters.values():
         if p.name == "self" or p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD):
             continue
-        spec = serving_param_spec(p)
+        spec = serving_param_spec(p, owner)
         if spec:
             specs[p.name] = spec
     return specs

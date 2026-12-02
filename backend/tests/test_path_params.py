@@ -68,3 +68,27 @@ def test_param_modality_from_default_column_name():
     assert media_assets.infer_param_modality("input_key", "prompt") == media_assets.TEXT
     assert media_assets.infer_param_modality("output_key", "image_path") == media_assets.TEXT
     assert media_assets.infer_param_modality("input_image_key", None) == media_assets.IMAGE
+
+
+def test_async_operator_run_is_awaited():
+    import asyncio
+    from app.services.operator_call import call_operator_run
+
+    class AsyncOp:
+        ran = False
+
+        async def run(self, storage=None, output_key="x"):
+            await asyncio.sleep(0)
+            AsyncOp.ran = True
+            return output_key
+
+    class SyncOp:
+        def run(self, storage=None):
+            return "sync"
+
+    assert call_operator_run(AsyncOp(), output_key="y") == "y" and AsyncOp.ran
+    assert call_operator_run(SyncOp()) == "sync"
+
+    async def inside_loop():
+        return call_operator_run(AsyncOp(), output_key="z")
+    assert asyncio.run(inside_loop()) == "z"

@@ -56,7 +56,17 @@ class Settings(BaseSettings):
         "Text2Qa Pipeline",
         "Text2Sql Pipeline Refine",
         "Text2Sql Pipeline Gen",
-        "Double Column Input"
+        "Double Column Input",
+        # Multimodal pipelines shipped with the DataFlow-KPS operator repository
+        "Agent Image Generation Pipeline",
+        "Agent Video Generation Pipeline",
+        "Chinese Visual Cot Pipeline",
+        "Core Speech Asr Generate Pipeline",
+        "Core Speech Benchmark Pipeline",
+        "Core Speech Tts Pipeline",
+        "Core Speech Rag Build Pipeline",
+        "Core Speech Rag Query Pipeline",
+        "Cross Modal Retrieval Pipeline",
     }
     # Please input your custom DataFlow extensions here, the system will try to dynamically load them at runtime
     _DATAFLOW_EXTENSIONS = [
