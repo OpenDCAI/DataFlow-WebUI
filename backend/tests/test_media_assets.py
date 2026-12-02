@@ -60,6 +60,7 @@ def test_normalize_media_path(tmp_path):
 
 
 def test_normalize_input_file(tmp_path):
+    (tmp_path / "a.png").write_bytes(b"x")  # only existing files are anchored
     src = tmp_path / "in.jsonl"
     rows = [{"image": "a.png", "text": "rel/not/a/media"}, {"image": "/abs/b.png", "text": "t"}]
     src.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
@@ -112,3 +113,21 @@ def test_guess_media_type():
     assert ma.guess_media_type("a.webp") == "image/webp"
     assert ma.guess_media_type("a.mp4") == "video/mp4"
     assert ma.guess_media_type("a.flac") == "audio/flac"
+
+
+def test_normalize_input_file_keeps_id_like_values(tmp_path):
+    import json
+    from app.services import media_assets
+
+    (tmp_path / "images").mkdir()
+    (tmp_path / "images" / "a.jpg").write_bytes(b"x")
+    src = tmp_path / "in.jsonl"
+    src.write_text(json.dumps({"image": "images/a.jpg", "image_id": "a.jpg", "id": "a.jpg#0",
+                               "gallery": ["images/a.jpg", "missing.jpg"]}) + "\n", encoding="utf-8")
+    dst = tmp_path / "out.jsonl"
+    changed = media_assets.normalize_input_file(str(src), str(dst), ["image", "image_id", "id", "gallery"])
+    row = json.loads(dst.read_text(encoding="utf-8"))
+    assert row["image"] == str(tmp_path / "images" / "a.jpg")
+    assert row["image_id"] == "a.jpg" and row["id"] == "a.jpg#0"  # not files: untouched
+    assert row["gallery"] == [str(tmp_path / "images" / "a.jpg"), "missing.jpg"]
+    assert changed == 2

@@ -202,6 +202,19 @@ def _iter_local_paths(value: Any) -> Iterable[str]:
             yield stripped
 
 
+def _anchor_existing(value: Any, base_dir: str) -> Any:
+    """Like ``normalize_media_path`` but only rewrites relative values that point
+    to an existing file.  Columns are classified as media by sampling, so an id
+    such as ``"1007129816.jpg#0"`` can sit in a "media" column; it must not be
+    turned into a path."""
+    if isinstance(value, list):
+        return [_anchor_existing(item, base_dir) for item in value]
+    anchored = normalize_media_path(value, base_dir)
+    if anchored is value or anchored == value:
+        return value
+    return anchored if isinstance(anchored, str) and os.path.exists(anchored) else value
+
+
 def normalize_input_file(
     src_path: str,
     dst_path: str,
@@ -224,7 +237,7 @@ def normalize_input_file(
             if isinstance(record, dict):
                 for field in media_fields:
                     if field in record:
-                        new_value = normalize_media_path(record[field], base_dir)
+                        new_value = _anchor_existing(record[field], base_dir)
                         if new_value != record[field]:
                             changed += 1
                             record[field] = new_value
