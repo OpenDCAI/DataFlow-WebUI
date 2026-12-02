@@ -1162,6 +1162,27 @@ class PipelineRegistry:
                         field_name=serving_id,
                         available_fields=current_fields,
                     ))
+                else:
+                    # A serving of the wrong class (a chat model for an ASR or
+                    # VLM param) only fails deep inside the operator at run time.
+                    from app.services.serving_registry import expected_serving_classes
+                    expected = expected_serving_classes(op_name, param_name)
+                    actual = (container.serving_registry._get(serving_id) or {}).get("cls_name")
+                    if expected and actual not in expected:
+                        warnings.append(self._make_validation_issue(
+                            level="warning",
+                            code="serving_class_mismatch",
+                            message=(
+                                f"算子 '{op_name}' 的 {param_name} 期望 {' / '.join(expected)}，"
+                                f"但 serving '{serving_id}' 是 {actual}。"
+                            ),
+                            operator_index=idx,
+                            operator_name=op_name,
+                            param_name=param_name,
+                            field_name=serving_id,
+                            available_fields=current_fields,
+                            repair_hint=f"在 list_serving 中选择 cls_name 为 {' / '.join(expected)} 的 serving。",
+                        ))
 
         if "prompt_template" in init_def_names and init_params.get("prompt_template") is not None:
             prompt_template_value = init_params.get("prompt_template")

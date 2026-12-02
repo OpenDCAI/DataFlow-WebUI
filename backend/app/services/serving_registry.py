@@ -62,6 +62,14 @@ _OPERATOR_PREFERRED_CLASSES = {
     ("SpeakerDiarizationGenerator", "serving"): ("APIDiarizationServing",),
     ("SoundEventDetectionGenerator", "serving"): ("APISEDServing",),
     ("MultimodalEmbeddingGenerator", "embedding_serving"): ("APIMultimodalEmbeddingServing",),
+    # Chinese visual CoT chain: every model call carries images.
+    ("ChineseImageQARefiner", "llm_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTDifficultyFilter", "llm_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTDifficultyFilter", "verifier_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTTaskGenerator", "teacher_servings"): ("APIVLMServing_openai",),
+    ("VisualCoTTaskGenerator", "verifier_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTCandidateEvaluator", "llm_serving"): ("APIVLMServing_openai",),
+    ("PromptedVQAGenerator", "llm_serving"): ("APIVLMServing_openai",),
 }
 
 
