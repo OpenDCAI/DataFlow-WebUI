@@ -70,6 +70,8 @@ _OPERATOR_PREFERRED_CLASSES = {
     ("VisualCoTTaskGenerator", "verifier_serving"): ("APIVLMServing_openai",),
     ("VisualCoTCandidateEvaluator", "llm_serving"): ("APIVLMServing_openai",),
     ("PromptedVQAGenerator", "llm_serving"): ("APIVLMServing_openai",),
+    ("VideoCaptionGenerator", "vlm_serving"): ("APIVLMServing_openai",),
+    ("VideoQAGenerator", "vlm_serving"): ("APIVLMServing_openai",),
 }
 
 

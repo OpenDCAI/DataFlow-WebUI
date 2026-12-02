@@ -264,6 +264,14 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         _load_all_operators(OPERATOR_REGISTRY)
         from app.services.execution_graph import build_graph
         _graph = build_graph(pipeline_config)
+        if _graph.explicit_edges and not _graph.valid:
+            # A broken DAG must not silently run as a linear chain: the
+            # failure would surface later as a confusing missing-field error.
+            _graph_errors = [i.message for i in _graph.issues if i.level == "error"]
+            raise DataFlowEngineError(
+                "Invalid pipeline DAG: " + "; ".join(_graph_errors),
+                context={"graph_issues": [i.__dict__ for i in _graph.issues]},
+            )
         for op_idx, op in enumerate(operators):
             op_name = op.get("name", f"Operator_{op_idx}")
             op_key = f"{op_name}_{op_idx}"

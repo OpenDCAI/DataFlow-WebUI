@@ -511,6 +511,14 @@ class DataFlowEngine:
             _node_run_map: Dict[str, tuple] = {}  # node_id → (operator, run_params, op_name, op_key)
             from app.services.execution_graph import build_graph
             _graph = build_graph(pipeline_config)
+            if _graph.explicit_edges and not _graph.valid:
+                # A broken DAG must not silently run as a linear chain: the
+                # failure would surface later as a confusing missing-field error.
+                _graph_errors = [i.message for i in _graph.issues if i.level == "error"]
+                raise DataFlowEngineError(
+                    "Invalid pipeline DAG: " + "; ".join(_graph_errors),
+                    context={"graph_issues": [i.__dict__ for i in _graph.issues]},
+                )
             operators = pipeline_config.get("operators", [])
             
             add_log("init", f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
