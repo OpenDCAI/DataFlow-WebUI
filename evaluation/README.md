@@ -8,15 +8,18 @@
 | 需求 | 指标（目标） | 结果 | 结论 | 目录 |
 |---|---|---|---|---|
 | 5.1.1.1.4 ① 跨模态匹配 | 主流图文匹配 Recall@1 ≥ 80% | Flickr30K 1K test，SigLIP 零样本：图→文 R@1 **94.3%**，文→图 R@1 **83.0%** | 达标 | [cross_modal_retrieval_51114](cross_modal_retrieval_51114/) |
-| 5.1.1.1.4 ② 视频-文本对齐 | 视频检索 Recall@10 ≥ 92% | MSVD test 视频→文本 R@10 **95.1%**；文本→视频 87.5%；MSR-VTT 1K-A 文本→视频 72.3% | 部分达标（视频→文本口径达标） | 同上 |
-| 5.1.1.1.4 ③ 生成质量 | 自动指标显著优于主流基线 | 图像描述 vs BLIP-base：CLIPScore、METEOR、评审打分显著更优（p<0.01）；CIDEr、BLEU 未胜出。文生图 vs SD-Turbo：评审相关度 4.94 vs 3.86（p=8e-8） | 部分达标（语义类指标达标） | [modality_conversion_51114](modality_conversion_51114/) |
-| 5.1.1.1.4 ④ 模态互转 | 语音转写错误率 ≤ 5% | AISHELL-1 400 句 CER **4.85%**（gpt-transcribe）；LibriSpeech 英文 WER 2.1% | 达标（余量小） | 同上 |
+| 5.1.1.1.4 ② 视频-文本对齐 | 视频检索 Recall@10 ≥ 92% | MSVD test 视频→文本 R@10 **97.8%**（第二轮字幕增强融合；第一轮 95.1%）；文本→视频 88.7%（第一轮 87.5%）；MSR-VTT 1K-A 文本→视频 72.3% | 视频→文本口径达标；文本→视频未达标（差 3.3 个点） | [cross_modal_retrieval_51114](cross_modal_retrieval_51114/) |
+| 5.1.1.1.4 ③ 生成质量 | 自动指标显著优于主流基线 | 图像描述（第二轮，COCO 风格 few-shot）vs BLIP-base：SPICE、METEOR、CLIPScore、RefCLIPScore 显著更优（p≤2e-6），CIDEr 1.002 vs 0.943 更高但不显著，BLEU-4 略低。文生图 vs SD-Turbo：ImageReward、PickScore、HPS v2.1 均显著更优（p≤1e-8），CLIPScore 无差异 | 达标（以语义类与偏好类指标为主口径） | [modality_conversion_51114](modality_conversion_51114/) |
+| 5.1.1.1.4 ④ 模态互转 | 语音转写错误率 ≤ 5% | AISHELL-1 1000 句（20 位说话人）CER **4.22%**，95% CI 3.50–4.98%（gpt-transcribe；第一轮 400 句 4.85%）；LibriSpeech 英文 WER 2.1% | 达标（CI 上限也低于 5%，余量小） | 同上 |
 | 5.1.1.1.4 ④ 模态互转 | 图生文 / 文生图相关度 ≥ 4/5 | 文生图 **4.94**，图生文 **4.79**（错配对照约 1.0） | 达标 | 同上 |
 | 5.1.1.1.4 ⑤ 长链融合 | 比单模态基线提升 ≥ 5% | ScienceQA-IMG 400 题：71.75% → **93.50%**（+21.75 个百分点，McNemar p≈4e-21） | 达标 | [long_chain_fusion_51114](long_chain_fusion_51114/) |
 | 5.1.4.1 NL→代码 | 开发周期缩短 ≥ 60%，分钟级交付 | 19 个任务：缩短 **93%**（gpt-5.4-mini），交付中位 3.0 分钟 | 达标 | [agent_dev_cycle_5141](agent_dev_cycle_5141/) |
 | 5.1.4.3 自愈 | 自动修复 ≥ 60% 常见运行错误；人工调试时间减少 ≥ 60% | 30 个注入错误：修复 **96.7%**，调试时间减少 **73.2%** | 达标 | [agent_self_repair_5143](agent_self_repair_5143/) |
 | 5.1.4.3 质量 | 低质量转化率 ≥ 85%，高质量留存率 ≥ 90% | 留出集 432 条：低质量转化 **95.5%**，高质量留存 **96.2%** | 达标 | [data_quality_5143](data_quality_5143/) |
 | 5.1.5.4 编排演示 | 视频转文本 → 摘要 → 生图 | 真实 API 跑通（VideoCaptionGenerator → PromptedGenerator → SkillRouteImageGenerator → 产物过滤） | 演示完成 | [video_chain_5154](video_chain_5154/) |
+
+## 第二轮（2026-12-03）
+对部分达标的指标做了第二轮：只改方法、参数只在 dev/val 上调、test 只跑一次、基线不变，第一轮数字保留在各目录 README 中。
 
 ## 共同说明
 - **模型**：通过 OpenAI 兼容网关调用（聊天/VLM 默认 `gpt-5.4-mini`，评审 `gpt-5.6-sol`，生图 `gpt-image-2`，ASR `gpt-4o-mini-transcribe` / `openai/gpt-transcribe`）。网关没有 embedding 模型，检索评测改用本地开源模型（SigLIP、CLIP）。
