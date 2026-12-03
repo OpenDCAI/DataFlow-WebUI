@@ -407,6 +407,9 @@ jobs:
   backend:
     name: Harness runtime
     runs-on: ubuntu-latest
+    env:
+      # Pinned resolution so pip does not backtrack for half an hour; see the file header.
+      PIP_CONSTRAINT: ${{ github.workspace }}/.github/ci-constraints.txt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -416,6 +419,7 @@ jobs:
           cache-dependency-path: |
             backend/requirements.txt
             backend/requirements-dev.txt
+            .github/ci-constraints.txt
 
       # This must exercise the product path, not merely install the package
       # list. It catches a missing runtime dependency, a stale DataFlow CLI
