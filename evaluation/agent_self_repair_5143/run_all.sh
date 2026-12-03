@@ -3,9 +3,9 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-/data/hrm/.venv-mm/bin/python}
-cd "$HERE/../../backend"
+cd "$HERE/../../backend" || exit 1
 "$PY" "$HERE/verify_cases.py"                      # bases pass, broken cases fail
-for round in 1 2 3 4 5; do                         # resumes; re-runs cases hit by gateway faults
+for _ in 1 2 3 4 5; do                             # resumes; re-runs cases hit by gateway faults
   "$PY" "$HERE/run_self_repair.py" --model gpt-5.4-mini --out "$HERE/results/raw_gpt-5.4-mini.jsonl"
 done
 # optional: stronger model on the same cases
