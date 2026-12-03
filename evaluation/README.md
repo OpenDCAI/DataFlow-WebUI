@@ -22,4 +22,4 @@
 - **模型**：通过 OpenAI 兼容网关调用（聊天/VLM 默认 `gpt-5.4-mini`，评审 `gpt-5.6-sol`，生图 `gpt-image-2`，ASR `gpt-4o-mini-transcribe` / `openai/gpt-transcribe`）。网关没有 embedding 模型，检索评测改用本地开源模型（SigLIP、CLIP）。
 - **人工基线**：5.1.4.1 和 5.1.4.3 没有做真人实验，人工基线是写明了拆分依据的保守估算。
 - **样本规模**：都是知名基准的子集，规模较小；大规模数据集不在本轮范围内。
-- **推理模型**：网关上的推理模型会返回 `reasoning_content`。把模型回复写进数据的 serving，应设置 `APILLMServing_request(keep_reasoning=False)`；默认值 True 保持上游原有行为。
+- **推理模型**：网关上的推理模型会返回 `reasoning_content`。`APILLMServing_request` 现在默认 `keep_reasoning=False`，只保留最终回复，思考过程不会写进数据；需要保留时显式设为 True。部分评测是在这项改动之前跑的，脚本里显式做了同样的处理，结论不受影响。
