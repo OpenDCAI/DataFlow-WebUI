@@ -1,0 +1,31 @@
+{
+  "task": "msvd_test",
+  "method": "dual softmax (DSL) re-ranking on the round-2 fused scores",
+  "transductive": true,
+  "note": "supplementary only; uses the whole test query set",
+  "temperature": 100.0,
+  "plain_fused (= operator)": {
+    "text_to_video": {
+      "recall@1": 0.5613,
+      "recall@5": 0.8175,
+      "recall@10": 0.8868
+    },
+    "video_to_text": {
+      "recall@1": 0.8134,
+      "recall@5": 0.9612,
+      "recall@10": 0.9776
+    }
+  },
+  "dsl": {
+    "text_to_video": {
+      "recall@1": 0.56,
+      "recall@5": 0.8145,
+      "recall@10": 0.8792
+    },
+    "video_to_text": {
+      "recall@1": 0.8627,
+      "recall@5": 0.9582,
+      "recall@10": 0.9791
+    }
+  }
+}

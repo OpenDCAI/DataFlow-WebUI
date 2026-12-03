@@ -6,8 +6,15 @@ Derived from /data/hrm/claude-tmp/clip_jina_server.py; adds SigLIP support
 POST /v1/embeddings {"model", "input": [{"text": ...} | {"image": url_or_data_uri} | "text"]}
   -> {"data": [{"index", "embedding"}], "model"}   (L2-normalised vectors)
 
+Round 2: a sentence-transformers style text encoder directory (BERT/MPNet with a
+1_Pooling/config.json, e.g. BAAI/bge-large-en-v1.5, sentence-transformers/all-mpnet-base-v2)
+is also accepted; it serves text only (CLS or mean pooling as configured, L2-normalised).
+CLIP/SigLIP behaviour is unchanged.
+
 Usage: CUDA_VISIBLE_DEVICES=4 python embed_server.py <model_dir> <port>
 """
+import json
+import os
 import base64
 import io
 import re
@@ -27,8 +34,15 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 dtype = torch.float16 if device == "cuda" else torch.float32
 model = AutoModel.from_pretrained(MODEL_DIR, dtype=dtype).to(device).eval()
 IS_SIGLIP = "siglip" in model.config.model_type
-image_processor = AutoImageProcessor.from_pretrained(MODEL_DIR)
-if IS_SIGLIP:
+POOLING_CFG = os.path.join(MODEL_DIR, "1_Pooling", "config.json")
+IS_SENTENCE = os.path.isfile(POOLING_CFG)  # sentence-transformers text encoder
+image_processor = None if IS_SENTENCE else AutoImageProcessor.from_pretrained(MODEL_DIR)
+if IS_SENTENCE:
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
+    POOL_CLS = json.load(open(POOLING_CFG)).get("pooling_mode_cls_token", False)
+    _st_cfg = os.path.join(MODEL_DIR, "sentence_bert_config.json")
+    MAX_LEN = json.load(open(_st_cfg)).get("max_seq_length", 512) if os.path.isfile(_st_cfg) else 512
+elif IS_SIGLIP:
     # SiglipTokenizer needs the compiled sentencepiece package, which is not in this env.
     # The fast tokenizer from tokenizer.json plus SigLIP's text canonicalisation (lower-case,
     # strip punctuation, collapse spaces) gives identical ids; see siglip_tok_check.py.
@@ -61,6 +75,17 @@ def embed_texts(texts):
     out = []
     for s in range(0, len(texts), MICRO):
         chunk = texts[s:s + MICRO]
+        if IS_SENTENCE:
+            enc = tokenizer(chunk, return_tensors="pt", padding=True, truncation=True, max_length=MAX_LEN)
+            enc = {k: v.to(device) for k, v in enc.items()}
+            hidden = model(**enc).last_hidden_state.float()
+            if POOL_CLS:
+                pooled = hidden[:, 0]
+            else:
+                mask = enc["attention_mask"].unsqueeze(-1).float()
+                pooled = (hidden * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
+            out.append(torch.nn.functional.normalize(pooled, dim=-1))
+            continue
         if IS_SIGLIP:  # SigLIP was trained with max_length padding (64 tokens)
             enc = tokenizer([canonicalize(t) for t in chunk], return_tensors="pt", padding="max_length",
                             truncation=True, max_length=64)
@@ -102,6 +127,8 @@ def embeddings(body: dict):
             for (i, _), v in zip(texts, embed_texts([t for _, t in texts])):
                 out[i] = v.cpu().tolist()
         if images:
+            if IS_SENTENCE:
+                raise HTTPException(400, "this server is a text-only sentence encoder")
             pil = list(pool.map(load_image, [r for _, r in images]))
             for (i, _), v in zip(images, embed_images(pil)):
                 out[i] = v.cpu().tolist()
