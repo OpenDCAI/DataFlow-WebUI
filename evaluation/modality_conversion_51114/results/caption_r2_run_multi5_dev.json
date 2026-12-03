@@ -1,0 +1,22 @@
+{
+  "variant": "multi5",
+  "split": "dev",
+  "model": "gpt-5.4-mini",
+  "n": 100,
+  "prompts": {
+    "caption": "You are five different crowd workers writing captions for the image, as in the COCO Captions dataset, where every image gets 5 captions from 5 different people. Follow the original COCO caption annotation instructions:\n- Describe all the important parts of the scene.\n- Do not start the sentence with \"There is\".\n- Do not describe unimportant details.\n- Do not describe things that might have happened in the future or past.\n- Do not describe what a person might say.\n- Do not give people proper names.\n- The sentence should contain at least 8 words.\nWrite like an ordinary person, not an expert: use simple, common words (\"a man\", \"a woman\", \"a group of people\", \"a plate of food\", \"a city street\") instead of precise or technical terms, and only mention colors, text or small objects when they are central to the scene. Each caption must be ONE plain sentence of about 9-11 words.\nExamples of captions written by COCO annotators for other images:\n- A planter box of vegetables in a fenced garden.\n- People on sitting on steps near a river.\n- A man swings a tennis racket at a game.\n- A woman is standing in front of a table with wine.\n- Two brown and white cows are standing in a barren field.\n- A tennis player hitting a serve on the court.\n- Two cats sit inside of a full refrigerator, looking downward.\n- A woman is riding the waves on a surfboard.\n- A bathroom with a white toilet and a sink.\n- Woman in a black jacket sitting on a park bench.\n- A tall white cow with long horns standing in a  field.\n- People crossing a street under street signs at an intersection.\nWrite 5 different captions for this image, one per line, with no numbering and nothing else. Each line must be a complete caption on its own."
+  },
+  "empty": 0,
+  "candidates_per_image": {
+    "5": 100
+  },
+  "nodes": {
+    "caption": {
+      "name": "PromptedVQAGenerator",
+      "status": "completed",
+      "input_count": 100,
+      "sample_count": 100,
+      "conversion_rate": 1.0
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "coco_10684",
+    "ours_round2": "A man rides a surfboard over a large ocean wave.",
+    "ours_round1": "A man rides a surfboard on a breaking wave in the ocean.",
+    "blip": "a man surfing in the ocean",
+    "reference_0": "A man riding a wave on top of a surfboard."
+  },
+  {
+    "id": "coco_12115",
+    "ours_round2": "A man stands among bird cages in a crowded market.",
+    "ours_round1": "A man stands in a crowded market surrounded by bird cages.",
+    "blip": "a man in a bird market",
+    "reference_0": "Man in a coat walking with other people in the background."
+  },
+  {
+    "id": "coco_13490",
+    "ours_round2": "Peanut butter is spread on slices of green bread.",
+    "ours_round1": "A knife spreads nut butter on green bread beside jars on a cutting board.",
+    "blip": "a sandwich and a knife on a cutting board",
+    "reference_0": "A white plate topped with mint angel food cake."
+  },
+  {
+    "id": "coco_14781",
+    "ours_round2": "An open newspaper lies on the floor before a toilet.",
+    "ours_round1": "A newspaper lies on the tiled floor in front of a toilet.",
+    "blip": "a toilet in a bathroom",
+    "reference_0": "A news paper sitting on a floor next to a toilet."
+  },
+  {
+    "id": "coco_15017",
+    "ours_round2": "A man holding a racket stands on a tennis court.",
+    "ours_round1": "A man holding a tennis racket on a clay tennis court.",
+    "blip": "a man playing tennis on a tennis court",
+    "reference_0": "A tennis ball is coming toward a man"
+  },
+  {
+    "id": "coco_18519",
+    "ours_round2": "A man wearing protective gear jumps in a skate park.",
+    "ours_round1": "A man on inline skates jumps above a concrete skatepark bowl.",
+    "blip": "a skateboarder doing a trick",
+    "reference_0": "A young man riding a skateboard down the side of a ramp."
+  },
+  {
+    "id": "coco_39202",
+    "ours_round2": "A woman prepares fresh bread in a busy kitchen.",
+    "ours_round1": "A cook prepares burgers at a counter in a commercial kitchen.",
+    "blip": "a woman cooking in a kitchen",
+    "reference_0": "A very pretty girl working with some food in a kitchen."
+  },
+  {
+    "id": "coco_54899",
+    "ours_round2": "A man and woman play a video game together.",
+    "ours_round1": "A man and woman hold game controllers inside a living room.",
+    "blip": "two people playing a video game",
+    "reference_0": "Couple of people standing in room playing with the Wii"
+  }
+]

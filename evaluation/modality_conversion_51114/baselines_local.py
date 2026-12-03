@@ -9,6 +9,7 @@
            (the model card setting).
 
 Usage:  CUDA_VISIBLE_DEVICES=<free gpu> python baselines_local.py blip|sdturbo
+        python baselines_local.py blip <items.jsonl> <out.jsonl>   (round 2: BLIP on the dev split)
 """
 import json
 import os
@@ -37,7 +38,10 @@ if which == "blip":
         torch.load(path / "pytorch_model.bin", map_location="cpu", weights_only=True), strict=False)
     print("missing:", missing, "unexpected:", unexpected)
     model = model.to(dev, dtype).eval()
-    items = [json.loads(l) for l in open(DATA / "coco" / "items.jsonl", encoding="utf-8")]
+    # optional args (round 2 dev split): items.jsonl and output path
+    items_path = Path(sys.argv[2]) if len(sys.argv) > 2 else DATA / "coco" / "items.jsonl"
+    out_path = Path(sys.argv[3]) if len(sys.argv) > 3 else DATA / "captions_blip.jsonl"
+    items = [json.loads(l) for l in open(items_path, encoding="utf-8")]
     out = []
     for i in range(0, len(items), 8):
         batch = items[i:i + 8]
@@ -53,7 +57,7 @@ if which == "blip":
             text = text[len("a picture of"):].strip() if text.startswith("a picture of") else text
             out.append({"id": it["id"], "image_path": it["image_path"], "caption": text})
         print(i, out[-1]["caption"], flush=True)
-    (DATA / "captions_blip.jsonl").write_text(
+    out_path.write_text(
         "\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n", encoding="utf-8")
 
 elif which == "sdturbo":
