@@ -83,13 +83,13 @@ jobs:
           # correctly refuses (exit 2), which would make the conflict tests
           # pass for the wrong reason.
           python3 -c "
-import sys
-try:
-    import tomllib
-except ModuleNotFoundError:
-    import tomli  # noqa: F401
-print('TOML parser available')
-"
+          import sys
+          try:
+              import tomllib
+          except ModuleNotFoundError:
+              import tomli  # noqa: F401
+          print('TOML parser available')
+          "
 
       - name: MCP config merge refuses unsafe edits
         run: |
@@ -171,10 +171,10 @@ print('TOML parser available')
           # leaving the routing table pointing at absent files.
           # One id per line; printed individually so the shell word-splits it.
           ids=$(python3 -c "
-import json
-for s in json.load(open('installers/skills.manifest.json'))['skills']:
-    print(s['id'])
-")
+          import json
+          for s in json.load(open('installers/skills.manifest.json'))['skills']:
+              print(s['id'])
+          ")
           for dir in .cursor/skills .codex/skills; do
             for id in $ids; do
               [ -r "$dir/$id/SKILL.md" ] || { echo "::error::$dir/$id/SKILL.md missing"; fail=1; }
