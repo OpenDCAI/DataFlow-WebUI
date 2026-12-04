@@ -153,6 +153,18 @@ def _gather_single_operator(
 
 # --- 3. Public service class ---
 
+def operator_class(name: str):
+    """The registered operator class for ``name``, or ``None`` when absent.
+
+    Released open-dataflow raises ``KeyError`` for an unknown name while the
+    KPS fork returns ``None``; callers want one answer for "not installed".
+    """
+    try:
+        return OPERATOR_REGISTRY.get(name)
+    except KeyError:
+        return None
+
+
 def _load_all_operators(registry) -> None:
     """Import every operator; one broken module must not hide the rest.
 

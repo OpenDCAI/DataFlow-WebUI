@@ -17,7 +17,16 @@ import pytest
 pytest.importorskip("dataflow", reason="open-dataflow not installed")
 from dataflow.utils.registry import OPERATOR_REGISTRY  # noqa: E402
 
-if OPERATOR_REGISTRY.get("SkillRouteImageGenerator") is None:
+def _has_operator(name):
+    # Released open-dataflow raises KeyError for an unknown name; the KPS fork
+    # returns None. Either way this means the operator is not installed.
+    try:
+        return OPERATOR_REGISTRY.get(name) is not None
+    except KeyError:
+        return False
+
+
+if not _has_operator("SkillRouteImageGenerator"):
     pytest.skip("installed DataFlow has no KPS core_vision operators", allow_module_level=True)
 
 from dataflow.core import LLMServingABC  # noqa: E402

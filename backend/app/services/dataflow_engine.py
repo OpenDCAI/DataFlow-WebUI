@@ -291,7 +291,8 @@ class DataFlowEngine:
             op_name = op.get("name", f"Operator_{op_idx}")
             logger.info(f"[{op_idx+1}/{len(operators)}] Initializing operator: {op_name}")
             init_entries = op.get("params", {}).get("init", [])
-            op_cls = OPERATOR_REGISTRY.get(extract_class_name(op_name))
+            from app.services.operator_registry import operator_class
+            op_cls = operator_class(extract_class_name(op_name))
 
             # Serving-typed params (llm_serving, vlm_serving, teacher_servings, ...):
             # copy every referenced registry entry, including servings nested in
@@ -540,7 +541,8 @@ class DataFlowEngine:
                     init_params = {}
                     run_params = {}
                     operator_cls_name = extract_class_name(op_name)
-                    operator_cls = OPERATOR_REGISTRY.get(operator_cls_name)
+                    from app.services.operator_registry import operator_class
+                    operator_cls = operator_class(operator_cls_name)
                     if not operator_cls:
                         raise DataFlowEngineError(
                             f"Operator类未找到: {operator_cls_name}",

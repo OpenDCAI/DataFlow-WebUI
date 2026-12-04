@@ -287,7 +287,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 run_params = {}
 
                 operator_cls_name = extract_class_name(op_name)
-                operator_cls = OPERATOR_REGISTRY.get(operator_cls_name)
+                from app.services.operator_registry import operator_class
+                operator_cls = operator_class(operator_cls_name)
                 if not operator_cls:
                     raise DataFlowEngineError(
                         f"Operator class not found: {operator_cls_name}",

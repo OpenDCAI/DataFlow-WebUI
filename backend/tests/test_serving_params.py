@@ -156,7 +156,16 @@ def test_registry_marks_serving_params_of_multimodal_operators():
     from dataflow.utils.registry import OPERATOR_REGISTRY
 
     names = ["DecomposeVerifyImageGenerator", "VisualCoTTaskGenerator", "TTSGenerator"]
-    if not all(OPERATOR_REGISTRY.get(n) for n in names):
+
+    def installed(name):
+        # Released open-dataflow raises KeyError for an unknown name; the KPS
+        # fork returns None.
+        try:
+            return OPERATOR_REGISTRY.get(name) is not None
+        except KeyError:
+            return False
+
+    if not all(installed(n) for n in names):
         pytest.skip("installed DataFlow has no KPS multimodal operators")
     marked = {}
     for name in names:
