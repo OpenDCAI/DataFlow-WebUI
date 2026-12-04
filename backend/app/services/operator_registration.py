@@ -52,7 +52,12 @@ _BANNED_IMPORTS = {
 # ``open`` is deliberately NOT banned: media-generating operators must write
 # image/audio/video files (see mm_stubs). This check narrows the blast radius
 # for accidental host access, it is not a sandbox.
+# Bare builtins an operator must never call.
 _BANNED_CALLS = {"eval", "exec", "compile", "__import__", "breakpoint", "input"}
+# Attribute calls to reject by method name alone. "compile" is deliberately
+# absent: re.compile() is how text operators pre-compile their patterns, and
+# a module attribute named compile is not the builtin.
+_BANNED_CALL_ATTRS = {"eval", "exec", "__import__", "breakpoint"}
 _BANNED_ATTRS = {"system", "popen"}  # os.system, os.popen
 _BANNED_DUNDERS = {
     "__subclasses__", "__globals__", "__builtins__", "__loader__",
@@ -121,7 +126,7 @@ def _static_safety_check(tree: ast.AST, class_name: str) -> None:
                 raise OperatorRegistrationError(
                     f"不允许调用 '{func.id}'：算子不应动态执行代码。"
                 )
-            if isinstance(func, ast.Attribute) and func.attr in _BANNED_CALLS | _BANNED_ATTRS:
+            if isinstance(func, ast.Attribute) and func.attr in _BANNED_CALL_ATTRS | _BANNED_ATTRS:
                 raise OperatorRegistrationError(
                     f"不允许调用 '*.{func.attr}'：算子不应动态执行代码或直接访问系统。"
                 )

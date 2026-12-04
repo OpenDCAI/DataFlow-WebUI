@@ -236,3 +236,29 @@ def test_register_refuses_overwrite(tmp_path, monkeypatch):
             extension_package="user_ops",
             module_path="core_text/generate",
         )
+
+
+@pytest.mark.parametrize("call", [
+    "re.compile(r\"\\d+\")",
+    "pattern.sub(\"\", text)",
+])
+def test_allows_regex_precompilation(call):
+    """re.compile is how text operators pre-compile patterns, not dynamic execution."""
+    code = "import re\n" + GOOD_CODE.replace(
+        "        df[output_key] = df[input_key].astype(str).str.upper()",
+        f"        {call}\n        df[output_key] = df[input_key].astype(str).str.upper()",
+    )
+    assert reg.validate_operator_source(code, "MyUppercaseOperator") is not None
+
+
+@pytest.mark.parametrize("call", [
+    "compile(src, \"<s>\", \"exec\")",
+    "obj.eval(src)",
+])
+def test_still_rejects_builtin_compile_and_attribute_eval(call):
+    code = GOOD_CODE.replace(
+        "        df[output_key] = df[input_key].astype(str).str.upper()",
+        f"        {call}\n        df[output_key] = df[input_key].astype(str).str.upper()",
+    )
+    with pytest.raises(reg.OperatorRegistrationError, match="不允许"):
+        reg.validate_operator_source(code, "MyUppercaseOperator")
