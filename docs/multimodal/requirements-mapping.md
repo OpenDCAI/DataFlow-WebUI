@@ -119,6 +119,7 @@ harness 的 DAG 编排：多分支、merge、逐节点存储、节点级媒体�
 - 存储：节点读取 JSONL 时保留 JSON 类型（字符串 id、嵌套语音记录）。
 - 异步：支持 `async def run` 的算子。
 - 算子仓：单个算子导入失败不再导致整个注册表无法枚举（distflow）。
-- 已知遗留：算子仓 `test_register.py` 对 10 个语音 / 视觉生成算子报 run() 参数命名不规范
-  （`resume`、`progress_dir`、`prompt_output_key` 等）。这些问题合并前已存在，
-  需要由算子作者决定是否改名，因为改名会影响已有的调用方。
+- 算子命名：合并前有 10 个语音 / 视觉生成算子的 run() 参数不符合 `input_` / `output_` 规范。
+  已在算子仓 PR #7 统一改名：`*_output_key` → `output_*_key`、`progress_dir` → `output_progress_dir`，
+  `resume` / `policy` / `short_audio_transport` 移到 `__init__`。`test_register` 现为 0 违规。
+  这是不兼容改名，外部调用方需同步参数名。

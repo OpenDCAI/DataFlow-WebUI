@@ -152,7 +152,7 @@ left empty keep the operator default.
 Operators run with the working directory switched to `api_pipelines/`. Before an
 operator is built and run, `app/services/path_params.py` rewrites relative
 values of output locations (`save_dir`, `output_dir`, `output_*_dir`,
-`progress_dir`, `intermediate_dir`), including operator
+`output_progress_dir`, `intermediate_dir`), including operator
 defaults that the config does not set, to the node cache directory
 `cache_local/<task>_output/nodes/<node_id>/`. Relative input roots (`image_root`,
 `media_root`, `input_*_dir`, ...) resolve against the dataset file's directory.

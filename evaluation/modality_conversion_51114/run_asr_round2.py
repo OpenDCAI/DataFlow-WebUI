@@ -53,7 +53,7 @@ result, nodes = H.execute(tag, H.dataset("aishell_r2_records", inputs), [
         "llm_serving": asr, "system_prompt": "", "validate_inputs": True, "keep_empty_transcripts": True,
         "strict": True, "retry_on_abnormal": True},
         {"input_record_key": "speech_result", "output_transport_dir": str(WORK / "asr_transport"),
-         "progress_dir": str(WORK / "progress_asr")}),
+         "output_progress_dir": str(WORK / "progress_asr")}),
     *ops,
 ], [{"source": "prep", "target": "seg"}, {"source": "seg", "target": "asr"}, *edges])
 if any(nodes.get(n["id"], {}).get("status") != "completed" for n in ops):

@@ -6,7 +6,7 @@ in (or read from) the harness source tree.  Before an operator is constructed
 or run, the executor rewrites such values:
 
 * **output locations** (``save_dir``, ``output_dir``, ``output_*_dir``,
-  ``progress_dir``, ...) -> under the node's own cache dir,
+  ``output_progress_dir``, ...) -> under the node's own cache dir,
   so generated media lives next to the node output and is served by the
   task media endpoint;
 * **input roots** (``image_root``, ``media_root``, ``input_*_dir``, ...) ->

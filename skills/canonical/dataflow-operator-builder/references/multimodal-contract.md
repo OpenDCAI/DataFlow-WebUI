@@ -13,7 +13,7 @@ Follow these naming conventions for `run()` parameters:
 | `input_image_key`, `*_image_key`, `*_image_path` | image | `input_image_key`, `src_image_key` |
 | `input_audio_key`, `*_audio_key`, `*_audio_path`, `speech_key` | audio | `input_audio_key`, `speech_key` |
 | `input_video_key`, `*_video_key`, `*_video_path` | video | `input_video_key` |
-| `output_key`, `*_output_key` | text/generic output | `output_key`, `caption_output_key` |
+| `output_key`, `output_*_key` | text/generic output | `output_key`, `output_caption_key` |
 
 These names are matched case-insensitively as whole words or underscore-separated segments (so `imagepath` does not match `image`). The implementation is `infer_param_modality()` in the `media_assets` service module.
 

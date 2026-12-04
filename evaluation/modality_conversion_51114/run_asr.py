@@ -64,7 +64,7 @@ else:
             "llm_serving": asr, "system_prompt": "", "validate_inputs": True, "keep_empty_transcripts": True,
             "strict": True, "retry_on_abnormal": True},
             {"input_record_key": "speech_result", "output_transport_dir": str(WORK / "asr_transport"),
-             "progress_dir": str(WORK / "progress_asr")}),
+             "output_progress_dir": str(WORK / "progress_asr")}),
         *ops,
     ], [{"source": "prep", "target": "seg"}, {"source": "seg", "target": "asr"}, *edges])
     asr_nodes = {}
