@@ -84,6 +84,7 @@ class Agent:
                 f.write(json.dumps(event, ensure_ascii=False) + "\n")
 
     def _chat(self, messages):
+        last_error = ""
         for attempt in range(8):
             try:
                 t = time.time()
@@ -107,11 +108,15 @@ class Agent:
                     time.sleep(wait)
                     continue
                 return r.choices[0].message
-            except Exception as e:  # gateway 503 etc.
-                self._log({"type": "llm_error", "error": str(e)[:300]})
+            except Exception as e:  # gateway 503, quota exhausted, etc.
+                last_error = str(e)[:300]
+                self._log({"type": "llm_error", "error": last_error})
                 self.infra_wait += 5 * (attempt + 1)
                 time.sleep(5 * (attempt + 1))
-        raise GatewayError("LLM call failed repeatedly (gateway errors or tools dropped)")
+        # Surface the actual cause: an exhausted API quota and a dropped-tools route
+        # both ended up as the same opaque message, which cost real debugging time.
+        detail = f"; last error: {last_error}" if last_error else "; tools/system prompt dropped by the gateway"
+        raise GatewayError("LLM call failed repeatedly" + detail)
 
     def run(self, system: str, user: str, on_tool=None) -> dict:
         t0 = time.time()
