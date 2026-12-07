@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 CYCLE_DIR = HERE.parent / "agent_dev_cycle_5141"  # 复用 5.1.4.1 的 harness 环境与 agent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(CYCLE_DIR))
+from index_store import OperatorIndex  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="gpt-5.4-mini")
@@ -49,6 +50,8 @@ agent_mod.TOOL_RESULT_LIMIT = 40000
 OPS_DIR = HERE / "results" / "generated_operators"
 OPS_DIR.mkdir(parents=True, exist_ok=True)
 OPS_INDEX = HERE / "results" / "generated_ops.json"
+# run_all.sh runs three workers at once; the index needs a lock and atomic writes.
+INDEX = OperatorIndex(OPS_INDEX)
 
 
 # ------------------------------------------------------------------ 算子契约核查
@@ -102,16 +105,6 @@ def contract_report(name: str, code: str) -> dict:
     return rep
 
 
-def load_index() -> dict:
-    if OPS_INDEX.exists():
-        return json.loads(OPS_INDEX.read_text(encoding="utf-8"))
-    return {}
-
-
-def save_index(idx: dict):
-    OPS_INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
-
-
 # ------------------------------------------------------------------ 环境
 t_init = time.time()
 env = HarnessEnv(Path(args.work) / f"{args.model}_{os.getpid()}")
@@ -156,7 +149,7 @@ def run_once(case: dict, attempt: int) -> dict:
     env.reset(f"{cid}_a{attempt}")
     prereg_name, prereg_note = None, ""
     if case["kind"] == "reuse":
-        idx = load_index()
+        idx = INDEX.load()
         entry = idx.get(case["reuse_of"])
         if not entry:
             return {"case": cid, "infra_error": f"no stored operator for {case['reuse_of']}; run it first"}
@@ -244,10 +237,11 @@ def run_once(case: dict, attempt: int) -> dict:
     # 成功的 new 案例：保存算子源码，供复用案例预注册与 README 展示
     if ok and case["kind"] == "new" and new_used:
         entry = next(r for r in registered if r["name"] in new_used)
-        idx = load_index()
-        idx[cid] = {**entry, "case": cid, "industry": case["industry"],
-                    "contract": next(c for c in contracts if c["name"] == entry["name"])}
-        save_index(idx)
+        def record(idx, cid=cid, entry=entry, case=case, contracts=contracts):
+            idx[cid] = {**entry, "case": cid, "industry": case["industry"],
+                        "contract": next(c for c in contracts if c["name"] == entry["name"])}
+
+        INDEX.update(record)
         (OPS_DIR / f"{cid}_{entry['name']}.py").write_text(
             f"# 由 agent 在案例 {cid}（{case['industry']}）中自动生成并通过 register_operator 注册\n"
             f"# module_path = {entry['module_path']}, extension_package = {entry['extension_package']}\n"
