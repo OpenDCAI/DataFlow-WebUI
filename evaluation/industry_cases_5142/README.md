@@ -326,6 +326,7 @@ cd ../../backend && /data/hrm/.venv-mm/bin/python ../evaluation/industry_cases_5
 | `index_store.py` | 算子索引的进程锁 + 原子写入（`run_all.sh` 三路并行时防止丢更新/读到半个文件） |
 | `test_index_store.py` | 索引并发测试：3 进程 × 25 次写不丢条目，并发读不会读到坏 JSON |
 | `test_cases_checkers.py` | 检查器自测：M1 去标识化只有忠实输出才通过（删内容、漏占位符、残留标识符均判失败） |
+| `results/recheck_M1_strict_checker.jsonl` | M1 检查器改严后的重跑记录（success=True，62.6s），文件名刻意不匹配 `raw_*.jsonl` 以免被重复汇总 |
 | `results/summary.json` | 汇总数字 + 逐案例明细 + 10 个算子的契约核查结果 |
 | `results/raw_*.jsonl` | 每次运行一行的原始记录（成功与否、检查器理由、耗时、轮次、工具调用、token、所用算子） |
 | `results/generated_operators/*.py` | **agent 自动生成并注册的 10 个算子源码**（评审重点） |
