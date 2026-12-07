@@ -122,9 +122,14 @@ large; duplicate operators are the main source of pipeline-maintenance cost.
 2. Pick at most **2** plausible categories and call `list_operators` on each.
    If unsure between categories, call `recommend_operator_categories` with the task
    description plus dataset columns first, then inspect only its top suggestions.
+   The listing is compact: `summary` is one line, and `total` / `returned` /
+   `truncated` tell you whether it was cut. When `truncated` is true, re-run with
+   `query="<keywords of your task>"` (space or `|` separated) rather than paging.
+   Already-registered operators appear first with `source: "custom"`.
 3. For every candidate that looks close, call `get_operator_detail_by_name` and
    compare its `parameter.init` / `parameter.run` signatures and `get_desc` against
-   the requirement.
+   the requirement. When the operator is close but you need to see how it works
+   before adapting it, call `get_operator_source(name=...)` for its source.
 4. Decide:
 
 | Outcome | Action |

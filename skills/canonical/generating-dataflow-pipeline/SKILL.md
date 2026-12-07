@@ -230,6 +230,12 @@ operators for a step:
    plausible categories → `get_operator_detail_by_name` on the close candidates.
    (If the category is unclear, `recommend_operator_categories` gives you a
    two-category budget.)
+   `list_operators` returns compact entries (`name`, `type`, one-line `summary`,
+   `source`) plus `total` / `returned` / `truncated`. If `truncated` is true, call
+   it again with `query="<keywords>"` (space or `|` separated) instead of paging.
+   Operators registered at runtime have `source: "custom"` and are listed first.
+   To read an operator's implementation before adapting it, call
+   `get_operator_source(name=...)`.
 2. If an existing operator fits, use it. Do not hand-roll a replacement.
 3. If **no** existing operator can do the job, stop and enter the
    `dataflow-operator-builder` skill: it performs its own reuse check, generates

@@ -8,6 +8,8 @@ from loguru import logger as log
 # --- 1. Import required Schemas and response wrappers ---
 from app.schemas.operator import (
     OperatorSchema,
+    OperatorListSchema,
+    OperatorSourceSchema,
     OperatorDetailSchema,
     OperatorDetailsResponseSchema,
     OperatorCategoryRecommendationRequest,
@@ -20,7 +22,12 @@ from app.api.v1.envelope import ApiResponse
 from app.api.v1.errors import ValidationBizError
 
 # --- 2. Import service layer ---
-from app.services.operator_registry import OPS_JSON_PATH
+from app.services.operator_registry import (
+    OPS_JSON_PATH,
+    build_operator_list,
+    custom_operator_names,
+    operator_source,
+)
 from app.services.operator_category_guide import (
     build_category_response,
     recommend_categories,
@@ -110,7 +117,7 @@ def list_operators_all(lang: str = "zh", category: str = None):
 
 @router.get(
     "/by_category",
-    response_model=ApiResponse[List[OperatorSchema]],
+    response_model=ApiResponse[OperatorListSchema],
     operation_id="list_operators",
     summary=(
         "Return registered operators within a SINGLE category. `category` "
@@ -130,6 +137,18 @@ def list_operators(
         ),
     ),
     lang: str = "zh",
+    query: str = Query(
+        None,
+        description=(
+            "Optional keywords, space- or | separated. Matched case-insensitively "
+            "against operator names and one-line summaries. Use this instead of "
+            "paging through a large category."
+        ),
+    ),
+    limit: int = Query(
+        50, ge=1, le=200,
+        description="Maximum operators returned; the response reports total/returned/truncated.",
+    ),
 ):
     """Return operators belonging to a single top-level category (agent path).
 
@@ -181,11 +200,13 @@ def list_operators(
                 },
             )
 
-        filtered = [
-            op for op in op_list
-            if (op.get("type") or {}).get("level_1") == category
-        ]
-        return ok(filtered)
+        return ok(build_operator_list(
+            op_list,
+            category=category,
+            query=query,
+            limit=limit,
+            custom=custom_operator_names(),
+        ))
     except ValidationBizError:
         raise
     except HTTPException:
@@ -193,6 +214,30 @@ def list_operators(
     except Exception as e:
         log.error(f"Failed to get operator list: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get(
+    "/source/{name}",
+    response_model=ApiResponse[OperatorSourceSchema],
+    operation_id="get_operator_source",
+    summary=(
+        "Return an operator's Python implementation (read-only). Reads the already "
+        "imported class, so it cannot access arbitrary files. Use it after "
+        "list_operators / get_operator_detail_by_name when you need to mirror or "
+        "adapt an existing operator."
+    ),
+)
+def get_operator_source(
+    name: str,
+    max_chars: int = Query(60000, ge=1000, le=200000),
+):
+    try:
+        return ok(operator_source(name, max_chars=max_chars))
+    except LookupError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        log.error(f"Failed to read source of operator '{name}': {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to read operator source: {e}")
 
 
 @router.get(

@@ -32,6 +32,7 @@ def create_mcp_server(app: FastAPI) -> FastApiMCP:
             "recommend_operator_categories",    # POST /api/v1/operators/recommend_categories  ← 结合任务描述/列名给出最多 2 个候选 category
             "list_operators",                   # GET /api/v1/operators/by_category?category=xxx  category 必填，缺省/非法会 40010/40011
             "get_operator_detail_by_name",      # GET /api/v1/operators/details/{name} 单个算子详情
+            "get_operator_source",              # GET /api/v1/operators/source/{name}  ← 读算子实现源码（只读，从已导入类取）
             "register_operator",                # POST /api/v1/operators/register  ← 先查库确认无可用算子，再注册新算子（写文件+热加载）
             "list_pipelines",                   # GET /api/v1/pipelines/
             "create_pipeline",                  # POST /api/v1/pipelines/

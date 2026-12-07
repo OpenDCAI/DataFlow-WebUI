@@ -1,5 +1,7 @@
 import json
 import inspect
+import os
+import re
 from pathlib import Path
 from typing import Dict, List, Any, Tuple, Optional, Callable
 from loguru import logger as log
@@ -293,3 +295,156 @@ class OperatorRegistry:
         # Use module-level _gather_single_operator; node_index can be 0 or -1 here
         category, info = _gather_single_operator(op_name, cls, -1, lang=lang)
         return info
+
+
+# --- compact, agent-facing operator listing ---------------------------------
+#
+# The full 243-operator catalog is 128 KB and one category can be 24 KB, most of
+# it ``get_desc`` prose (71%). MCP clients cap tool results, so a long category
+# got truncated and operators registered last (custom ones) were invisible. The
+# listing therefore carries a one-line summary plus totals, never truncates
+# silently, and marks where the full text and the implementation live.
+
+_BOILERPLATE_PREFIX = re.compile(r"^(?:该|本|这个)算子(?:用于|的作用是|主要|支持|会|将)?[:：]?")
+_SENTENCE_RE = re.compile(r".{2,}?[。！？]")
+_SUMMARY_MAX = 200
+_SHORT_SUMMARY = 25
+
+
+def summarize_description(text: Any, max_chars: int = _SUMMARY_MAX) -> str:
+    """One-or-two sentence summary of ``get_desc`` for listing responses.
+
+    Drops the "该算子用于" boilerplate and caps the length. A very short first
+    sentence is extended with the second one, because a 10-character summary is
+    not enough to choose an operator.
+    """
+    raw = str(text or "").strip()
+    if not raw:
+        return ""
+    line = raw.splitlines()[0].strip()
+    sentences = _SENTENCE_RE.findall(line)
+    if not sentences:
+        return _BOILERPLATE_PREFIX.sub("", line).strip()[:max_chars]
+    body = _BOILERPLATE_PREFIX.sub("", sentences[0]).strip()
+    if len(body) < _SHORT_SUMMARY and len(sentences) > 1:
+        body = _BOILERPLATE_PREFIX.sub("", "".join(sentences[:2])).strip()
+    return body[:max_chars]
+
+
+def custom_operator_names(manifest_path: Optional[str] = None) -> set:
+    """Names registered at runtime through ``register_operator``."""
+    from app.services import operator_registration as registration
+
+    path = manifest_path or os.path.join(
+        registration.EXTENSIONS_ROOT, registration.MANIFEST_NAME
+    )
+    try:
+        with open(path, encoding="utf-8") as source:
+            manifest = json.load(source)
+    except (OSError, ValueError):
+        return set()
+    return {
+        entry["name"]
+        for entry in manifest.values()
+        if isinstance(entry, dict) and entry.get("name")
+    }
+
+
+def build_operator_list(
+    op_list: List[Dict[str, Any]],
+    category: str,
+    query: Optional[str] = None,
+    limit: int = 50,
+    custom: Optional[set] = None,
+) -> Dict[str, Any]:
+    """Category listing for agents: summaries, keyword filter, explicit truncation.
+
+    ``custom`` names sort first so operators registered at runtime are always on
+    the first screen. ``total`` counts category matches before ``query`` and
+    ``limit``, so a client that truncates the payload makes it visible
+    (``returned`` < ``total``).
+    """
+    custom = set(custom or ())
+    items = [op for op in op_list if (op.get("type") or {}).get("level_1") == category]
+    total = len(items)
+
+    terms = [t for t in re.split(r"[|\s]+", str(query or "").strip()) if t]
+    if terms:
+        lowered = [t.lower() for t in terms]
+
+        def matches(op: Dict[str, Any]) -> bool:
+            haystack = (
+                str(op.get("name", "")) + " " + summarize_description(op.get("description"))
+            ).lower()
+            return any(term in haystack for term in lowered)
+
+        items = [op for op in items if matches(op)]
+
+    items.sort(key=lambda op: (op.get("name") not in custom, str(op.get("name", ""))))
+    shown = items[:limit]
+    truncated = len(items) > len(shown)
+
+    if not items and terms:
+        hint = (
+            f"No operator matched {terms} in category '{category}'. Try broader keywords, "
+            "or pick another category from list_operator_categories."
+        )
+    elif truncated:
+        hint = (
+            f"Showing {len(shown)} of {len(items)} matches. Narrow with query=<keywords> "
+            "(space or | separated) or raise limit (max 200). Call get_operator_detail_by_name"
+            "(name=...) for the full description and parameters, get_operator_source(name=...) "
+            "for the implementation."
+        )
+    else:
+        hint = (
+            "Call get_operator_detail_by_name(name=...) for the full description and parameters, "
+            "get_operator_source(name=...) for the implementation. Operators registered at runtime "
+            "(source=custom) are listed first."
+        )
+
+    return {
+        "category": category,
+        "query": query,
+        "total": total,
+        "returned": len(shown),
+        "truncated": truncated,
+        "hint": hint,
+        "operators": [
+            {
+                "name": op.get("name"),
+                "type": op.get("type") or {},
+                "summary": summarize_description(op.get("description")),
+                "source": "custom" if op.get("name") in custom else "builtin",
+                "allowed_prompts": op.get("allowed_prompts") or [],
+            }
+            for op in shown
+        ],
+    }
+
+
+def operator_source(name: str, max_chars: int = 60000) -> Dict[str, Any]:
+    """Read an operator class's implementation from the loaded module.
+
+    Reads only already-imported classes (no path argument), so it cannot be used
+    to read arbitrary files.
+    """
+    cls = operator_class(name)
+    if cls is None:
+        raise LookupError(f"operator '{name}' is not registered")
+    try:
+        source = inspect.getsource(cls)
+    except (OSError, TypeError) as exc:
+        raise LookupError(f"source for '{name}' is not available: {exc}") from exc
+    try:
+        file_path = inspect.getsourcefile(cls) or ""
+    except TypeError:
+        file_path = ""
+    return {
+        "name": name,
+        "module": getattr(cls, "__module__", ""),
+        "file": file_path,
+        "chars": len(source),
+        "truncated": len(source) > max_chars,
+        "source": source[:max_chars],
+    }

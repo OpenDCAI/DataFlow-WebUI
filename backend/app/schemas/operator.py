@@ -15,6 +15,37 @@ class OperatorSchema(BaseModel):
 # 所创建的数据结构，也就是 ops.json 的内容。
 
 
+class OperatorSummarySchema(BaseModel):
+    """Compact operator entry returned by the MCP list_operators route."""
+
+    name: str
+    type: Dict[str, str]
+    summary: Optional[str] = ""
+    source: str = "builtin"  # builtin | custom
+    allowed_prompts: Optional[List[str]] = []
+
+
+class OperatorListSchema(BaseModel):
+    """Self-describing category listing: totals make client-side truncation visible."""
+
+    category: str
+    query: Optional[str] = None
+    total: int
+    returned: int
+    truncated: bool
+    hint: str
+    operators: List[OperatorSummarySchema]
+
+
+class OperatorSourceSchema(BaseModel):
+    name: str
+    module: str
+    file: str
+    chars: int
+    truncated: bool
+    source: str
+
+
 class OperatorParameterSchema(BaseModel):
     """
     定义一个算子（在 __init__ 或 run 中）的单个参数
