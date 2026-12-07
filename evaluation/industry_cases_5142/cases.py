@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import difflib
 import re
 
 THINK = re.compile(r"<think>.*?</think>\s*<answer>(.*?)</answer>", re.S)
@@ -143,10 +144,29 @@ MED_KEEP = {
 }
 
 
+# 去标识化的占位符由需求原文固定；期望文本由输入独立重建，不依赖被测输出。
+MED_FIELDS = [("姓名", MED_NAMES), ("身份证号", MED_IDCARD),
+              ("住院号", MED_ADMIT), ("手机号", MED_PHONE)]
+
+
+def med_expected(rid) -> str:
+    """Row ``rid`` (1-based) with each identifier replaced by its placeholder."""
+    idx = int(rid) - 1
+    text = MED_ROWS[idx]["record"]
+    for label, pool in MED_FIELDS:
+        text = text.replace(pool[idx], f"[{label}]")
+    return text
+
+
 def c_med(rows):
+    """去标识化：标识符必须消失并换成指定占位符，临床内容必须原样保留。
+
+    只检查「是否残留标识符」和「是否出现某个临床关键词」是不够的：一个把整份病历
+    删掉、只留关键词的算子也能通过。这里用输入独立重建期望文本，逐行比对。
+    """
     if len(rows) != 5:
         return False, f"expected 5 rows, got {len(rows)}"
-    leaked, lost = [], []
+    problems = []
     for rid, r in by_id(rows).items():
         txt = str(get(r, "record_masked", "masked", "record_deid", "deid", "text_masked",
                       "record", "text", "output") or "")
@@ -157,15 +177,19 @@ def c_med(rows):
             for item in pool:
                 if item.isdigit():
                     if item in d:
-                        leaked.append(f"{rid}:{item[:6]}..")
+                        problems.append(f"{rid}: identifier still present {item[:6]}..")
                 elif item in txt:
-                    leaked.append(f"{rid}:{item}")
-        for kw in MED_KEEP.get(rid, []):
-            if kw not in txt:
-                lost.append(f"{rid}:{kw}")
-    if leaked:
-        return False, "identifiers still present: " + "; ".join(leaked[:6])
-    return check(not lost, "clinical content lost: " + "; ".join(lost))
+                    problems.append(f"{rid}: identifier still present {item}")
+        missing = [f"[{label}]" for label, _ in MED_FIELDS if f"[{label}]" not in txt]
+        if missing:
+            problems.append(f"{rid}: placeholder(s) missing {missing}")
+        expected, actual = norm(med_expected(rid)), norm(txt)
+        if actual != expected:
+            ratio = difflib.SequenceMatcher(None, expected, actual).ratio()
+            if ratio < 0.98:
+                problems.append(f"{rid}: clinical text altered (similarity {ratio:.3f}, "
+                                f"expected {len(expected)} chars, got {len(actual)})")
+    return check(not problems, "; ".join(problems[:6]))
 
 
 # ===================================================================== 3 政务公文
