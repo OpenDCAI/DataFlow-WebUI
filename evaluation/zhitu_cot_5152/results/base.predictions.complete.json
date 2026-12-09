@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "rows": 22964,
+  "model": "Qwen/Qwen3.5-4B-Base",
+  "label": "base",
+  "language": "zh",
+  "source_shards": 7,
+  "generation": {
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "repetition_penalty": 1.05,
+    "max_tokens": 16384,
+    "stop_token_ids": [
+      248044,
+      248046
+    ],
+    "seed": 42
+  },
+  "origin": "historical_shards_merged"
+}

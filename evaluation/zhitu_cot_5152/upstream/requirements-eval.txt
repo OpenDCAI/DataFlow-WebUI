@@ -1,0 +1,6 @@
+# Separate environment: do not combine with the training Torch stack.
+vllm==0.19.0
+transformers==4.57.6
+tokenizers==0.22.2
+Pillow>=10
+huggingface_hub>=0.34.0,<1.0

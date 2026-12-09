@@ -1,0 +1,150 @@
+{
+  "label": "base",
+  "language": "zh",
+  "model": "Qwen/Qwen3.5-4B-Base",
+  "table": [
+    {
+      "benchmark": "OSWorld_G",
+      "accuracy": 30.141843971631207,
+      "rows": 564,
+      "coverage": 1.0,
+      "mean_output_tokens": 1573.037234042553,
+      "length_limited_percent": 5.851063829787234,
+      "cycle_accuracy": 30.141843971631207
+    },
+    {
+      "benchmark": "CV-Bench-2D",
+      "accuracy": 79.90264255910988,
+      "rows": 1438,
+      "coverage": 1.0,
+      "mean_output_tokens": 835.981223922114,
+      "length_limited_percent": 2.2948539638386647,
+      "cycle_accuracy": 79.90264255910988
+    },
+    {
+      "benchmark": "CV-Bench-3D",
+      "accuracy": 89.33333333333333,
+      "rows": 1200,
+      "coverage": 1.0,
+      "mean_output_tokens": 543.5133333333333,
+      "length_limited_percent": 0.16666666666666666,
+      "cycle_accuracy": 89.33333333333333
+    },
+    {
+      "benchmark": "MMBench_DEV_EN_V11",
+      "accuracy": 89.86874487284659,
+      "rows": 4876,
+      "coverage": 1.0,
+      "mean_output_tokens": 778.6749384741591,
+      "length_limited_percent": 0.8408531583264971,
+      "cycle_accuracy": 84.52012383900929
+    },
+    {
+      "benchmark": "RealWorldQA",
+      "accuracy": 71.50326797385621,
+      "rows": 765,
+      "coverage": 1.0,
+      "mean_output_tokens": 1139.38954248366,
+      "length_limited_percent": 3.2679738562091503,
+      "cycle_accuracy": 71.50326797385621
+    },
+    {
+      "benchmark": "CountBenchQA",
+      "accuracy": 86.652977412731,
+      "rows": 487,
+      "coverage": 1.0,
+      "mean_output_tokens": 487.80492813141683,
+      "length_limited_percent": 1.0266940451745379,
+      "cycle_accuracy": 86.652977412731
+    },
+    {
+      "benchmark": "SFE",
+      "accuracy": 15.060240963855422,
+      "rows": 830,
+      "coverage": 1.0,
+      "mean_output_tokens": 5185.540963855422,
+      "length_limited_percent": 23.85542168674699,
+      "cycle_accuracy": 15.060240963855422
+    },
+    {
+      "benchmark": "MMMU_DEV_VAL",
+      "accuracy": 63.55555555555556,
+      "rows": 900,
+      "coverage": 1.0,
+      "mean_output_tokens": 4299.852222222222,
+      "length_limited_percent": 15.88888888888889,
+      "cycle_accuracy": 63.55555555555556
+    },
+    {
+      "benchmark": "ScienceQA_TEST",
+      "accuracy": 92.61279127416955,
+      "rows": 2017,
+      "coverage": 1.0,
+      "mean_output_tokens": 1028.6851760039663,
+      "length_limited_percent": 1.983143282102132,
+      "cycle_accuracy": 92.61279127416955
+    },
+    {
+      "benchmark": "MathVista_MINI",
+      "accuracy": 73.5,
+      "rows": 1000,
+      "coverage": 1.0,
+      "mean_output_tokens": 2059.044,
+      "length_limited_percent": 5.4,
+      "cycle_accuracy": 73.5
+    },
+    {
+      "benchmark": "MathVerse_MINI",
+      "accuracy": 68.3502538071066,
+      "rows": 3940,
+      "coverage": 1.0,
+      "mean_output_tokens": 3494.4048223350255,
+      "length_limited_percent": 10.253807106598984,
+      "cycle_accuracy": 68.3502538071066
+    },
+    {
+      "benchmark": "LogicVista",
+      "accuracy": 59.060402684563755,
+      "rows": 447,
+      "coverage": 1.0,
+      "mean_output_tokens": 4942.72706935123,
+      "length_limited_percent": 18.344519015659955,
+      "cycle_accuracy": 59.060402684563755
+    },
+    {
+      "benchmark": "VisuLogic",
+      "accuracy": 14.4,
+      "rows": 1000,
+      "coverage": 1.0,
+      "mean_output_tokens": 10920.872,
+      "length_limited_percent": 50.9,
+      "cycle_accuracy": 14.4
+    },
+    {
+      "benchmark": "ChartQA_TEST",
+      "accuracy": 82.68,
+      "rows": 2500,
+      "coverage": 1.0,
+      "mean_output_tokens": 512.454,
+      "length_limited_percent": 0.2,
+      "cycle_accuracy": 82.68
+    },
+    {
+      "benchmark": "CharXiv_reasoning_val",
+      "accuracy": 57.3,
+      "rows": 1000,
+      "coverage": 1.0,
+      "mean_output_tokens": 1904.045,
+      "length_limited_percent": 5.0,
+      "cycle_accuracy": 57.3
+    }
+  ],
+  "means": {
+    "real_world_6": 74.5671350205847,
+    "analytical_9": 58.50213825391677,
+    "all_15": 64.92813696058394
+  },
+  "rows": 22964,
+  "coverage": 1.0,
+  "judge_length_limited": 0
+}

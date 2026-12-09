@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+!.env.*.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+outputs/
+runs/
+models/
+*.log
+*.part
+*.swp
+.cache/
+evaluation/data/qwen_image_bench_hf_v0518.jsonl

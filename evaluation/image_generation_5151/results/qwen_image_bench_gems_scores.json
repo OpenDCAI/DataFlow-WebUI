@@ -1,0 +1,45 @@
+{
+  "level1": {
+    "Quality": 68.54041416165641,
+    "Aesthetics": 80.78557114228452,
+    "Alignment": 70.48817635270545,
+    "Real-world Fidelity": 64.59619450317129,
+    "Creative Generation": 78.93462992976771
+  },
+  "level2": {
+    "Quality": {
+      "Realism": 72.48983739837398,
+      "Detail": 66.53306613226455,
+      "Resolution": 66.37274549098197
+    },
+    "Aesthetics": {
+      "Composition": 85.61122244488978,
+      "Color Harmony": 85.17034068136273,
+      "Lighting": 84.5691382765531,
+      "Emotional Expression": 80.49382716049382,
+      "Style Control": 83.55371900826447,
+      "Anatomical Portraiture": 58.6096256684492
+    },
+    "Alignment": {
+      "Attributes": 69.78203834510589,
+      "Actions": 63.58255451713396,
+      "Layout": 68.26446280991736,
+      "Relations": 70.76974564926373,
+      "Scene": 74.62421711899792
+    },
+    "Real-world Fidelity": {
+      "Safety & Compliance": 60.0,
+      "World Knowledge": 69.41418439716311,
+      "Fairness": 60.71748878923767
+    },
+    "Creative Generation": {
+      "Feature Matching": 70.8,
+      "Logical Resolution": 70.0,
+      "Design Applications": 85.46445060018466,
+      "Visual Storytelling": 80.28474576271188,
+      "Text Rendering": 83.50450450450454,
+      "Imagination": 75.36
+    }
+  },
+  "total": 72.88217212202188
+}

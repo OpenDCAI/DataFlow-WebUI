@@ -1,0 +1,99 @@
+{
+  "primary_order": [
+    "OSWorld_G",
+    "CV-Bench-2D",
+    "CV-Bench-3D",
+    "MMBench_DEV_EN_V11",
+    "RealWorldQA",
+    "CountBenchQA",
+    "SFE",
+    "MMMU_DEV_VAL",
+    "ScienceQA_TEST",
+    "MathVista_MINI",
+    "MathVerse_MINI",
+    "LogicVista",
+    "VisuLogic",
+    "ChartQA_TEST",
+    "CharXiv_reasoning_val"
+  ],
+  "counts": {
+    "OSWorld_G_refined": 564,
+    "CV-Bench-2D": 1438,
+    "CV-Bench-3D": 1200,
+    "MMBench_DEV_EN": 4329,
+    "RealWorldQA": 765,
+    "CountBenchQA": 487,
+    "SFE": 830,
+    "MMMU_DEV_VAL": 900,
+    "ScienceQA_TEST": 2017,
+    "MathVista_MINI": 1000,
+    "MathVerse_MINI": 3940,
+    "LogicVista": 447,
+    "VisuLogic": 1000,
+    "ChartQA_TEST": 2500,
+    "CharXiv_reasoning_val": 1000,
+    "OSWorld_G": 564,
+    "MMBench_DEV_EN_V11": 4876
+  },
+  "primary_rows": 22964,
+  "selected": {
+    "QA": "dataset_think",
+    "GUI": "rawgui_think"
+  },
+  "image_processing": {
+    "min_pixels": 65536,
+    "max_pixels": 16777216
+  },
+  "primary_generation": {
+    "max_output_tokens": 16384,
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "stop_token_ids": [
+      248044,
+      248046
+    ]
+  },
+  "scoring": "Official CV_PROMPT on projected final; no valid final false; B/C false; GUI original geometry; primary row accuracy including MMBench; cycle/full-response/option-guard diagnostics separate",
+  "known_alignment_limits": [
+    "Paper private prefix, MMBench version and GUI variant not fully disclosed",
+    "A100 used by authorization; paper used H200",
+    "Judge2048/32768 compatibility setting explicitly disclosed",
+    "ZhiTu uses Chinese527809/32K training; the upstream reference uses English528K/16K; no new training during evaluation"
+  ],
+  "models": {
+    "base": {
+      "repo": "Qwen/Qwen3.5-4B-Base",
+      "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "weights_sha256": {
+        "model.safetensors-00001-of-00002.safetensors": "df547074dce70532a0493e5433152bd17a65efb89088cfabc2e7e2371a93d712",
+        "model.safetensors-00002-of-00002.safetensors": "590fbaac095dd31db886c322d9d2f7df47777966391acf306ddddc3e4e3a15ef"
+      }
+    },
+    "zhitu": {
+      "repo": "liataynat/ZhiTu",
+      "weights_sha256": "24e6f022dd4973b59ae80b01e993a23a10fb0b6be1aacafe281983a011c4c020",
+      "inference_files_sha256": {
+        "config.json": "6d434c0ed95b39acd7f4aa9fc87b0b4895018ce46c4b19ca933743ac4c0ca595",
+        "generation_config.json": "792e5ff066684acf7946dc283b3683d684b7a149babf655b87fd6be7ec2b9a03",
+        "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+        "tokenizer_config.json": "03d84da812612038e593e93504836d3823ff41b84fda582bf847d6791fee9185",
+        "preprocessor_config.json": "6a970fd06f30e6943b3e2c14d5d3b42d49b06cf99b99103d56689bef462d90f8",
+        "video_preprocessor_config.json": "17caf5669e8a84607d71745727162b719415e6526bb0ddaa9de90eb7852fbb13",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      }
+    },
+    "judge": {
+      "repo": "opencompass/CompassVerifier-7B",
+      "revision": "8fee654b23ec971ad4a5c6d69bd99cf0f0188197",
+      "weights_sha256": {
+        "model-00001-of-00004.safetensors": "5294e5bff392976e4b2332a15d3805713fc4f8085e7ba88f533e8cc9f8d1c7c1",
+        "model-00002-of-00004.safetensors": "a31e87b031ec9c6a2a4e8dff9ec9b2e280bc32fa9de97f9d217df694e0f85f40",
+        "model-00003-of-00004.safetensors": "a69e6ac236731f78548ff75c533fa03f26e565e559c3e34740bf70356ec52997",
+        "model-00004-of-00004.safetensors": "56d3962040ac1e4bb690c04b6d856c05efcfe8192429b80b0a05e2652e0e4f31"
+      }
+    }
+  }
+}

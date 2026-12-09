@@ -1,0 +1,10 @@
+method,perception,ocr,overall
+nano-banana-pro,0.6976,0.9490,0.8233
+nano-banana-2.0,0.7089,0.9491,0.8290
+Qwen-Image-2512,0.6227,0.9647,0.7937
+Qwen-Image-3.0-pro,0.6893,0.9713,0.8303
+Seedream-4.5,0.6704,0.9873,0.8289
+Seedream-5.0,0.6846,0.9881,0.8364
+gpt-image-2,0.7069,0.9820,0.8445
+gpt-image-2 + GEMS,0.7267,0.9851,0.8559
+gpt-image-2 + SCOPE,0.7419,0.9839,0.8629

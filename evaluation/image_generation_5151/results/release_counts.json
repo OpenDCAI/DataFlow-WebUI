@@ -1,0 +1,9 @@
+{
+  "video": 600,
+  "qwen-image-bench/gems": 998,
+  "qwen-image-bench/scope": 1000,
+  "longtext-bench/gems": 292,
+  "longtext-bench/scope": 160,
+  "longtext-bench/gpt-image-2": 160,
+  "scope_pku_example": 1
+}
