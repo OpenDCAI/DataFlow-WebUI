@@ -1,0 +1,6082 @@
+[
+{
+"id": "s0000",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-31846",
+"dup_of_id": null
+},
+{
+"id": "s0001",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-38705",
+"dup_of_id": null
+},
+{
+"id": "s0002",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-8808",
+"dup_of_id": null
+},
+{
+"id": "s0003",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20823",
+"dup_of_id": null
+},
+{
+"id": "s0004",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-42598",
+"dup_of_id": null
+},
+{
+"id": "s0005",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-10464",
+"dup_of_id": null
+},
+{
+"id": "s0006",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-46362",
+"dup_of_id": null
+},
+{
+"id": "s0007",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-38971",
+"dup_of_id": null
+},
+{
+"id": "s0008",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-35222",
+"dup_of_id": null
+},
+{
+"id": "s0009",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-37455",
+"dup_of_id": null
+},
+{
+"id": "s0010",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-38318",
+"dup_of_id": null
+},
+{
+"id": "s0011",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-50871",
+"dup_of_id": null
+},
+{
+"id": "s0012",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-51359",
+"dup_of_id": null
+},
+{
+"id": "s0013",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-37316",
+"dup_of_id": null
+},
+{
+"id": "s0014",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-32018",
+"dup_of_id": null
+},
+{
+"id": "s0015",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-34695",
+"dup_of_id": null
+},
+{
+"id": "s0016",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-12539",
+"dup_of_id": null
+},
+{
+"id": "s0017",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-43628",
+"dup_of_id": null
+},
+{
+"id": "s0018",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-45273",
+"dup_of_id": null
+},
+{
+"id": "s0019",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-48881",
+"dup_of_id": null
+},
+{
+"id": "s0020",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-23708",
+"dup_of_id": null
+},
+{
+"id": "s0021",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-14967",
+"dup_of_id": null
+},
+{
+"id": "s0022",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-47858",
+"dup_of_id": null
+},
+{
+"id": "s0023",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-16658",
+"dup_of_id": null
+},
+{
+"id": "s0024",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-44814",
+"dup_of_id": null
+},
+{
+"id": "s0025",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-4599",
+"dup_of_id": null
+},
+{
+"id": "s0026",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-45930",
+"dup_of_id": null
+},
+{
+"id": "s0027",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-44677",
+"dup_of_id": null
+},
+{
+"id": "s0028",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-24015",
+"dup_of_id": null
+},
+{
+"id": "s0029",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-39631",
+"dup_of_id": null
+},
+{
+"id": "s0030",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-47606",
+"dup_of_id": null
+},
+{
+"id": "s0031",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+pii",
+"src": "zh-37529",
+"dup_of_id": null
+},
+{
+"id": "s0032",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-208",
+"dup_of_id": null
+},
+{
+"id": "s0033",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-48768",
+"dup_of_id": null
+},
+{
+"id": "s0034",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-10873",
+"dup_of_id": null
+},
+{
+"id": "s0035",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-44837",
+"dup_of_id": null
+},
+{
+"id": "s0036",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-1673",
+"dup_of_id": null
+},
+{
+"id": "s0037",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-38741",
+"dup_of_id": null
+},
+{
+"id": "s0038",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-2014",
+"dup_of_id": null
+},
+{
+"id": "s0039",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-48550",
+"dup_of_id": null
+},
+{
+"id": "s0040",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-38102",
+"dup_of_id": null
+},
+{
+"id": "s0041",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-7934",
+"dup_of_id": null
+},
+{
+"id": "s0042",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-10769",
+"dup_of_id": null
+},
+{
+"id": "s0043",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-11119",
+"dup_of_id": null
+},
+{
+"id": "s0044",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-41003",
+"dup_of_id": null
+},
+{
+"id": "s0045",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-28111",
+"dup_of_id": null
+},
+{
+"id": "s0046",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-43256",
+"dup_of_id": null
+},
+{
+"id": "s0047",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-2712",
+"dup_of_id": null
+},
+{
+"id": "s0048",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-9038",
+"dup_of_id": null
+},
+{
+"id": "s0049",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-45342",
+"dup_of_id": null
+},
+{
+"id": "s0050",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-10496",
+"dup_of_id": null
+},
+{
+"id": "s0051",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-25379",
+"dup_of_id": null
+},
+{
+"id": "s0052",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-45848",
+"dup_of_id": null
+},
+{
+"id": "s0053",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-25110",
+"dup_of_id": null
+},
+{
+"id": "s0054",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-17376",
+"dup_of_id": null
+},
+{
+"id": "s0055",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-14978",
+"dup_of_id": null
+},
+{
+"id": "s0056",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-10461",
+"dup_of_id": null
+},
+{
+"id": "s0057",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-23684",
+"dup_of_id": null
+},
+{
+"id": "s0058",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-6363",
+"dup_of_id": null
+},
+{
+"id": "s0059",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-48624",
+"dup_of_id": null
+},
+{
+"id": "s0060",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-18858",
+"dup_of_id": null
+},
+{
+"id": "s0061",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-6504",
+"dup_of_id": null
+},
+{
+"id": "s0062",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-37729",
+"dup_of_id": null
+},
+{
+"id": "s0063",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-29585",
+"dup_of_id": null
+},
+{
+"id": "s0064",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-18156",
+"dup_of_id": null
+},
+{
+"id": "s0065",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-2137",
+"dup_of_id": null
+},
+{
+"id": "s0066",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-49251",
+"dup_of_id": null
+},
+{
+"id": "s0067",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-39047",
+"dup_of_id": null
+},
+{
+"id": "s0068",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-13743",
+"dup_of_id": null
+},
+{
+"id": "s0069",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-15158",
+"dup_of_id": null
+},
+{
+"id": "s0070",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-5834",
+"dup_of_id": null
+},
+{
+"id": "s0071",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-23704",
+"dup_of_id": null
+},
+{
+"id": "s0072",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-31210",
+"dup_of_id": null
+},
+{
+"id": "s0073",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-6333",
+"dup_of_id": null
+},
+{
+"id": "s0074",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+pii",
+"src": "zh-11055",
+"dup_of_id": null
+},
+{
+"id": "s0075",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+symbols",
+"src": "zh-1085",
+"dup_of_id": null
+},
+{
+"id": "s0076",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-32990",
+"dup_of_id": null
+},
+{
+"id": "s0077",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-34387",
+"dup_of_id": null
+},
+{
+"id": "s0078",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-32303",
+"dup_of_id": null
+},
+{
+"id": "s0079",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+ads",
+"src": "zh-13116",
+"dup_of_id": null
+},
+{
+"id": "s0080",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-302",
+"dup_of_id": null
+},
+{
+"id": "s0081",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-19233",
+"dup_of_id": null
+},
+{
+"id": "s0082",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-24345",
+"dup_of_id": null
+},
+{
+"id": "s0083",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-17478",
+"dup_of_id": null
+},
+{
+"id": "s0084",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-1073",
+"dup_of_id": null
+},
+{
+"id": "s0085",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-2974",
+"dup_of_id": null
+},
+{
+"id": "s0086",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-40410",
+"dup_of_id": null
+},
+{
+"id": "s0087",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-43809",
+"dup_of_id": null
+},
+{
+"id": "s0088",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-49678",
+"dup_of_id": null
+},
+{
+"id": "s0089",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-10380",
+"dup_of_id": null
+},
+{
+"id": "s0090",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-43921",
+"dup_of_id": null
+},
+{
+"id": "s0091",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-2469",
+"dup_of_id": null
+},
+{
+"id": "s0092",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-46263",
+"dup_of_id": null
+},
+{
+"id": "s0093",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-13314",
+"dup_of_id": null
+},
+{
+"id": "s0094",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+pii",
+"src": "en-28199",
+"dup_of_id": null
+},
+{
+"id": "s0095",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-13301",
+"dup_of_id": null
+},
+{
+"id": "s0096",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-15923",
+"dup_of_id": null
+},
+{
+"id": "s0097",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-37354",
+"dup_of_id": null
+},
+{
+"id": "s0098",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+pii",
+"src": "en-45219",
+"dup_of_id": null
+},
+{
+"id": "s0099",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-25384",
+"dup_of_id": null
+},
+{
+"id": "s0100",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-34594",
+"dup_of_id": null
+},
+{
+"id": "s0101",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-23518",
+"dup_of_id": null
+},
+{
+"id": "s0102",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-13082",
+"dup_of_id": null
+},
+{
+"id": "s0103",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-49199",
+"dup_of_id": null
+},
+{
+"id": "s0104",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-35563",
+"dup_of_id": null
+},
+{
+"id": "s0105",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-47205",
+"dup_of_id": null
+},
+{
+"id": "s0106",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-48541",
+"dup_of_id": null
+},
+{
+"id": "s0107",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-26774",
+"dup_of_id": null
+},
+{
+"id": "s0108",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-36910",
+"dup_of_id": null
+},
+{
+"id": "s0109",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-15917",
+"dup_of_id": null
+},
+{
+"id": "s0110",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-51042",
+"dup_of_id": null
+},
+{
+"id": "s0111",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-28171",
+"dup_of_id": null
+},
+{
+"id": "s0112",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-14035",
+"dup_of_id": null
+},
+{
+"id": "s0113",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-37153",
+"dup_of_id": null
+},
+{
+"id": "s0114",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-14664",
+"dup_of_id": null
+},
+{
+"id": "s0115",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-28045",
+"dup_of_id": null
+},
+{
+"id": "s0116",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "ads+symbols",
+"src": "en-51303",
+"dup_of_id": null
+},
+{
+"id": "s0117",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-19238",
+"dup_of_id": null
+},
+{
+"id": "s0118",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-14430",
+"dup_of_id": null
+},
+{
+"id": "s0119",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-12798",
+"dup_of_id": null
+},
+{
+"id": "s0120",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-2723",
+"dup_of_id": null
+},
+{
+"id": "s0121",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-46673",
+"dup_of_id": null
+},
+{
+"id": "s0122",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-30272",
+"dup_of_id": null
+},
+{
+"id": "s0123",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-3341",
+"dup_of_id": null
+},
+{
+"id": "s0124",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-43835",
+"dup_of_id": null
+},
+{
+"id": "s0125",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-18780",
+"dup_of_id": null
+},
+{
+"id": "s0126",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-34062",
+"dup_of_id": null
+},
+{
+"id": "s0127",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-35365",
+"dup_of_id": null
+},
+{
+"id": "s0128",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-15248",
+"dup_of_id": null
+},
+{
+"id": "s0129",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-19062",
+"dup_of_id": null
+},
+{
+"id": "s0130",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-11968",
+"dup_of_id": null
+},
+{
+"id": "s0131",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-44694",
+"dup_of_id": null
+},
+{
+"id": "s0132",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-15986",
+"dup_of_id": null
+},
+{
+"id": "s0133",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-3982",
+"dup_of_id": null
+},
+{
+"id": "s0134",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-43377",
+"dup_of_id": null
+},
+{
+"id": "s0135",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-33953",
+"dup_of_id": null
+},
+{
+"id": "s0136",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-28949",
+"dup_of_id": null
+},
+{
+"id": "s0137",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-497",
+"dup_of_id": null
+},
+{
+"id": "s0138",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-6367",
+"dup_of_id": null
+},
+{
+"id": "s0139",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-218",
+"dup_of_id": null
+},
+{
+"id": "s0140",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-8697",
+"dup_of_id": null
+},
+{
+"id": "s0141",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-4688",
+"dup_of_id": null
+},
+{
+"id": "s0142",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-7036",
+"dup_of_id": null
+},
+{
+"id": "s0143",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-43134",
+"dup_of_id": null
+},
+{
+"id": "s0144",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-28940",
+"dup_of_id": null
+},
+{
+"id": "s0145",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-46502",
+"dup_of_id": null
+},
+{
+"id": "s0146",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-2937",
+"dup_of_id": null
+},
+{
+"id": "s0147",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-1783",
+"dup_of_id": null
+},
+{
+"id": "s0148",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-11447",
+"dup_of_id": null
+},
+{
+"id": "s0149",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-15887",
+"dup_of_id": null
+},
+{
+"id": "s0150",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-44974",
+"dup_of_id": null
+},
+{
+"id": "s0151",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-23093",
+"dup_of_id": null
+},
+{
+"id": "s0152",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-51300",
+"dup_of_id": null
+},
+{
+"id": "s0153",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-51999",
+"dup_of_id": null
+},
+{
+"id": "s0154",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-28171",
+"dup_of_id": null
+},
+{
+"id": "s0155",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-13516",
+"dup_of_id": null
+},
+{
+"id": "s0156",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-1287",
+"dup_of_id": null
+},
+{
+"id": "s0157",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-24599",
+"dup_of_id": null
+},
+{
+"id": "s0158",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-23516",
+"dup_of_id": null
+},
+{
+"id": "s0159",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-11255",
+"dup_of_id": null
+},
+{
+"id": "s0160",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-40477",
+"dup_of_id": null
+},
+{
+"id": "s0161",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-6985",
+"dup_of_id": null
+},
+{
+"id": "s0162",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-42819",
+"dup_of_id": null
+},
+{
+"id": "s0163",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-31598",
+"dup_of_id": null
+},
+{
+"id": "s0164",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-3703",
+"dup_of_id": null
+},
+{
+"id": "s0165",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-18498",
+"dup_of_id": null
+},
+{
+"id": "s0166",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-29893",
+"dup_of_id": null
+},
+{
+"id": "s0167",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-23588",
+"dup_of_id": null
+},
+{
+"id": "s0168",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-24400",
+"dup_of_id": null
+},
+{
+"id": "s0169",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-38356",
+"dup_of_id": null
+},
+{
+"id": "s0170",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-25556",
+"dup_of_id": null
+},
+{
+"id": "s0171",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-24053",
+"dup_of_id": null
+},
+{
+"id": "s0172",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-32661",
+"dup_of_id": null
+},
+{
+"id": "s0173",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-25432",
+"dup_of_id": null
+},
+{
+"id": "s0174",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-50623",
+"dup_of_id": null
+},
+{
+"id": "s0175",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-29006",
+"dup_of_id": null
+},
+{
+"id": "s0176",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-21383",
+"dup_of_id": null
+},
+{
+"id": "s0177",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-38340",
+"dup_of_id": null
+},
+{
+"id": "s0178",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-33730",
+"dup_of_id": null
+},
+{
+"id": "s0179",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-12677",
+"dup_of_id": null
+},
+{
+"id": "s0180",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-9319",
+"dup_of_id": null
+},
+{
+"id": "s0181",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-19062",
+"dup_of_id": "s0129"
+},
+{
+"id": "s0182",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-24323",
+"dup_of_id": null
+},
+{
+"id": "s0183",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-43835",
+"dup_of_id": "s0124"
+},
+{
+"id": "s0184",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-11186",
+"dup_of_id": null
+},
+{
+"id": "s0185",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-18323",
+"dup_of_id": null
+},
+{
+"id": "s0186",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-35478",
+"dup_of_id": null
+},
+{
+"id": "s0187",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-20788",
+"dup_of_id": null
+},
+{
+"id": "s0188",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-11824",
+"dup_of_id": null
+},
+{
+"id": "s0189",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-48285",
+"dup_of_id": null
+},
+{
+"id": "s0190",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-20679",
+"dup_of_id": null
+},
+{
+"id": "s0191",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-13737",
+"dup_of_id": null
+},
+{
+"id": "s0192",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-43078",
+"dup_of_id": null
+},
+{
+"id": "s0193",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-15453",
+"dup_of_id": null
+},
+{
+"id": "s0194",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-13073",
+"dup_of_id": null
+},
+{
+"id": "s0195",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-6923",
+"dup_of_id": null
+},
+{
+"id": "s0196",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-4896",
+"dup_of_id": null
+},
+{
+"id": "s0197",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-4211",
+"dup_of_id": null
+},
+{
+"id": "s0198",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-20291",
+"dup_of_id": null
+},
+{
+"id": "s0199",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-6254",
+"dup_of_id": null
+},
+{
+"id": "s0200",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-28187",
+"dup_of_id": null
+},
+{
+"id": "s0201",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-25556",
+"dup_of_id": "s0170"
+},
+{
+"id": "s0202",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-28120",
+"dup_of_id": null
+},
+{
+"id": "s0203",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-48908",
+"dup_of_id": null
+},
+{
+"id": "s0204",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-25960",
+"dup_of_id": null
+},
+{
+"id": "s0205",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-4225",
+"dup_of_id": null
+},
+{
+"id": "s0206",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-38067",
+"dup_of_id": null
+},
+{
+"id": "s0207",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-31779",
+"dup_of_id": null
+},
+{
+"id": "s0208",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "ads+symbols",
+"src": "zh-4113",
+"dup_of_id": null
+},
+{
+"id": "s0209",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-37512",
+"dup_of_id": null
+},
+{
+"id": "s0210",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-48606",
+"dup_of_id": null
+},
+{
+"id": "s0211",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-5744",
+"dup_of_id": null
+},
+{
+"id": "s0212",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-43140",
+"dup_of_id": null
+},
+{
+"id": "s0213",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-3981",
+"dup_of_id": null
+},
+{
+"id": "s0214",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-27530",
+"dup_of_id": null
+},
+{
+"id": "s0215",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-7819",
+"dup_of_id": null
+},
+{
+"id": "s0216",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-41518",
+"dup_of_id": null
+},
+{
+"id": "s0217",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-25877",
+"dup_of_id": null
+},
+{
+"id": "s0218",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-42692",
+"dup_of_id": null
+},
+{
+"id": "s0219",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-46839",
+"dup_of_id": null
+},
+{
+"id": "s0220",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-27046",
+"dup_of_id": null
+},
+{
+"id": "s0221",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-23106",
+"dup_of_id": null
+},
+{
+"id": "s0222",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-41005",
+"dup_of_id": null
+},
+{
+"id": "s0223",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-37096",
+"dup_of_id": null
+},
+{
+"id": "s0224",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-24599",
+"dup_of_id": "s0157"
+},
+{
+"id": "s0225",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-31873",
+"dup_of_id": null
+},
+{
+"id": "s0226",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-41071",
+"dup_of_id": null
+},
+{
+"id": "s0227",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-5062",
+"dup_of_id": null
+},
+{
+"id": "s0228",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-29502",
+"dup_of_id": null
+},
+{
+"id": "s0229",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-37140",
+"dup_of_id": null
+},
+{
+"id": "s0230",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-27323",
+"dup_of_id": null
+},
+{
+"id": "s0231",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "ads+pii",
+"src": "zh-4591",
+"dup_of_id": null
+},
+{
+"id": "s0232",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-48683",
+"dup_of_id": null
+},
+{
+"id": "s0233",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-26584",
+"dup_of_id": null
+},
+{
+"id": "s0234",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-13803",
+"dup_of_id": null
+},
+{
+"id": "s0235",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+ads",
+"src": "en-35182",
+"dup_of_id": null
+},
+{
+"id": "s0236",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-30469",
+"dup_of_id": null
+},
+{
+"id": "s0237",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-40237",
+"dup_of_id": null
+},
+{
+"id": "s0238",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+ads",
+"src": "zh-30317",
+"dup_of_id": null
+},
+{
+"id": "s0239",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-29193",
+"dup_of_id": null
+},
+{
+"id": "s0240",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-35201",
+"dup_of_id": null
+},
+{
+"id": "s0241",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-5363",
+"dup_of_id": null
+},
+{
+"id": "s0242",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-29931",
+"dup_of_id": null
+},
+{
+"id": "s0243",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+pii",
+"src": "en-5826",
+"dup_of_id": null
+},
+{
+"id": "s0244",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-1816",
+"dup_of_id": null
+},
+{
+"id": "s0245",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-5680",
+"dup_of_id": null
+},
+{
+"id": "s0246",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-228",
+"dup_of_id": null
+},
+{
+"id": "s0247",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-21204",
+"dup_of_id": null
+},
+{
+"id": "s0248",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20284",
+"dup_of_id": null
+},
+{
+"id": "s0249",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-45523",
+"dup_of_id": null
+},
+{
+"id": "s0250",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-28056",
+"dup_of_id": null
+},
+{
+"id": "s0251",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-32456",
+"dup_of_id": null
+},
+{
+"id": "s0252",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-10860",
+"dup_of_id": null
+},
+{
+"id": "s0253",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-42148",
+"dup_of_id": null
+},
+{
+"id": "s0254",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-19638",
+"dup_of_id": null
+},
+{
+"id": "s0255",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-14673",
+"dup_of_id": null
+},
+{
+"id": "s0256",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20649",
+"dup_of_id": null
+},
+{
+"id": "s0257",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-44230",
+"dup_of_id": null
+},
+{
+"id": "s0258",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-3475",
+"dup_of_id": null
+},
+{
+"id": "s0259",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-49751",
+"dup_of_id": null
+},
+{
+"id": "s0260",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-42801",
+"dup_of_id": null
+},
+{
+"id": "s0261",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-1847",
+"dup_of_id": null
+},
+{
+"id": "s0262",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-33114",
+"dup_of_id": null
+},
+{
+"id": "s0263",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-13803",
+"dup_of_id": "s0234"
+},
+{
+"id": "s0264",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-48200",
+"dup_of_id": null
+},
+{
+"id": "s0265",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-5505",
+"dup_of_id": null
+},
+{
+"id": "s0266",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-8391",
+"dup_of_id": null
+},
+{
+"id": "s0267",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-2547",
+"dup_of_id": null
+},
+{
+"id": "s0268",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-8784",
+"dup_of_id": null
+},
+{
+"id": "s0269",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-32850",
+"dup_of_id": null
+},
+{
+"id": "s0270",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-45892",
+"dup_of_id": null
+},
+{
+"id": "s0271",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-39662",
+"dup_of_id": null
+},
+{
+"id": "s0272",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-19452",
+"dup_of_id": null
+},
+{
+"id": "s0273",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-4510",
+"dup_of_id": null
+},
+{
+"id": "s0274",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-47160",
+"dup_of_id": null
+},
+{
+"id": "s0275",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-9626",
+"dup_of_id": null
+},
+{
+"id": "s0276",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-36537",
+"dup_of_id": null
+},
+{
+"id": "s0277",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-24692",
+"dup_of_id": null
+},
+{
+"id": "s0278",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-6153",
+"dup_of_id": null
+},
+{
+"id": "s0279",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-32644",
+"dup_of_id": null
+},
+{
+"id": "s0280",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-10690",
+"dup_of_id": null
+},
+{
+"id": "s0281",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-51772",
+"dup_of_id": null
+},
+{
+"id": "s0282",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-42403",
+"dup_of_id": null
+},
+{
+"id": "s0283",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-2809",
+"dup_of_id": null
+},
+{
+"id": "s0284",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-256",
+"dup_of_id": null
+},
+{
+"id": "s0285",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-26106",
+"dup_of_id": null
+},
+{
+"id": "s0286",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-47175",
+"dup_of_id": null
+},
+{
+"id": "s0287",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-26237",
+"dup_of_id": null
+},
+{
+"id": "s0288",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-46289",
+"dup_of_id": null
+},
+{
+"id": "s0289",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-40388",
+"dup_of_id": null
+},
+{
+"id": "s0290",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-41216",
+"dup_of_id": null
+},
+{
+"id": "s0291",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-27604",
+"dup_of_id": null
+},
+{
+"id": "s0292",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-47010",
+"dup_of_id": null
+},
+{
+"id": "s0293",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-3001",
+"dup_of_id": null
+},
+{
+"id": "s0294",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-37176",
+"dup_of_id": null
+},
+{
+"id": "s0295",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-29863",
+"dup_of_id": null
+},
+{
+"id": "s0296",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-20570",
+"dup_of_id": null
+},
+{
+"id": "s0297",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-35800",
+"dup_of_id": null
+},
+{
+"id": "s0298",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-16366",
+"dup_of_id": null
+},
+{
+"id": "s0299",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-23106",
+"dup_of_id": "s0221"
+},
+{
+"id": "s0300",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-20130",
+"dup_of_id": null
+},
+{
+"id": "s0301",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-2631",
+"dup_of_id": null
+},
+{
+"id": "s0302",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-22032",
+"dup_of_id": null
+},
+{
+"id": "s0303",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-42998",
+"dup_of_id": null
+},
+{
+"id": "s0304",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-13847",
+"dup_of_id": null
+},
+{
+"id": "s0305",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-16542",
+"dup_of_id": null
+},
+{
+"id": "s0306",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-662",
+"dup_of_id": null
+},
+{
+"id": "s0307",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-43392",
+"dup_of_id": null
+},
+{
+"id": "s0308",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-13509",
+"dup_of_id": null
+},
+{
+"id": "s0309",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-13136",
+"dup_of_id": null
+},
+{
+"id": "s0310",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-34019",
+"dup_of_id": null
+},
+{
+"id": "s0311",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-8084",
+"dup_of_id": null
+},
+{
+"id": "s0312",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-4753",
+"dup_of_id": null
+},
+{
+"id": "s0313",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-26366",
+"dup_of_id": null
+},
+{
+"id": "s0314",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-11321",
+"dup_of_id": null
+},
+{
+"id": "s0315",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-16135",
+"dup_of_id": null
+},
+{
+"id": "s0316",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-23682",
+"dup_of_id": null
+},
+{
+"id": "s0317",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-47864",
+"dup_of_id": null
+},
+{
+"id": "s0318",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+pii",
+"src": "zh-33354",
+"dup_of_id": null
+},
+{
+"id": "s0319",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-13271",
+"dup_of_id": null
+},
+{
+"id": "s0320",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-49145",
+"dup_of_id": null
+},
+{
+"id": "s0321",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-16549",
+"dup_of_id": null
+},
+{
+"id": "s0322",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-5719",
+"dup_of_id": null
+},
+{
+"id": "s0323",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-257",
+"dup_of_id": null
+},
+{
+"id": "s0324",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-33091",
+"dup_of_id": null
+},
+{
+"id": "s0325",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-14503",
+"dup_of_id": null
+},
+{
+"id": "s0326",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-8249",
+"dup_of_id": null
+},
+{
+"id": "s0327",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-47463",
+"dup_of_id": null
+},
+{
+"id": "s0328",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-31208",
+"dup_of_id": null
+},
+{
+"id": "s0329",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-46429",
+"dup_of_id": null
+},
+{
+"id": "s0330",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-38143",
+"dup_of_id": null
+},
+{
+"id": "s0331",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-7712",
+"dup_of_id": null
+},
+{
+"id": "s0332",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-45476",
+"dup_of_id": null
+},
+{
+"id": "s0333",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-3936",
+"dup_of_id": null
+},
+{
+"id": "s0334",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-40069",
+"dup_of_id": null
+},
+{
+"id": "s0335",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-16777",
+"dup_of_id": null
+},
+{
+"id": "s0336",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-48438",
+"dup_of_id": null
+},
+{
+"id": "s0337",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-16174",
+"dup_of_id": null
+},
+{
+"id": "s0338",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-48868",
+"dup_of_id": null
+},
+{
+"id": "s0339",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-21594",
+"dup_of_id": null
+},
+{
+"id": "s0340",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-564",
+"dup_of_id": null
+},
+{
+"id": "s0341",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-27992",
+"dup_of_id": null
+},
+{
+"id": "s0342",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-1013",
+"dup_of_id": null
+},
+{
+"id": "s0343",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-38583",
+"dup_of_id": null
+},
+{
+"id": "s0344",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-26425",
+"dup_of_id": null
+},
+{
+"id": "s0345",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-51414",
+"dup_of_id": null
+},
+{
+"id": "s0346",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+pii",
+"src": "en-32491",
+"dup_of_id": null
+},
+{
+"id": "s0347",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-47606",
+"dup_of_id": "s0030"
+},
+{
+"id": "s0348",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-12391",
+"dup_of_id": null
+},
+{
+"id": "s0349",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-41518",
+"dup_of_id": "s0216"
+},
+{
+"id": "s0350",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-26742",
+"dup_of_id": null
+},
+{
+"id": "s0351",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-3252",
+"dup_of_id": null
+},
+{
+"id": "s0352",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-2815",
+"dup_of_id": null
+},
+{
+"id": "s0353",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-46375",
+"dup_of_id": null
+},
+{
+"id": "s0354",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20445",
+"dup_of_id": null
+},
+{
+"id": "s0355",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-21424",
+"dup_of_id": null
+},
+{
+"id": "s0356",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-23948",
+"dup_of_id": null
+},
+{
+"id": "s0357",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-15258",
+"dup_of_id": null
+},
+{
+"id": "s0358",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-8356",
+"dup_of_id": null
+},
+{
+"id": "s0359",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-17756",
+"dup_of_id": null
+},
+{
+"id": "s0360",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20925",
+"dup_of_id": null
+},
+{
+"id": "s0361",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-41753",
+"dup_of_id": null
+},
+{
+"id": "s0362",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "ads+symbols",
+"src": "en-16161",
+"dup_of_id": null
+},
+{
+"id": "s0363",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-16392",
+"dup_of_id": null
+},
+{
+"id": "s0364",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-40403",
+"dup_of_id": null
+},
+{
+"id": "s0365",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-46913",
+"dup_of_id": null
+},
+{
+"id": "s0366",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+ads",
+"src": "en-44214",
+"dup_of_id": null
+},
+{
+"id": "s0367",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-10380",
+"dup_of_id": "s0089"
+},
+{
+"id": "s0368",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-22134",
+"dup_of_id": null
+},
+{
+"id": "s0369",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-12198",
+"dup_of_id": null
+},
+{
+"id": "s0370",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-9016",
+"dup_of_id": null
+},
+{
+"id": "s0371",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-15154",
+"dup_of_id": null
+},
+{
+"id": "s0372",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-33915",
+"dup_of_id": null
+},
+{
+"id": "s0373",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-41260",
+"dup_of_id": null
+},
+{
+"id": "s0374",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "pii+symbols",
+"src": "en-40090",
+"dup_of_id": null
+},
+{
+"id": "s0375",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-13493",
+"dup_of_id": null
+},
+{
+"id": "s0376",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-5730",
+"dup_of_id": null
+},
+{
+"id": "s0377",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-13384",
+"dup_of_id": null
+},
+{
+"id": "s0378",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-41815",
+"dup_of_id": null
+},
+{
+"id": "s0379",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-47175",
+"dup_of_id": "s0286"
+},
+{
+"id": "s0380",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-9551",
+"dup_of_id": null
+},
+{
+"id": "s0381",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20276",
+"dup_of_id": null
+},
+{
+"id": "s0382",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-33114",
+"dup_of_id": "s0262"
+},
+{
+"id": "s0383",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-51646",
+"dup_of_id": null
+},
+{
+"id": "s0384",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-16392",
+"dup_of_id": "s0363"
+},
+{
+"id": "s0385",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-46448",
+"dup_of_id": null
+},
+{
+"id": "s0386",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20541",
+"dup_of_id": null
+},
+{
+"id": "s0387",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-2631",
+"dup_of_id": "s0301"
+},
+{
+"id": "s0388",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-19229",
+"dup_of_id": null
+},
+{
+"id": "s0389",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-28946",
+"dup_of_id": null
+},
+{
+"id": "s0390",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-35909",
+"dup_of_id": null
+},
+{
+"id": "s0391",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-19908",
+"dup_of_id": null
+},
+{
+"id": "s0392",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-1701",
+"dup_of_id": null
+},
+{
+"id": "s0393",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-47193",
+"dup_of_id": null
+},
+{
+"id": "s0394",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-24413",
+"dup_of_id": null
+},
+{
+"id": "s0395",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-25791",
+"dup_of_id": null
+},
+{
+"id": "s0396",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-43228",
+"dup_of_id": null
+},
+{
+"id": "s0397",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-14208",
+"dup_of_id": null
+},
+{
+"id": "s0398",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-35147",
+"dup_of_id": null
+},
+{
+"id": "s0399",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-9260",
+"dup_of_id": null
+},
+{
+"id": "s0400",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-35800",
+"dup_of_id": "s0297"
+},
+{
+"id": "s0401",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-20306",
+"dup_of_id": null
+},
+{
+"id": "s0402",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-48438",
+"dup_of_id": "s0336"
+},
+{
+"id": "s0403",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-14921",
+"dup_of_id": null
+},
+{
+"id": "s0404",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-4121",
+"dup_of_id": null
+},
+{
+"id": "s0405",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-49885",
+"dup_of_id": null
+},
+{
+"id": "s0406",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-51412",
+"dup_of_id": null
+},
+{
+"id": "s0407",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-8873",
+"dup_of_id": null
+},
+{
+"id": "s0408",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-32934",
+"dup_of_id": null
+},
+{
+"id": "s0409",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-47637",
+"dup_of_id": null
+},
+{
+"id": "s0410",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-26698",
+"dup_of_id": null
+},
+{
+"id": "s0411",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-40891",
+"dup_of_id": null
+},
+{
+"id": "s0412",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-38452",
+"dup_of_id": null
+},
+{
+"id": "s0413",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-9937",
+"dup_of_id": null
+},
+{
+"id": "s0414",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-1994",
+"dup_of_id": null
+},
+{
+"id": "s0415",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-25521",
+"dup_of_id": null
+},
+{
+"id": "s0416",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-29253",
+"dup_of_id": null
+},
+{
+"id": "s0417",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-12428",
+"dup_of_id": null
+},
+{
+"id": "s0418",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-12917",
+"dup_of_id": null
+},
+{
+"id": "s0419",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-4334",
+"dup_of_id": null
+},
+{
+"id": "s0420",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-19852",
+"dup_of_id": null
+},
+{
+"id": "s0421",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-23158",
+"dup_of_id": null
+},
+{
+"id": "s0422",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-39617",
+"dup_of_id": null
+},
+{
+"id": "s0423",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-26970",
+"dup_of_id": null
+},
+{
+"id": "s0424",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-42771",
+"dup_of_id": null
+},
+{
+"id": "s0425",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-31515",
+"dup_of_id": null
+},
+{
+"id": "s0426",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-11065",
+"dup_of_id": null
+},
+{
+"id": "s0427",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-33759",
+"dup_of_id": null
+},
+{
+"id": "s0428",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-34769",
+"dup_of_id": null
+},
+{
+"id": "s0429",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-4100",
+"dup_of_id": null
+},
+{
+"id": "s0430",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-12813",
+"dup_of_id": null
+},
+{
+"id": "s0431",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-3688",
+"dup_of_id": null
+},
+{
+"id": "s0432",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-13234",
+"dup_of_id": null
+},
+{
+"id": "s0433",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-35459",
+"dup_of_id": null
+},
+{
+"id": "s0434",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-21988",
+"dup_of_id": null
+},
+{
+"id": "s0435",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-41106",
+"dup_of_id": null
+},
+{
+"id": "s0436",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-39144",
+"dup_of_id": null
+},
+{
+"id": "s0437",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-8594",
+"dup_of_id": null
+},
+{
+"id": "s0438",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-10690",
+"dup_of_id": "s0280"
+},
+{
+"id": "s0439",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-15903",
+"dup_of_id": null
+},
+{
+"id": "s0440",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-22239",
+"dup_of_id": null
+},
+{
+"id": "s0441",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-51052",
+"dup_of_id": null
+},
+{
+"id": "s0442",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-1641",
+"dup_of_id": null
+},
+{
+"id": "s0443",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "pii+html",
+"src": "zh-6275",
+"dup_of_id": null
+},
+{
+"id": "s0444",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-31260",
+"dup_of_id": null
+},
+{
+"id": "s0445",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-22062",
+"dup_of_id": null
+},
+{
+"id": "s0446",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-38155",
+"dup_of_id": null
+},
+{
+"id": "s0447",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-11105",
+"dup_of_id": null
+},
+{
+"id": "s0448",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-34659",
+"dup_of_id": null
+},
+{
+"id": "s0449",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-1785",
+"dup_of_id": null
+},
+{
+"id": "s0450",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-32381",
+"dup_of_id": null
+},
+{
+"id": "s0451",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-33171",
+"dup_of_id": null
+},
+{
+"id": "s0452",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-2227",
+"dup_of_id": null
+},
+{
+"id": "s0453",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-29042",
+"dup_of_id": null
+},
+{
+"id": "s0454",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-30928",
+"dup_of_id": null
+},
+{
+"id": "s0455",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "pii+ads",
+"src": "en-35702",
+"dup_of_id": null
+},
+{
+"id": "s0456",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-30712",
+"dup_of_id": null
+},
+{
+"id": "s0457",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-35222",
+"dup_of_id": "s0008"
+},
+{
+"id": "s0458",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-30526",
+"dup_of_id": null
+},
+{
+"id": "s0459",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-21991",
+"dup_of_id": null
+},
+{
+"id": "s0460",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-5310",
+"dup_of_id": null
+},
+{
+"id": "s0461",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-30320",
+"dup_of_id": null
+},
+{
+"id": "s0462",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-47901",
+"dup_of_id": null
+},
+{
+"id": "s0463",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-7776",
+"dup_of_id": null
+},
+{
+"id": "s0464",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-23747",
+"dup_of_id": null
+},
+{
+"id": "s0465",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-40282",
+"dup_of_id": null
+},
+{
+"id": "s0466",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-43628",
+"dup_of_id": "s0017"
+},
+{
+"id": "s0467",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-48032",
+"dup_of_id": null
+},
+{
+"id": "s0468",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-47019",
+"dup_of_id": null
+},
+{
+"id": "s0469",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-45485",
+"dup_of_id": null
+},
+{
+"id": "s0470",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "zh-27399",
+"dup_of_id": null
+},
+{
+"id": "s0471",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-38847",
+"dup_of_id": null
+},
+{
+"id": "s0472",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-47205",
+"dup_of_id": "s0105"
+},
+{
+"id": "s0473",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-5612",
+"dup_of_id": null
+},
+{
+"id": "s0474",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-22876",
+"dup_of_id": null
+},
+{
+"id": "s0475",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-26668",
+"dup_of_id": null
+},
+{
+"id": "s0476",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-25408",
+"dup_of_id": null
+},
+{
+"id": "s0477",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-38504",
+"dup_of_id": null
+},
+{
+"id": "s0478",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-46120",
+"dup_of_id": null
+},
+{
+"id": "s0479",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-48615",
+"dup_of_id": null
+},
+{
+"id": "s0480",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-18745",
+"dup_of_id": null
+},
+{
+"id": "s0481",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-42200",
+"dup_of_id": null
+},
+{
+"id": "s0482",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-29468",
+"dup_of_id": null
+},
+{
+"id": "s0483",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-35957",
+"dup_of_id": null
+},
+{
+"id": "s0484",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-25179",
+"dup_of_id": null
+},
+{
+"id": "s0485",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-40403",
+"dup_of_id": "s0364"
+},
+{
+"id": "s0486",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-28754",
+"dup_of_id": null
+},
+{
+"id": "s0487",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-37321",
+"dup_of_id": null
+},
+{
+"id": "s0488",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-40653",
+"dup_of_id": null
+},
+{
+"id": "s0489",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-17582",
+"dup_of_id": null
+},
+{
+"id": "s0490",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-35060",
+"dup_of_id": null
+},
+{
+"id": "s0491",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "ads+symbols",
+"src": "zh-47345",
+"dup_of_id": null
+},
+{
+"id": "s0492",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-10754",
+"dup_of_id": null
+},
+{
+"id": "s0493",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-10971",
+"dup_of_id": null
+},
+{
+"id": "s0494",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "pii+symbols",
+"src": "zh-36169",
+"dup_of_id": null
+},
+{
+"id": "s0495",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-18826",
+"dup_of_id": null
+},
+{
+"id": "s0496",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-14941",
+"dup_of_id": null
+},
+{
+"id": "s0497",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-28821",
+"dup_of_id": null
+},
+{
+"id": "s0498",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-29511",
+"dup_of_id": null
+},
+{
+"id": "s0499",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-25910",
+"dup_of_id": null
+},
+{
+"id": "s0500",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-48829",
+"dup_of_id": null
+},
+{
+"id": "s0501",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-37596",
+"dup_of_id": null
+},
+{
+"id": "s0502",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-12386",
+"dup_of_id": null
+},
+{
+"id": "s0503",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-18255",
+"dup_of_id": null
+},
+{
+"id": "s0504",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-39925",
+"dup_of_id": null
+},
+{
+"id": "s0505",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-25889",
+"dup_of_id": null
+},
+{
+"id": "s0506",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-12468",
+"dup_of_id": null
+},
+{
+"id": "s0507",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "ads+html",
+"src": "en-40932",
+"dup_of_id": null
+},
+{
+"id": "s0508",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-12430",
+"dup_of_id": null
+},
+{
+"id": "s0509",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-36605",
+"dup_of_id": null
+},
+{
+"id": "s0510",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-16988",
+"dup_of_id": null
+},
+{
+"id": "s0511",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-13908",
+"dup_of_id": null
+},
+{
+"id": "s0512",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-44948",
+"dup_of_id": null
+},
+{
+"id": "s0513",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-32035",
+"dup_of_id": null
+},
+{
+"id": "s0514",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-11330",
+"dup_of_id": null
+},
+{
+"id": "s0515",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-25597",
+"dup_of_id": null
+},
+{
+"id": "s0516",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-30896",
+"dup_of_id": null
+},
+{
+"id": "s0517",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-39277",
+"dup_of_id": null
+},
+{
+"id": "s0518",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-28720",
+"dup_of_id": null
+},
+{
+"id": "s0519",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "pii+symbols",
+"src": "zh-7720",
+"dup_of_id": null
+},
+{
+"id": "s0520",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-6141",
+"dup_of_id": null
+},
+{
+"id": "s0521",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-15039",
+"dup_of_id": null
+},
+{
+"id": "s0522",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-31849",
+"dup_of_id": null
+},
+{
+"id": "s0523",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-12137",
+"dup_of_id": null
+},
+{
+"id": "s0524",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-24672",
+"dup_of_id": null
+},
+{
+"id": "s0525",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+html",
+"src": "zh-16672",
+"dup_of_id": null
+},
+{
+"id": "s0526",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-7311",
+"dup_of_id": null
+},
+{
+"id": "s0527",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-10806",
+"dup_of_id": null
+},
+{
+"id": "s0528",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-48547",
+"dup_of_id": null
+},
+{
+"id": "s0529",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "zh-23914",
+"dup_of_id": null
+},
+{
+"id": "s0530",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-42045",
+"dup_of_id": null
+},
+{
+"id": "s0531",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-28471",
+"dup_of_id": null
+},
+{
+"id": "s0532",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-15039",
+"dup_of_id": "s0521"
+},
+{
+"id": "s0533",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-31015",
+"dup_of_id": null
+},
+{
+"id": "s0534",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-49904",
+"dup_of_id": null
+},
+{
+"id": "s0535",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "en-49595",
+"dup_of_id": null
+},
+{
+"id": "s0536",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-32555",
+"dup_of_id": null
+},
+{
+"id": "s0537",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "zh-17570",
+"dup_of_id": null
+},
+{
+"id": "s0538",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-51052",
+"dup_of_id": "s0441"
+},
+{
+"id": "s0539",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-45153",
+"dup_of_id": null
+},
+{
+"id": "s0540",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-29783",
+"dup_of_id": null
+},
+{
+"id": "s0541",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-50043",
+"dup_of_id": null
+},
+{
+"id": "s0542",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-51881",
+"dup_of_id": null
+},
+{
+"id": "s0543",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-20020",
+"dup_of_id": null
+},
+{
+"id": "s0544",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-30082",
+"dup_of_id": null
+},
+{
+"id": "s0545",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-29689",
+"dup_of_id": null
+},
+{
+"id": "s0546",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-42841",
+"dup_of_id": null
+},
+{
+"id": "s0547",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+pii",
+"src": "zh-8563",
+"dup_of_id": null
+},
+{
+"id": "s0548",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-38679",
+"dup_of_id": null
+},
+{
+"id": "s0549",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-25692",
+"dup_of_id": null
+},
+{
+"id": "s0550",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-8212",
+"dup_of_id": null
+},
+{
+"id": "s0551",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-12386",
+"dup_of_id": "s0502"
+},
+{
+"id": "s0552",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "irrelevant_answer",
+"corruption_detail": "irrelevant_answer",
+"src": "en-4633",
+"dup_of_id": null
+},
+{
+"id": "s0553",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-51805",
+"dup_of_id": null
+},
+{
+"id": "s0554",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-47351",
+"dup_of_id": null
+},
+{
+"id": "s0555",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-4380",
+"dup_of_id": null
+},
+{
+"id": "s0556",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-43875",
+"dup_of_id": null
+},
+{
+"id": "s0557",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-42403",
+"dup_of_id": "s0282"
+},
+{
+"id": "s0558",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-27049",
+"dup_of_id": null
+},
+{
+"id": "s0559",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-90",
+"dup_of_id": null
+},
+{
+"id": "s0560",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-46325",
+"dup_of_id": null
+},
+{
+"id": "s0561",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "zh-19054",
+"dup_of_id": null
+},
+{
+"id": "s0562",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "zh-24639",
+"dup_of_id": null
+},
+{
+"id": "s0563",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-35539",
+"dup_of_id": null
+},
+{
+"id": "s0564",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-1235",
+"dup_of_id": null
+},
+{
+"id": "s0565",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-20827",
+"dup_of_id": null
+},
+{
+"id": "s0566",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-32211",
+"dup_of_id": null
+},
+{
+"id": "s0567",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-5650",
+"dup_of_id": null
+},
+{
+"id": "s0568",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "en-34406",
+"dup_of_id": null
+},
+{
+"id": "s0569",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-33938",
+"dup_of_id": null
+},
+{
+"id": "s0570",
+"split": "dev",
+"lang": "zh",
+"label": "LQ",
+"corruption": "truncation",
+"corruption_detail": "truncation",
+"src": "zh-46569",
+"dup_of_id": null
+},
+{
+"id": "s0571",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-5007",
+"dup_of_id": null
+},
+{
+"id": "s0572",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "zh-42029",
+"dup_of_id": null
+},
+{
+"id": "s0573",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "html_boilerplate",
+"corruption_detail": "html_boilerplate",
+"src": "zh-17833",
+"dup_of_id": null
+},
+{
+"id": "s0574",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "pii",
+"corruption_detail": "pii",
+"src": "en-41254",
+"dup_of_id": null
+},
+{
+"id": "s0575",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+symbols",
+"src": "en-30591",
+"dup_of_id": null
+},
+{
+"id": "s0576",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "en-1519",
+"dup_of_id": null
+},
+{
+"id": "s0577",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-45324",
+"dup_of_id": null
+},
+{
+"id": "s0578",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-983",
+"dup_of_id": null
+},
+{
+"id": "s0579",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-44324",
+"dup_of_id": null
+},
+{
+"id": "s0580",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-16852",
+"dup_of_id": null
+},
+{
+"id": "s0581",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-25076",
+"dup_of_id": null
+},
+{
+"id": "s0582",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-28056",
+"dup_of_id": "s0250"
+},
+{
+"id": "s0583",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "repetition",
+"corruption_detail": "repetition",
+"src": "zh-39935",
+"dup_of_id": null
+},
+{
+"id": "s0584",
+"split": "dev",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-17432",
+"dup_of_id": null
+},
+{
+"id": "s0585",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-19967",
+"dup_of_id": null
+},
+{
+"id": "s0586",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-34226",
+"dup_of_id": null
+},
+{
+"id": "s0587",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-44388",
+"dup_of_id": null
+},
+{
+"id": "s0588",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-39393",
+"dup_of_id": null
+},
+{
+"id": "s0589",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-19967",
+"dup_of_id": "s0585"
+},
+{
+"id": "s0590",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "empty_or_trivial",
+"corruption_detail": "empty_or_trivial",
+"src": "en-50631",
+"dup_of_id": null
+},
+{
+"id": "s0591",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "ads_url",
+"corruption_detail": "ads_url",
+"src": "en-50827",
+"dup_of_id": null
+},
+{
+"id": "s0592",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-41702",
+"dup_of_id": null
+},
+{
+"id": "s0593",
+"split": "test",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "symbols+html",
+"src": "en-48473",
+"dup_of_id": null
+},
+{
+"id": "s0594",
+"split": "test",
+"lang": "zh",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "zh-16852",
+"dup_of_id": "s0580"
+},
+{
+"id": "s0595",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-14252",
+"dup_of_id": null
+},
+{
+"id": "s0596",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-26654",
+"dup_of_id": null
+},
+{
+"id": "s0597",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "symbol_noise",
+"corruption_detail": "symbol_noise",
+"src": "en-44279",
+"dup_of_id": null
+},
+{
+"id": "s0598",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-40355",
+"dup_of_id": null
+},
+{
+"id": "s0599",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-26107",
+"dup_of_id": null
+},
+{
+"id": "s0600",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mojibake",
+"corruption_detail": "mojibake",
+"src": "en-9091",
+"dup_of_id": null
+},
+{
+"id": "s0601",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "mixed_noise",
+"corruption_detail": "html+pii",
+"src": "en-42869",
+"dup_of_id": null
+},
+{
+"id": "s0602",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-5285",
+"dup_of_id": null
+},
+{
+"id": "s0603",
+"split": "test",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-15451",
+"dup_of_id": null
+},
+{
+"id": "s0604",
+"split": "dev",
+"lang": "en",
+"label": "LQ",
+"corruption": "near_duplicate",
+"corruption_detail": "near_duplicate",
+"src": "en-5007",
+"dup_of_id": "s0571"
+},
+{
+"id": "s0605",
+"split": "dev",
+"lang": "zh",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "zh-30920",
+"dup_of_id": null
+},
+{
+"id": "s0606",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-43974",
+"dup_of_id": null
+},
+{
+"id": "s0607",
+"split": "test",
+"lang": "en",
+"label": "HQ",
+"corruption": "none",
+"corruption_detail": null,
+"src": "en-27899",
+"dup_of_id": null
+}
+]

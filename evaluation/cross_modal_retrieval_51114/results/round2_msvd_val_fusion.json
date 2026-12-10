@@ -1,0 +1,80 @@
+{
+  "task": "msvd_val",
+  "round": 2,
+  "method": "caption-augmented fusion: s(q,v) = w_visual*cos(SigLIP_text(q), SigLIP_video(v)) + sum_m w_m*cos(E_m(q), E_m(generated captions of v))",
+  "transductive": false,
+  "setting_tuned_on": "MSVD val only (results/round2_val_sweep.json)",
+  "branch_weights": {
+    "visual": 0.87,
+    "siglip": 0.06,
+    "mpnet": 0.07
+  },
+  "caption_branch_models": {
+    "siglip": "siglip-so400m-patch14-384",
+    "mpnet": "all-mpnet-base-v2"
+  },
+  "caption_mode": "joined",
+  "num_video_frames": 16,
+  "visual_model": "siglip-so400m-patch14-384",
+  "captioner": "VideoCaptionGenerator (APIVLMServing_openai, gpt-5.4-mini, 8 frames, 5 sentences)",
+  "fuse_process_fn": "lambda df: df.assign(q_fused=[[0.9327379053088815*x for x in q_siglip] + [0.2449489742783178*x for x in q_siglip] + [0.2645751311064591*x for x in q_mpnet] for q_siglip, q_siglip, q_mpnet in zip(df['q_siglip'], df['q_siglip'], df['q_mpnet'])], v_fused=[[0.9327379053088815*x for x in video_embedding] + [0.2449489742783178*x for x in cap_siglip] + [0.2645751311064591*x for x in cap_mpnet] for video_embedding, cap_siglip, cap_mpnet in zip(df['video_embedding'], df['cap_siglip'], df['cap_mpnet'])])",
+  "num_videos": 100,
+  "num_captions": 4290,
+  "reused_round1_video_embeddings": false,
+  "elapsed_seconds_final_dag": 142.4,
+  "text_to_video": {
+    "recall@1": 0.7934731934731934,
+    "recall@5": 0.9526806526806527,
+    "recall@10": 0.9743589743589743,
+    "num_queries": 4290,
+    "num_candidates": 100,
+    "num_excluded": 0,
+    "direction_hint": "q_fused -> v_fused"
+  },
+  "video_to_text": {
+    "recall@1": 0.95,
+    "recall@5": 0.99,
+    "recall@10": 1.0,
+    "num_queries": 100,
+    "num_candidates": 4290,
+    "num_excluded": 0,
+    "direction_hint": "v_fused -> q_fused"
+  },
+  "nodes": {
+    "txt_siglip": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 4290,
+      "sample_count": 4290,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/round2_final_val/cache/r2_final_val_1796270248_output/nodes/txt_siglip/dataflow_cache_step_step1.jsonl"
+    },
+    "txt_mpnet": {
+      "name": "MultimodalEmbeddingGenerator",
+      "status": "completed",
+      "input_count": 4290,
+      "sample_count": 4290,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/round2_final_val/cache/r2_final_val_1796270248_output/nodes/txt_mpnet/dataflow_cache_step_step1.jsonl"
+    },
+    "fuse": {
+      "name": "PandasOperator",
+      "status": "completed",
+      "input_count": 4290,
+      "sample_count": 4290,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/round2_final_val/cache/r2_final_val_1796270248_output/nodes/fuse/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_t2v": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 4290,
+      "sample_count": 4290,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/round2_final_val/cache/r2_final_val_1796270248_output/nodes/eval_t2v/dataflow_cache_step_step1.jsonl"
+    },
+    "eval_v2t": {
+      "name": "CrossModalRetrievalEvaluator",
+      "status": "completed",
+      "input_count": 4290,
+      "sample_count": 4290,
+      "output_file": "/data/hrm/eval-data/cross_modal_retrieval_51114/work/round2_final_val/cache/r2_final_val_1796270248_output/nodes/eval_v2t/dataflow_cache_step_step1.jsonl"
+    }
+  }
+}

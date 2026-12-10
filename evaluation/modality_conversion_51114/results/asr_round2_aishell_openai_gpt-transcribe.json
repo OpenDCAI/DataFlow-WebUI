@@ -1,0 +1,846 @@
+{
+  "requirement": "5.1.1.1.4 (4) speech transcription error rate <= 5%",
+  "round": 2,
+  "corpus": "AISHELL-1 test (HF AudioLLMs/aishell_1_zh_test, all 3 shards, 6920 utts)",
+  "sampling": "simple random sample, seed 511142 (prepare_asr_round2.py)",
+  "language": "zh",
+  "metric": "CER",
+  "asr_model": "openai/gpt-transcribe",
+  "utterances_in": 1000,
+  "utterances_scored": 1000,
+  "speakers": 20,
+  "overlap_with_round1_sample": 47,
+  "primary": "with_retry_fix.scoring_simplified_chinese",
+  "primary_rate": 0.04220343531937735,
+  "primary_ci95": [
+    0.034988117243200424,
+    0.049768285311303645
+  ],
+  "pass_point_estimate": true,
+  "pass_ci_upper": true,
+  "per_speaker_cer_range": [
+    0.014035087719298246,
+    0.08498583569405099
+  ],
+  "retry": {
+    "flagged": 8,
+    "by_reason": {
+      "too_short": 8
+    },
+    "retried": 8,
+    "changed_output": 1,
+    "still_flagged_after_retry": 8,
+    "items": [
+      {
+        "recording_id": "test0_01276",
+        "reason": "too_short",
+        "duration_seconds": 5.295875,
+        "retry_triggered": true,
+        "first": "同时……",
+        "retry": "这是……",
+        "selected": "这是……",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test0_01441",
+        "reason": "too_short",
+        "duration_seconds": 6.4279375,
+        "retry_triggered": true,
+        "first": "",
+        "retry": "",
+        "selected": "",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test0_01974",
+        "reason": "too_short",
+        "duration_seconds": 5.6230625,
+        "retry_triggered": true,
+        "first": "",
+        "retry": "",
+        "selected": "",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test1_00013",
+        "reason": "too_short",
+        "duration_seconds": 5.754875,
+        "retry_triggered": true,
+        "first": "董建是同班。",
+        "retry": "董建是同班。",
+        "selected": "董建是同班。",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test1_00435",
+        "reason": "too_short",
+        "duration_seconds": 9.183125,
+        "retry_triggered": true,
+        "first": "",
+        "retry": "",
+        "selected": "",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test1_00782",
+        "reason": "too_short",
+        "duration_seconds": 3.880125,
+        "retry_triggered": true,
+        "first": "目前当。",
+        "retry": "目前当。",
+        "selected": "目前当。",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test2_00932",
+        "reason": "too_short",
+        "duration_seconds": 5.941,
+        "retry_triggered": true,
+        "first": "意见提出。",
+        "retry": "意见提出。",
+        "selected": "意见提出。",
+        "still_flagged": true
+      },
+      {
+        "recording_id": "test2_01271",
+        "reason": "too_short",
+        "duration_seconds": 7.755,
+        "retry_triggered": true,
+        "first": "而就昨日六部。",
+        "retry": "而就昨日六部。",
+        "selected": "而就昨日六部。",
+        "still_flagged": true
+      }
+    ]
+  },
+  "api_calls_asr": 1008,
+  "views": {
+    "with_retry_fix": {
+      "scoring_default": {
+        "corpus_rate_normalized": 0.04233762748255502,
+        "corpus_rate_basic": 0.04686446392447741,
+        "ci95_normalized": [
+          0.035248478362651325,
+          0.04991405526907312
+        ],
+        "counts": {
+          "basic": {
+            "substitutions": 443,
+            "deletions": 233,
+            "insertions": 19,
+            "errors": 695,
+            "reference_units": 14830,
+            "rate": 0.04686446392447741
+          },
+          "normalized": {
+            "substitutions": 403,
+            "deletions": 210,
+            "insertions": 18,
+            "errors": 631,
+            "reference_units": 14904,
+            "rate": 0.04233762748255502
+          }
+        },
+        "utterances_with_errors": 264,
+        "truncated_or_empty_outputs": {
+          "n": 11,
+          "errors": 135,
+          "share_of_all_errors": 0.21394611727416799,
+          "ids": [
+            "test0_01276",
+            "test0_01441",
+            "test0_01666",
+            "test0_01974",
+            "test1_00013",
+            "test1_00435",
+            "test1_00782",
+            "test2_00597",
+            "test2_00932",
+            "test2_01271",
+            "test2_01711"
+          ]
+        },
+        "corpus_rate_excluding_truncated": 0.03370023100964805,
+        "per_speaker": {
+          "S0764": {
+            "utterances": 53,
+            "errors": 21,
+            "ref_units": 770,
+            "cer": 0.02727272727272727
+          },
+          "S0765": {
+            "utterances": 36,
+            "errors": 13,
+            "ref_units": 503,
+            "cer": 0.02584493041749503
+          },
+          "S0766": {
+            "utterances": 49,
+            "errors": 19,
+            "ref_units": 717,
+            "cer": 0.026499302649930265
+          },
+          "S0767": {
+            "utterances": 52,
+            "errors": 50,
+            "ref_units": 778,
+            "cer": 0.06426735218508997
+          },
+          "S0768": {
+            "utterances": 48,
+            "errors": 60,
+            "ref_units": 706,
+            "cer": 0.08498583569405099
+          },
+          "S0769": {
+            "utterances": 38,
+            "errors": 25,
+            "ref_units": 548,
+            "cer": 0.04562043795620438
+          },
+          "S0770": {
+            "utterances": 50,
+            "errors": 51,
+            "ref_units": 732,
+            "cer": 0.06967213114754098
+          },
+          "S0901": {
+            "utterances": 46,
+            "errors": 42,
+            "ref_units": 667,
+            "cer": 0.06296851574212893
+          },
+          "S0902": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 836,
+            "cer": 0.041866028708133975
+          },
+          "S0903": {
+            "utterances": 47,
+            "errors": 31,
+            "ref_units": 710,
+            "cer": 0.04366197183098591
+          },
+          "S0904": {
+            "utterances": 52,
+            "errors": 20,
+            "ref_units": 830,
+            "cer": 0.024096385542168676
+          },
+          "S0905": {
+            "utterances": 51,
+            "errors": 23,
+            "ref_units": 712,
+            "cer": 0.032303370786516857
+          },
+          "S0906": {
+            "utterances": 47,
+            "errors": 16,
+            "ref_units": 672,
+            "cer": 0.023809523809523808
+          },
+          "S0907": {
+            "utterances": 59,
+            "errors": 12,
+            "ref_units": 855,
+            "cer": 0.014035087719298246
+          },
+          "S0908": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 849,
+            "cer": 0.04122497055359246
+          },
+          "S0912": {
+            "utterances": 38,
+            "errors": 29,
+            "ref_units": 557,
+            "cer": 0.05206463195691203
+          },
+          "S0913": {
+            "utterances": 53,
+            "errors": 33,
+            "ref_units": 770,
+            "cer": 0.04285714285714286
+          },
+          "S0914": {
+            "utterances": 57,
+            "errors": 56,
+            "ref_units": 894,
+            "cer": 0.06263982102908278
+          },
+          "S0915": {
+            "utterances": 57,
+            "errors": 40,
+            "ref_units": 899,
+            "cer": 0.04449388209121246
+          },
+          "S0916": {
+            "utterances": 57,
+            "errors": 20,
+            "ref_units": 899,
+            "cer": 0.02224694104560623
+          }
+        }
+      },
+      "scoring_simplified_chinese": {
+        "corpus_rate_normalized": 0.04220343531937735,
+        "corpus_rate_basic": 0.04686446392447741,
+        "ci95_normalized": [
+          0.034988117243200424,
+          0.049768285311303645
+        ],
+        "counts": {
+          "basic": {
+            "substitutions": 443,
+            "deletions": 233,
+            "insertions": 19,
+            "errors": 695,
+            "reference_units": 14830,
+            "rate": 0.04686446392447741
+          },
+          "normalized": {
+            "substitutions": 401,
+            "deletions": 210,
+            "insertions": 18,
+            "errors": 629,
+            "reference_units": 14904,
+            "rate": 0.04220343531937735
+          }
+        },
+        "utterances_with_errors": 263,
+        "truncated_or_empty_outputs": {
+          "n": 11,
+          "errors": 135,
+          "share_of_all_errors": 0.21462639109697934,
+          "ids": [
+            "test0_01276",
+            "test0_01441",
+            "test0_01666",
+            "test0_01974",
+            "test1_00013",
+            "test1_00435",
+            "test1_00782",
+            "test2_00597",
+            "test2_00932",
+            "test2_01271",
+            "test2_01711"
+          ]
+        },
+        "corpus_rate_excluding_truncated": 0.03356434298138334,
+        "per_speaker": {
+          "S0764": {
+            "utterances": 53,
+            "errors": 20,
+            "ref_units": 770,
+            "cer": 0.025974025974025976
+          },
+          "S0765": {
+            "utterances": 36,
+            "errors": 13,
+            "ref_units": 503,
+            "cer": 0.02584493041749503
+          },
+          "S0766": {
+            "utterances": 49,
+            "errors": 19,
+            "ref_units": 717,
+            "cer": 0.026499302649930265
+          },
+          "S0767": {
+            "utterances": 52,
+            "errors": 50,
+            "ref_units": 778,
+            "cer": 0.06426735218508997
+          },
+          "S0768": {
+            "utterances": 48,
+            "errors": 60,
+            "ref_units": 706,
+            "cer": 0.08498583569405099
+          },
+          "S0769": {
+            "utterances": 38,
+            "errors": 25,
+            "ref_units": 548,
+            "cer": 0.04562043795620438
+          },
+          "S0770": {
+            "utterances": 50,
+            "errors": 51,
+            "ref_units": 732,
+            "cer": 0.06967213114754098
+          },
+          "S0901": {
+            "utterances": 46,
+            "errors": 42,
+            "ref_units": 667,
+            "cer": 0.06296851574212893
+          },
+          "S0902": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 836,
+            "cer": 0.041866028708133975
+          },
+          "S0903": {
+            "utterances": 47,
+            "errors": 31,
+            "ref_units": 710,
+            "cer": 0.04366197183098591
+          },
+          "S0904": {
+            "utterances": 52,
+            "errors": 20,
+            "ref_units": 830,
+            "cer": 0.024096385542168676
+          },
+          "S0905": {
+            "utterances": 51,
+            "errors": 23,
+            "ref_units": 712,
+            "cer": 0.032303370786516857
+          },
+          "S0906": {
+            "utterances": 47,
+            "errors": 16,
+            "ref_units": 672,
+            "cer": 0.023809523809523808
+          },
+          "S0907": {
+            "utterances": 59,
+            "errors": 12,
+            "ref_units": 855,
+            "cer": 0.014035087719298246
+          },
+          "S0908": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 849,
+            "cer": 0.04122497055359246
+          },
+          "S0912": {
+            "utterances": 38,
+            "errors": 29,
+            "ref_units": 557,
+            "cer": 0.05206463195691203
+          },
+          "S0913": {
+            "utterances": 53,
+            "errors": 33,
+            "ref_units": 770,
+            "cer": 0.04285714285714286
+          },
+          "S0914": {
+            "utterances": 57,
+            "errors": 55,
+            "ref_units": 894,
+            "cer": 0.06152125279642058
+          },
+          "S0915": {
+            "utterances": 57,
+            "errors": 40,
+            "ref_units": 899,
+            "cer": 0.04449388209121246
+          },
+          "S0916": {
+            "utterances": 57,
+            "errors": 20,
+            "ref_units": 899,
+            "cer": 0.02224694104560623
+          }
+        }
+      }
+    },
+    "first_attempt_only": {
+      "scoring_default": {
+        "corpus_rate_normalized": 0.042270531400966184,
+        "corpus_rate_basic": 0.04679703304113284,
+        "ci95_normalized": [
+          0.03515994061276825,
+          0.049779500200454366
+        ],
+        "counts": {
+          "basic": {
+            "substitutions": 442,
+            "deletions": 233,
+            "insertions": 19,
+            "errors": 694,
+            "reference_units": 14830,
+            "rate": 0.04679703304113284
+          },
+          "normalized": {
+            "substitutions": 402,
+            "deletions": 210,
+            "insertions": 18,
+            "errors": 630,
+            "reference_units": 14904,
+            "rate": 0.042270531400966184
+          }
+        },
+        "utterances_with_errors": 264,
+        "truncated_or_empty_outputs": {
+          "n": 11,
+          "errors": 134,
+          "share_of_all_errors": 0.2126984126984127,
+          "ids": [
+            "test0_01276",
+            "test0_01441",
+            "test0_01666",
+            "test0_01974",
+            "test1_00013",
+            "test1_00435",
+            "test1_00782",
+            "test2_00597",
+            "test2_00932",
+            "test2_01271",
+            "test2_01711"
+          ]
+        },
+        "corpus_rate_excluding_truncated": 0.03370023100964805,
+        "per_speaker": {
+          "S0764": {
+            "utterances": 53,
+            "errors": 21,
+            "ref_units": 770,
+            "cer": 0.02727272727272727
+          },
+          "S0765": {
+            "utterances": 36,
+            "errors": 13,
+            "ref_units": 503,
+            "cer": 0.02584493041749503
+          },
+          "S0766": {
+            "utterances": 49,
+            "errors": 19,
+            "ref_units": 717,
+            "cer": 0.026499302649930265
+          },
+          "S0767": {
+            "utterances": 52,
+            "errors": 49,
+            "ref_units": 778,
+            "cer": 0.06298200514138817
+          },
+          "S0768": {
+            "utterances": 48,
+            "errors": 60,
+            "ref_units": 706,
+            "cer": 0.08498583569405099
+          },
+          "S0769": {
+            "utterances": 38,
+            "errors": 25,
+            "ref_units": 548,
+            "cer": 0.04562043795620438
+          },
+          "S0770": {
+            "utterances": 50,
+            "errors": 51,
+            "ref_units": 732,
+            "cer": 0.06967213114754098
+          },
+          "S0901": {
+            "utterances": 46,
+            "errors": 42,
+            "ref_units": 667,
+            "cer": 0.06296851574212893
+          },
+          "S0902": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 836,
+            "cer": 0.041866028708133975
+          },
+          "S0903": {
+            "utterances": 47,
+            "errors": 31,
+            "ref_units": 710,
+            "cer": 0.04366197183098591
+          },
+          "S0904": {
+            "utterances": 52,
+            "errors": 20,
+            "ref_units": 830,
+            "cer": 0.024096385542168676
+          },
+          "S0905": {
+            "utterances": 51,
+            "errors": 23,
+            "ref_units": 712,
+            "cer": 0.032303370786516857
+          },
+          "S0906": {
+            "utterances": 47,
+            "errors": 16,
+            "ref_units": 672,
+            "cer": 0.023809523809523808
+          },
+          "S0907": {
+            "utterances": 59,
+            "errors": 12,
+            "ref_units": 855,
+            "cer": 0.014035087719298246
+          },
+          "S0908": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 849,
+            "cer": 0.04122497055359246
+          },
+          "S0912": {
+            "utterances": 38,
+            "errors": 29,
+            "ref_units": 557,
+            "cer": 0.05206463195691203
+          },
+          "S0913": {
+            "utterances": 53,
+            "errors": 33,
+            "ref_units": 770,
+            "cer": 0.04285714285714286
+          },
+          "S0914": {
+            "utterances": 57,
+            "errors": 56,
+            "ref_units": 894,
+            "cer": 0.06263982102908278
+          },
+          "S0915": {
+            "utterances": 57,
+            "errors": 40,
+            "ref_units": 899,
+            "cer": 0.04449388209121246
+          },
+          "S0916": {
+            "utterances": 57,
+            "errors": 20,
+            "ref_units": 899,
+            "cer": 0.02224694104560623
+          }
+        }
+      },
+      "scoring_simplified_chinese": {
+        "corpus_rate_normalized": 0.04213633923778851,
+        "corpus_rate_basic": 0.04679703304113284,
+        "ci95_normalized": [
+          0.034914052571734334,
+          0.04967109679151564
+        ],
+        "counts": {
+          "basic": {
+            "substitutions": 442,
+            "deletions": 233,
+            "insertions": 19,
+            "errors": 694,
+            "reference_units": 14830,
+            "rate": 0.04679703304113284
+          },
+          "normalized": {
+            "substitutions": 400,
+            "deletions": 210,
+            "insertions": 18,
+            "errors": 628,
+            "reference_units": 14904,
+            "rate": 0.04213633923778851
+          }
+        },
+        "utterances_with_errors": 263,
+        "truncated_or_empty_outputs": {
+          "n": 11,
+          "errors": 134,
+          "share_of_all_errors": 0.21337579617834396,
+          "ids": [
+            "test0_01276",
+            "test0_01441",
+            "test0_01666",
+            "test0_01974",
+            "test1_00013",
+            "test1_00435",
+            "test1_00782",
+            "test2_00597",
+            "test2_00932",
+            "test2_01271",
+            "test2_01711"
+          ]
+        },
+        "corpus_rate_excluding_truncated": 0.03356434298138334,
+        "per_speaker": {
+          "S0764": {
+            "utterances": 53,
+            "errors": 20,
+            "ref_units": 770,
+            "cer": 0.025974025974025976
+          },
+          "S0765": {
+            "utterances": 36,
+            "errors": 13,
+            "ref_units": 503,
+            "cer": 0.02584493041749503
+          },
+          "S0766": {
+            "utterances": 49,
+            "errors": 19,
+            "ref_units": 717,
+            "cer": 0.026499302649930265
+          },
+          "S0767": {
+            "utterances": 52,
+            "errors": 49,
+            "ref_units": 778,
+            "cer": 0.06298200514138817
+          },
+          "S0768": {
+            "utterances": 48,
+            "errors": 60,
+            "ref_units": 706,
+            "cer": 0.08498583569405099
+          },
+          "S0769": {
+            "utterances": 38,
+            "errors": 25,
+            "ref_units": 548,
+            "cer": 0.04562043795620438
+          },
+          "S0770": {
+            "utterances": 50,
+            "errors": 51,
+            "ref_units": 732,
+            "cer": 0.06967213114754098
+          },
+          "S0901": {
+            "utterances": 46,
+            "errors": 42,
+            "ref_units": 667,
+            "cer": 0.06296851574212893
+          },
+          "S0902": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 836,
+            "cer": 0.041866028708133975
+          },
+          "S0903": {
+            "utterances": 47,
+            "errors": 31,
+            "ref_units": 710,
+            "cer": 0.04366197183098591
+          },
+          "S0904": {
+            "utterances": 52,
+            "errors": 20,
+            "ref_units": 830,
+            "cer": 0.024096385542168676
+          },
+          "S0905": {
+            "utterances": 51,
+            "errors": 23,
+            "ref_units": 712,
+            "cer": 0.032303370786516857
+          },
+          "S0906": {
+            "utterances": 47,
+            "errors": 16,
+            "ref_units": 672,
+            "cer": 0.023809523809523808
+          },
+          "S0907": {
+            "utterances": 59,
+            "errors": 12,
+            "ref_units": 855,
+            "cer": 0.014035087719298246
+          },
+          "S0908": {
+            "utterances": 55,
+            "errors": 35,
+            "ref_units": 849,
+            "cer": 0.04122497055359246
+          },
+          "S0912": {
+            "utterances": 38,
+            "errors": 29,
+            "ref_units": 557,
+            "cer": 0.05206463195691203
+          },
+          "S0913": {
+            "utterances": 53,
+            "errors": 33,
+            "ref_units": 770,
+            "cer": 0.04285714285714286
+          },
+          "S0914": {
+            "utterances": 57,
+            "errors": 55,
+            "ref_units": 894,
+            "cer": 0.06152125279642058
+          },
+          "S0915": {
+            "utterances": 57,
+            "errors": 40,
+            "ref_units": 899,
+            "cer": 0.04449388209121246
+          },
+          "S0916": {
+            "utterances": 57,
+            "errors": 20,
+            "ref_units": 899,
+            "cer": 0.02224694104560623
+          }
+        }
+      }
+    }
+  },
+  "nodes": {
+    "prep": {
+      "name": "SpeechInputPreparer",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    },
+    "seg": {
+      "name": "SpeechSegmentGenerator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    },
+    "asr": {
+      "name": "Speech2TextGenerator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    },
+    "score": {
+      "name": "BenchmarkErrorRateEvaluator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    },
+    "score_s": {
+      "name": "BenchmarkErrorRateEvaluator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    },
+    "score_first": {
+      "name": "BenchmarkErrorRateEvaluator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    },
+    "score_s_first": {
+      "name": "BenchmarkErrorRateEvaluator",
+      "status": "completed",
+      "input_count": 1000,
+      "sample_count": 1000,
+      "conversion_rate": 1.0
+    }
+  }
+}

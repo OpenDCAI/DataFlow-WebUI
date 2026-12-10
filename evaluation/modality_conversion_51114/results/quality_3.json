@@ -1,0 +1,158 @@
+{
+  "requirement": "5.1.1.1.4 (3) generation quality: automatic metrics significantly better than mainstream baseline",
+  "image_captioning": {
+    "data": "COCO Karpathy test, 100 images x 5 references",
+    "ours": "harness PromptedVQAGenerator + gpt-5.4-mini (zero-shot, COCO-style instruction)",
+    "baseline": "BLIP base captioning (Salesforce/blip-image-captioning-base, finetuned on COCO)",
+    "corpus_ours": {
+      "BLEU-4": 0.16057477398549297,
+      "METEOR": 0.2699875272924769,
+      "ROUGE-L": 0.47355676723511403,
+      "CIDEr": 0.8155803208406707,
+      "CLIPScore": 0.7163835510611534,
+      "RefCLIPScore": 0.7334598106711399,
+      "avg_words": 11.74
+    },
+    "corpus_baseline": {
+      "BLEU-4": 0.26185306333349223,
+      "METEOR": 0.22409306223242073,
+      "ROUGE-L": 0.5127167235499737,
+      "CIDEr": 0.9432349216300685,
+      "CLIPScore": 0.6251427525281906,
+      "RefCLIPScore": 0.6883138860806891,
+      "avg_words": 6.33
+    },
+    "paired_tests_ours_minus_baseline": {
+      "BLEU-4": {
+        "mean_a": 0.07692853991025363,
+        "mean_b": 0.13910826256610487,
+        "mean_diff": -0.062179722655851234,
+        "ci95_diff": [
+          -0.11405160785793307,
+          -0.011263385586809106
+        ],
+        "wilcoxon_p": 0.004319841023634615,
+        "n": 100,
+        "a_better": 36,
+        "b_better": 64
+      },
+      "METEOR": {
+        "mean_a": 0.2751457189869286,
+        "mean_b": 0.2293008075789427,
+        "mean_diff": 0.04584491140798583,
+        "ci95_diff": [
+          0.023729960849821846,
+          0.06737899820451934
+        ],
+        "wilcoxon_p": 1.80621205824092e-05,
+        "n": 100,
+        "a_better": 70,
+        "b_better": 30
+      },
+      "ROUGE-L": {
+        "mean_a": 0.47355676723511403,
+        "mean_b": 0.5127167235499737,
+        "mean_diff": -0.03915995631485978,
+        "ci95_diff": [
+          -0.07230703344192395,
+          -0.004814272176381055
+        ],
+        "wilcoxon_p": 0.04082417074825389,
+        "n": 100,
+        "a_better": 40,
+        "b_better": 59
+      },
+      "CIDEr": {
+        "mean_a": 0.8155803208406707,
+        "mean_b": 0.9432349216300685,
+        "mean_diff": -0.12765460078939753,
+        "ci95_diff": [
+          -0.2558310352090848,
+          -0.0010472936079739634
+        ],
+        "wilcoxon_p": 0.16796621506063614,
+        "n": 100,
+        "a_better": 52,
+        "b_better": 48
+      },
+      "CLIPScore": {
+        "mean_a": 0.7163835510611534,
+        "mean_b": 0.6251427525281906,
+        "mean_diff": 0.0912407985329628,
+        "ci95_diff": [
+          0.06972513199597598,
+          0.11378596903383732
+        ],
+        "wilcoxon_p": 5.300777684835876e-12,
+        "n": 100,
+        "a_better": 84,
+        "b_better": 16
+      },
+      "RefCLIPScore": {
+        "mean_a": 0.7334598106711399,
+        "mean_b": 0.6883138860806891,
+        "mean_diff": 0.0451459245904509,
+        "ci95_diff": [
+          0.026508871591931365,
+          0.06468074547303689
+        ],
+        "wilcoxon_p": 2.206567992018282e-05,
+        "n": 100,
+        "a_better": 66,
+        "b_better": 34
+      }
+    },
+    "judge_relevance_ours_vs_baseline": {
+      "mean_a": 4.79,
+      "mean_b": 4.43,
+      "mean_diff": 0.36,
+      "ci95_diff": [
+        0.13,
+        0.59
+      ],
+      "wilcoxon_p": 0.0011364867278289593,
+      "n": 100,
+      "a_better": 28,
+      "b_better": 8
+    },
+    "judge_pairwise_preference": {
+      "ours": 96,
+      "blip": 4,
+      "n": 100,
+      "ours_win_rate_excl_ties": 0.96,
+      "sign_test_p": 6.449688895763542e-24
+    }
+  },
+  "text_to_image": {
+    "data": "PartiPrompts, 66 prompts",
+    "ours": "harness SkillRouteImageGenerator (gpt-image-2)",
+    "baseline": "SD-Turbo (stabilityai/sd-turbo, 512px, 1 step)",
+    "clipscore": {
+      "mean_a": 27.375305695967242,
+      "mean_b": 27.098203514561508,
+      "mean_diff": 0.2771021814057321,
+      "ci95_diff": [
+        -0.7439262462384773,
+        1.3280968290386777
+      ],
+      "wilcoxon_p": 0.8106767681102103,
+      "n": 66,
+      "a_better": 35,
+      "b_better": 31
+    },
+    "judge_relevance_ours_vs_baseline": {
+      "mean_a": 4.9393939393939394,
+      "mean_b": 3.8636363636363638,
+      "mean_diff": 1.0757575757575757,
+      "ci95_diff": [
+        0.803030303030303,
+        1.3484848484848484
+      ],
+      "wilcoxon_p": 7.653551148953202e-08,
+      "n": 66,
+      "a_better": 37,
+      "b_better": 0
+    }
+  },
+  "clip_model": "/data/models/Clip/clip-vit-large-patch14"
+}

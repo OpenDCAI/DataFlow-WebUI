@@ -31,6 +31,20 @@ class Settings(BaseSettings):
     CACHE_DIR: str = os.path.join(BASE_DIR, "cache_local") # cache directory for pipeline execution
     RESOURCE_DIR: str = "data"  # resource directory for storing schemas and other resources
     DEFAULT_SERVING_FILLING: bool = True # whether to fill default values for missing fields in serving
+    # Media files referenced by dataset records may live anywhere on disk. When this list is
+    # non-empty, the media endpoints only serve files under one of these directories.
+    MEDIA_ALLOWED_ROOTS: list[str] = []
+    MEDIA_SAMPLE_ROWS: int = 20  # rows sampled for field-modality inference / media validation
+    # Read JSON/JSONL node inputs as written (no pandas dtype inference), so ids such
+    # as "001" stay strings and nested records (speech_result, ...) round-trip intact.
+    # Only applied when the installed DataFlow FileStorage supports it.
+    # Applied only to nodes whose operator module starts with one of these prefixes:
+    # preserving types makes FileStorage.write reject NaN / numpy values, which
+    # ordinary text pipelines produce.
+    STORAGE_PRESERVE_JSON_TYPES_MODULES: tuple = (
+        "dataflow.operators.core_speech",
+        "dataflow.operators.translation",
+    )
 
     # white list of preset pipelines that can be shown in the frontend pipeline template list
     _PRESET_PIPELINE_NAME_WHITELIST = {
@@ -48,11 +62,22 @@ class Settings(BaseSettings):
         "Text2Qa Pipeline",
         "Text2Sql Pipeline Refine",
         "Text2Sql Pipeline Gen",
-        "Double Column Input"
+        "Double Column Input",
+        # Multimodal pipelines shipped with the DataFlow-KPS operator repository
+        "Agent Image Generation Pipeline",
+        "Agent Video Generation Pipeline",
+        "Chinese Visual Cot Pipeline",
+        "Core Speech Asr Generate Pipeline",
+        "Core Speech Benchmark Pipeline",
+        "Core Speech Tts Pipeline",
+        "Core Speech Rag Build Pipeline",
+        "Core Speech Rag Query Pipeline",
+        "Cross Modal Retrieval Pipeline",
     }
     # Please input your custom DataFlow extensions here, the system will try to dynamically load them at runtime
     _DATAFLOW_EXTENSIONS = [
-        # "my_dataflow_extension"
+        "mm_stubs",  # stub multimodal operators (image/audio/video compatibility evidence)
+        # Add more extensions here, e.g.: "my_custom_operators"
     ]
 
 settings = Settings()

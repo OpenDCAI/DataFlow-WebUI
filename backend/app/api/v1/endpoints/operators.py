@@ -8,17 +8,26 @@ from loguru import logger as log
 # --- 1. Import required Schemas and response wrappers ---
 from app.schemas.operator import (
     OperatorSchema,
+    OperatorListSchema,
+    OperatorSourceSchema,
     OperatorDetailSchema,
     OperatorDetailsResponseSchema,
     OperatorCategoryRecommendationRequest,
     OperatorCategoryRecommendationSchema,
+    OperatorRegisterRequest,
+    OperatorRegisterResult,
 )
 from app.api.v1.resp import ok
 from app.api.v1.envelope import ApiResponse
 from app.api.v1.errors import ValidationBizError
 
 # --- 2. Import service layer ---
-from app.services.operator_registry import OPS_JSON_PATH
+from app.services.operator_registry import (
+    OPS_JSON_PATH,
+    build_operator_list,
+    custom_operator_names,
+    operator_source,
+)
 from app.services.operator_category_guide import (
     build_category_response,
     recommend_categories,
@@ -39,8 +48,18 @@ def _build_operator_agent_tips(op: Dict[str, Any]) -> tuple[list[str], str | Non
     tips: list[str] = [
         "先确认这个算子是否真的属于你当前已选 category，再决定是否继续保留它。",
     ]
-    if any(name in init_params for name in ("llm_serving", "embedding_serving")):
-        tips.append("这是依赖 serving 的算子；先调用 list_serving，填真实 id，不要留空也不要写占位符。")
+    serving_params = [
+        item for item in parameter.get("init", [])
+        if item.get("serving") or item.get("name") in ("llm_serving", "embedding_serving")
+    ]
+    if serving_params:
+        names = ", ".join(item["name"] for item in serving_params)
+        tips.append(
+            f"这是依赖 serving 的算子（{names}）；先调用 list_serving，按 cls_name 选对类型"
+            "（如 vlm_serving 选 APIVLMServing_openai、tts_serving 选 APITTSServing），填真实 id，不要留空也不要写占位符。"
+        )
+        if any((item.get("serving") or {}).get("multi") for item in serving_params):
+            tips.append("名字以 _servings 结尾的参数接受 serving id 列表，例如 [\"id1\", \"id2\"]。")
     if "prompt_template" in init_params:
         tips.append("如果需要 prompt_template，只能传类名字符串或包含 cls_name 的结构化对象；优先直接用 system_prompt。")
     if any(name in init_params for name in ("process_fn", "filter_rules")):
@@ -98,7 +117,7 @@ def list_operators_all(lang: str = "zh", category: str = None):
 
 @router.get(
     "/by_category",
-    response_model=ApiResponse[List[OperatorSchema]],
+    response_model=ApiResponse[OperatorListSchema],
     operation_id="list_operators",
     summary=(
         "Return registered operators within a SINGLE category. `category` "
@@ -118,6 +137,18 @@ def list_operators(
         ),
     ),
     lang: str = "zh",
+    query: str = Query(
+        None,
+        description=(
+            "Optional keywords, space- or | separated. Matched case-insensitively "
+            "against operator names and one-line summaries. Use this instead of "
+            "paging through a large category."
+        ),
+    ),
+    limit: int = Query(
+        50, ge=1, le=200,
+        description="Maximum operators returned; the response reports total/returned/truncated.",
+    ),
 ):
     """Return operators belonging to a single top-level category (agent path).
 
@@ -169,11 +200,13 @@ def list_operators(
                 },
             )
 
-        filtered = [
-            op for op in op_list
-            if (op.get("type") or {}).get("level_1") == category
-        ]
-        return ok(filtered)
+        return ok(build_operator_list(
+            op_list,
+            category=category,
+            query=query,
+            limit=limit,
+            custom=custom_operator_names(),
+        ))
     except ValidationBizError:
         raise
     except HTTPException:
@@ -181,6 +214,30 @@ def list_operators(
     except Exception as e:
         log.error(f"Failed to get operator list: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get(
+    "/source/{name}",
+    response_model=ApiResponse[OperatorSourceSchema],
+    operation_id="get_operator_source",
+    summary=(
+        "Return an operator's Python implementation (read-only). Reads the already "
+        "imported class, so it cannot access arbitrary files. Use it after "
+        "list_operators / get_operator_detail_by_name when you need to mirror or "
+        "adapt an existing operator."
+    ),
+)
+def get_operator_source(
+    name: str,
+    max_chars: int = Query(60000, ge=1000, le=200000),
+):
+    try:
+        return ok(operator_source(name, max_chars=max_chars))
+    except LookupError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        log.error(f"Failed to read source of operator '{name}': {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to read operator source: {e}")
 
 
 @router.get(
@@ -292,6 +349,39 @@ def get_operator_detail_by_name(op_name: str, lang: str = "zh"):
     except Exception as e:
         log.error(f"Failed to get operator details (single): {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.post(
+    "/register",
+    response_model=ApiResponse[OperatorRegisterResult],
+    operation_id="register_operator",
+    summary=(
+        "Register an operator's Python source into an extension package and hot-reload it. "
+        "Call list_operators / get_operator_detail_by_name first — only create a new operator "
+        "when no existing one covers the requirement."
+    ),
+)
+def register_operator_endpoint(payload: OperatorRegisterRequest):
+    """Persist validated operator code under backend/dataflow_extensions and load it now."""
+    from app.services.operator_registration import (
+        OperatorRegistrationError,
+        register_operator,
+    )
+
+    try:
+        result = register_operator(
+            name=payload.name,
+            code=payload.code,
+            extension_package=payload.extension_package,
+            module_path=payload.module_path,
+            overwrite=payload.overwrite,
+        )
+        return ok(result)
+    except OperatorRegistrationError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        log.error(f"Failed to register operator '{payload.name}': {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to register operator: {e}")
+
 
 @router.post(
     "/recommend_categories",

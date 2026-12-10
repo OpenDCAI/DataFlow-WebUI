@@ -17,11 +17,137 @@ Registry Yaml Format:
 """
 SERVING_MODULE = importlib.import_module("dataflow.serving")
 
-SERVING_MODULE_ALL = ["APILLMServing_request"]
+# API-backed serving classes exposed to pipelines.  Local GPU servings (vLLM,
+# sglang, ...) are left out: the harness targets API-only deployments.
+# Classes missing from the installed DataFlow version are skipped, so the
+# harness still starts against an older open-dataflow.
+SERVING_MODULE_ALL = [
+    "APILLMServing_request",
+    "APIVLMServing_openai",         # vision-language chat (VQA, image verification)
+    "APIASRServing",                # speech -> text
+    "APITTSServing",                # text -> speech
+    "APIForcedAlignerServing",      # word/char timestamps
+    "APIDiarizationServing",        # speaker segments
+    "APISEDServing",                # sound event detection
+    "APIEmbeddingServing",          # text embeddings
+    "APIMultimodalEmbeddingServing",  # text / image / video embeddings
+    "APIRerankServing",
+    "LocalVectorRetrievalServing",  # retrieval over an index built by VectorIndexGenerator
+]
 
-SERVING_CLS_REGISTRY = dict(zip(SERVING_MODULE_ALL,
-                               [getattr(SERVING_MODULE, cls_name) for cls_name in SERVING_MODULE_ALL]))
-    
+SERVING_CLS_REGISTRY = {
+    cls_name: getattr(SERVING_MODULE, cls_name)
+    for cls_name in SERVING_MODULE_ALL
+    if hasattr(SERVING_MODULE, cls_name)
+}
+
+
+
+# Serving classes a parameter expects.  Used to pick a default serving for an
+# empty required parameter and to warn when a configured serving has another
+# class.  Operator-specific entries win over the parameter-name entries
+# (Speech2TextGenerator takes its ASR backend through ``llm_serving``).
+_PREFERRED_CLASSES = {
+    "llm_serving": ("APILLMServing_request",),
+    "vlm_serving": ("APIVLMServing_openai",),
+    "tts_serving": ("APITTSServing",),
+    "asr_serving": ("APIASRServing",),
+    "alignment_serving": ("APIForcedAlignerServing",),
+    "rerank_serving": ("APIRerankServing",),
+    "embedding_serving": ("APIEmbeddingServing", "APIMultimodalEmbeddingServing"),
+}
+_OPERATOR_PREFERRED_CLASSES = {
+    ("Speech2TextGenerator", "llm_serving"): ("APIASRServing",),
+    ("Speech2TextGenerator", "retry_serving"): ("APIASRServing",),
+    ("SpeakerDiarizationGenerator", "serving"): ("APIDiarizationServing",),
+    ("SoundEventDetectionGenerator", "serving"): ("APISEDServing",),
+    ("MultimodalEmbeddingGenerator", "embedding_serving"): ("APIMultimodalEmbeddingServing",),
+    # Chinese visual CoT chain: every model call carries images.
+    ("ChineseImageQARefiner", "llm_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTDifficultyFilter", "llm_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTDifficultyFilter", "verifier_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTTaskGenerator", "teacher_servings"): ("APIVLMServing_openai",),
+    ("VisualCoTTaskGenerator", "verifier_serving"): ("APIVLMServing_openai",),
+    ("VisualCoTCandidateEvaluator", "llm_serving"): ("APIVLMServing_openai",),
+    ("PromptedVQAGenerator", "llm_serving"): ("APIVLMServing_openai",),
+    ("VideoCaptionGenerator", "vlm_serving"): ("APIVLMServing_openai",),
+    ("VideoQAGenerator", "vlm_serving"): ("APIVLMServing_openai",),
+}
+
+
+def expected_serving_classes(operator: str, param_name: str) -> tuple:
+    """Serving classes ``operator.param_name`` expects; empty when unknown."""
+    return _OPERATOR_PREFERRED_CLASSES.get((operator, param_name)) or _PREFERRED_CLASSES.get(param_name, ())
+
+# Classes whose test endpoint can send a plain text prompt.
+CHAT_SERVING_CLASSES = ("APILLMServing_request", "APIVLMServing_openai")
+
+
+def takes_api_key(cls_name: str) -> bool:
+    """True when a serving class reads its key from ``key_name_of_api_key``.
+
+    For those classes the UI and API expose a write-only ``api_key`` field
+    instead of the env-var name; the harness sets the env var at build time.
+    """
+    cls = SERVING_CLS_REGISTRY.get(cls_name)
+    if cls is None:
+        return False
+    try:
+        return "key_name_of_api_key" in inspect.signature(cls.__init__).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def pick_default_serving_id(
+    all_servings: Dict[str, Any] | None, param_name: str, operator: str = ""
+) -> str | None:
+    """Pick a serving for an empty required parameter (DEFAULT_SERVING_FILLING)."""
+    if not all_servings:
+        return None
+    preferred = expected_serving_classes(operator, param_name)
+    if preferred:
+        for sid, info in all_servings.items():
+            if (info or {}).get("cls_name") in preferred:
+                return sid
+        if operator and (operator, param_name) in _OPERATOR_PREFERRED_CLASSES:
+            return None  # a chat serving would only fail later with a confusing error
+    ids = list(all_servings)
+    if param_name == "embedding_serving" and len(ids) > 1:
+        return ids[1]  # legacy convention: the second registered serving is the embedder
+    return ids[0]
+
+
+def make_serving_resolver(lookup, all_servings_fn=None, default_filling: bool = False):
+    """ServingResolver bound to SERVING_CLS_REGISTRY.
+
+    ``lookup(id)`` returns a registry entry; ``all_servings_fn()`` returns the
+    whole registry and is only needed when ``default_filling`` is on.
+    """
+    from app.services.serving_params import ServingResolver
+
+    default_id = None
+    if default_filling and all_servings_fn is not None:
+        def default_id(spec):
+            return pick_default_serving_id(all_servings_fn(), spec.name, spec.owner)
+    return ServingResolver(lookup, SERVING_CLS_REGISTRY, default_id=default_id)
+
+
+def register_serving_class(cls_name: str, cls) -> None:
+    """Register a custom serving class into SERVING_CLS_REGISTRY.
+
+    Call this from a DataFlow extension module (loaded via _DATAFLOW_EXTENSIONS)
+    before the container's ServingRegistry is initialised so that pipeline
+    configs can reference it by cls_name.
+
+    Example (in a multimodal extension)::
+
+        from app.services.serving_registry import register_serving_class
+        from myext.vlm_serving import MultimodalAPIServing
+        register_serving_class("MultimodalAPIServing", MultimodalAPIServing)
+    """
+    if cls_name in SERVING_CLS_REGISTRY:
+        return  # idempotent
+    SERVING_CLS_REGISTRY[cls_name] = cls
 
 class ServingRegistry:
     """Serving管理类，负责管理算子所需的LLM Serving实例的参数。主要用于**API Serving**"""

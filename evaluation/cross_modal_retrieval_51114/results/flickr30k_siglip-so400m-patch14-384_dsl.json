@@ -1,0 +1,32 @@
+{
+  "task": "flickr30k",
+  "model": "siglip-so400m-patch14-384",
+  "method": "dual softmax (DSL) inference re-ranking",
+  "temperature": 100.0,
+  "num_texts": 5000,
+  "num_media": 1000,
+  "text_to_image": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.8302,
+      "recall@5": 0.961,
+      "recall@10": 0.9794
+    },
+    "dsl": {
+      "recall@1": 0.821,
+      "recall@5": 0.9546,
+      "recall@10": 0.9756
+    }
+  },
+  "image_to_text": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.943,
+      "recall@5": 0.997,
+      "recall@10": 0.998
+    },
+    "dsl": {
+      "recall@1": 0.979,
+      "recall@5": 1.0,
+      "recall@10": 1.0
+    }
+  }
+}

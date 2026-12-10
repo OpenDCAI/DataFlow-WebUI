@@ -1,0 +1,15 @@
+{
+ "tag": "final",
+ "llm_model": "gpt-5.4-mini",
+ "max_workers": 8,
+ "min_chars": 20,
+ "ngram_n": 5,
+ "ngram_min_score": 0.7,
+ "minhash_threshold": 0.8,
+ "quality_min_score": 4,
+ "repair_prompt": "你是一个文本数据清洗工具。下面是一条指令微调（SFT）样本，包含“指令/输入/回答”（或 Instruction/Input/Response）字段标记。\n请只做最小必要的清洗：\n1. 删除广告、推广、引流语句以及网址、二维码/公众号/微信号等联系方式；\n2. 删除网页导航、页脚、版权声明、脚本代码等网页残留；\n3. 删除个人隐私信息（姓名+电话、邮箱、身份证号、银行卡号、住址等）所在的句子或片段；\n4. 删除无意义的乱码片段、夹杂的特殊符号（如 ■□◆★※@@## 等）和零宽字符，删除连续重复出现的相同句子（只保留一次）。\n严格禁止：改写、润色、翻译、总结或补写正常内容；不要补全被截断或缺失的回答；不要修改字段标记；不要改变原文语言。\n如果样本本身是干净的，请逐字原样输出。\n只输出清洗后的完整样本文本，不要输出任何解释、前缀或代码块标记。\n\n样本：\n",
+ "quality_prompt": "You are a strict quality rater for instruction-tuning (SFT) data. The sample below contains an instruction (and optional input) followed by a response, in Chinese or English.\nRate whether it is usable as high-quality training data, on an integer scale 1-5:\n5 = the response correctly, completely and fluently answers the instruction; clean text.\n4 = good, only minor issues.\n3 = noticeable problems: partly incomplete or partly off-topic, or some leftover noise.\n2 = serious problems: response truncated mid-way, irrelevant to the instruction, empty/trivial (e.g. \"OK\", \"N/A\"), garbled/mojibake text, heavily repeated sentences, advertising, or personal private information.\n1 = unusable.\nOutput only the integer score.\n\nSAMPLE:\n",
+ "serving_extra": {
+  "reasoning_effort": "none"
+ }
+}

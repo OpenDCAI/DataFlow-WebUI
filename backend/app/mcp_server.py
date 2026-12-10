@@ -32,6 +32,8 @@ def create_mcp_server(app: FastAPI) -> FastApiMCP:
             "recommend_operator_categories",    # POST /api/v1/operators/recommend_categories  ← 结合任务描述/列名给出最多 2 个候选 category
             "list_operators",                   # GET /api/v1/operators/by_category?category=xxx  category 必填，缺省/非法会 40010/40011
             "get_operator_detail_by_name",      # GET /api/v1/operators/details/{name} 单个算子详情
+            "get_operator_source",              # GET /api/v1/operators/source/{name}  ← 读算子实现源码（只读，从已导入类取）
+            "register_operator",                # POST /api/v1/operators/register  ← 先查库确认无可用算子，再注册新算子（写文件+热加载）
             "list_pipelines",                   # GET /api/v1/pipelines/
             "create_pipeline",                  # POST /api/v1/pipelines/
             "update_pipeline",                  # PUT /api/v1/pipelines/{pipeline_id}
@@ -39,10 +41,12 @@ def create_mcp_server(app: FastAPI) -> FastApiMCP:
             "execute_pipeline",                 # POST /api/v1/tasks/execute
             "execute_pipeline_async",           # POST /api/v1/tasks/execute-async
             "get_execution_status",             # GET /api/v1/tasks/execution/{task_id}/status
+            "get_execution_error_detail",       # GET /api/v1/tasks/execution/{task_id}/error_detail  ← 失败任务诊断：错误信息、可用字段列表、输入样本，供 agent 自愈分析
             "get_task_result",                  # GET /api/v1/tasks/execution/{task_id}/result
             "list_datasets",                    # GET /api/v1/datasets/
             "get_dataset_columns",              # GET /api/v1/datasets/columns/{ds_id}
             "get_dataset_preview",              # GET /api/v1/datasets/preview/{ds_id}  ← 必须在设置 lang 等语义参数前调用，agent 凭样本判断数据语言
+            "get_field_modalities",             # GET /api/v1/datasets/{ds_id}/field_modalities  ← 多模态：哪些字段是图片/音频/视频路径
             "register_dataset",                 # POST /api/v1/datasets/
             "list_serving",                     # GET /api/v1/serving/
             "list_servings",                    # GET /api/v1/serving/plural_alias (backward-compatible alias)
@@ -135,13 +139,21 @@ def _config_to_vue_flow(config: dict) -> tuple[list, list]:
 
     节点布局：从左到右水平排列，间距 250px。
     如果算子配置中包含 location 字段（[x, y]），则使用该位置。
+
+    支持 DAG config（含 edges 字段），也兼容线性 config（无 edges 时按 list 顺序连线）。
     """
+    from app.services.execution_graph import build_graph
+
     operators = config.get("operators", [])
     nodes: list = []
     edges: list = []
 
+    # Build the graph to get stable node IDs and actual edges.
+    graph = build_graph(config)
+
     for i, op in enumerate(operators):
-        node_id = f"op_{i}"
+        # Use the id assigned by the graph (op.get("id") or f"op_{i}").
+        node_id = graph.by_index(i).id if graph.by_index(i) else f"op_{i}"
         location = op.get("location", [250 * i + 100, 200])
         nodes.append({
             "id": node_id,
@@ -152,13 +164,21 @@ def _config_to_vue_flow(config: dict) -> tuple[list, list]:
                 "params": op.get("params", {}),
             },
         })
-        if i > 0:
-            edges.append({
-                "id": f"e_{i-1}_{i}",
-                "source": f"op_{i-1}",
-                "target": node_id,
-                "type": "smoothstep",
-            })
+
+    # Edges: use explicit edges if present, otherwise infer chain.
+    seen = set()
+    for node_id in graph.order:
+        node = graph.nodes[node_id]
+        for pred_id in node.preds:
+            key = (pred_id, node_id)
+            if key not in seen:
+                seen.add(key)
+                edges.append({
+                    "id": f"e_{pred_id}_{node_id}",
+                    "source": pred_id,
+                    "target": node_id,
+                    "type": "smoothstep",
+                })
 
     return nodes, edges
 

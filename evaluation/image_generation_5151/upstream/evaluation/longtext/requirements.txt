@@ -1,0 +1,5 @@
+torch>=2.5
+transformers>=4.51,<5
+qwen-vl-utils>=0.0.8
+tqdm>=4.66
+accelerate>=1

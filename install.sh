@@ -217,15 +217,17 @@ if [[ "$DF_DO_UNINSTALL" -eq 1 ]]; then
 
   # Prune now-empty directories we created, but never a directory that still
   # holds someone else's files.
+  # Best effort: under `set -e` a directory that is not empty (for example a
+  # user-owned skill we deliberately kept) must not turn a clean uninstall into exit 1.
   if [[ "$DF_DRY_RUN" -eq 0 ]]; then
     rmdir "$DF_REPO_ROOT/.cursor/skills" 2>/dev/null && ok "removed empty .cursor/skills/"
     rmdir "$DF_REPO_ROOT/.codex/skills" 2>/dev/null && ok "removed empty .codex/skills/"
-    rmdir "$DF_REPO_ROOT/.codex" 2>/dev/null
-    rmdir "$DF_REPO_ROOT/.claude/skills" 2>/dev/null
+    rmdir "$DF_REPO_ROOT/.codex" 2>/dev/null || true
+    rmdir "$DF_REPO_ROOT/.claude/skills" 2>/dev/null || true
   fi
 
   # Tidy the receipt dir if it is now empty.
-  [[ "$DF_DRY_RUN" -eq 0 ]] && rmdir "$DF_REPO_ROOT/$DF_RECEIPT_DIR" 2>/dev/null
+  [[ "$DF_DRY_RUN" -eq 0 ]] && { rmdir "$DF_REPO_ROOT/$DF_RECEIPT_DIR" 2>/dev/null || true; }
 
   info "Removed $total_removed skill(s); kept $total_kept."
   info "Python/Node packages are left installed — remove those with pip/npm yourself."

@@ -32,6 +32,8 @@ df_pip_install() {
   [[ "${DF_VERBOSE:-0}" -eq 1 ]] && quiet=""
   if [[ "${DF_PYTHON_INSTALLER:-uv}" == "uv" ]]; then
     # shellcheck disable=SC2086
+    # The flag is empty for a real venv and must then vanish, so it is unquoted on purpose.
+    # shellcheck disable=SC2046,SC2086
     uv pip install --python "$DF_PYTHON" $(df_uv_system_flag) $quiet "$@"
   else
     # shellcheck disable=SC2086

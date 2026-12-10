@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "elapsed_s": 253,
+  "models": {
+    "caption_vlm": "gpt-5.4-mini",
+    "summary_llm": "gpt-5.4-mini",
+    "image": "gpt-image-2"
+  },
+  "nodes": [
+    {
+      "node_id": "caption",
+      "name": "VideoCaptionGenerator",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 3,
+      "conversion_rate": 1.0
+    },
+    {
+      "node_id": "summary",
+      "name": "PromptedGenerator",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 3,
+      "conversion_rate": 1.0
+    },
+    {
+      "node_id": "image",
+      "name": "SkillRouteImageGenerator",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 3,
+      "conversion_rate": 1.0
+    },
+    {
+      "node_id": "keep",
+      "name": "GeneratedArtifactFilter",
+      "status": "completed",
+      "input_count": 3,
+      "sample_count": 2,
+      "conversion_rate": 0.6667
+    }
+  ],
+  "samples": [
+    {
+      "id": "v0",
+      "video_path": "/data/hrm/claude-tmp/real_e2e/cache/video_sync_1796194884_output/nodes/gen/dataflow_output/decompose_synthesize_video/000000_cafa11e4.mp4",
+      "video_caption": "当前消息中只显示了“Frame 1/8”至“Frame 8/8”的标注，没有可见的帧画面，因此无法确认场景、人物或物体、动作及画面文字。",
+      "video_summary": "<think>**Checking frame labels**</think>\n<answer>仅见“Frame 1/8”至“Frame 8/8”标注，视频主体、场景和关键画面均不可见。</answer>",
+      "skill_id": null,
+      "image_path": "/data/hrm/claude-tmp/video5154/work/images/000000_89c84989.png",
+      "kept_by_filter": true
+    },
+    {
+      "id": "testsrc",
+      "video_path": "/data/hrm/claude-tmp/video5154/work/testsrc_counter.mp4",
+      "video_caption": "画面始终是一幅固定的彩色几何图形，没有可见的现实场景或人物。中央是一块占据画面大部分区域的圆形色条图案，内部有竖直排列的白、青、品红、蓝、黄、绿、红、黑等色带；圆形边缘外及画面四周还能看到黑、白和其他彩色区域。画面右侧有一块黑色区域，里面以白色、像数码管一样的粗线条显示数字。\n\n一条贯穿画面左右、位于下半部的横向彩虹渐变带覆盖在圆形图案前方。随着画面推进，渐变带的颜色位置不断横向滑动。右侧数字按时间顺序变化：前两帧显示“0”，第三、四帧显示“1”，第五、六帧显示“2”，最后两帧显示“3”。除此之外，背景图案和画面构图基本保持不变。",
+      "video_summary": "<think>**Crafting concise Chinese video summary**</think>\n<answer>固定彩色几何测试图：中央圆形竖向彩条，画面下半部横贯滑动彩虹渐变带，右侧黑框白色数码管显示“3”。</answer>",
+      "skill_id": "text_rendering",
+      "image_path": "/data/hrm/claude-tmp/video5154/work/images/000001_1ec0d2c6.png",
+      "kept_by_filter": true
+    },
+    {
+      "id": "empty",
+      "video_path": "",
+      "video_caption": null,
+      "video_summary": "",
+      "skill_id": null,
+      "image_path": "",
+      "kept_by_filter": false
+    }
+  ]
+}

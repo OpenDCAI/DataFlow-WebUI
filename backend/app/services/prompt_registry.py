@@ -64,7 +64,8 @@ class PromptRegistry:
         self._operator_registry = OPERATOR_REGISTRY
 
         # ensure all operators are loaded (prompt side is eager-loaded)
-        self._operator_registry._get_all()
+        from app.services.operator_registry import _load_all_operators
+        _load_all_operators(self._operator_registry)
 
     def get_prompts(self, operator_name: str) -> GetPromptSchema:
         """

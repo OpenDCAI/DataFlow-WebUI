@@ -11,6 +11,7 @@ from app.api.v1.resp import ok
 from app.api.v1.errors import *
 from datetime import datetime
 from app.core.logger_setup import get_logger
+from app.services.task_outputs import resolve_output_file
 import os
 
 # 配置日志
@@ -55,23 +56,133 @@ def get_execution_status(task_id: str):
         logger.error(f"Failed to get task status: {e}")
         raise HTTPException(500, f"Failed to get task status: {str(e)}")
 
+@router.get("/execution/{task_id}/error_detail", response_model=ApiResponse[Dict], operation_id="get_execution_error_detail", summary="查询失败任务的详细错误信息，供 Agent 分析原因并修复 pipeline")
+def get_execution_error_detail(task_id: str, input_sample_limit: int = Query(default=3, ge=0, le=20)):
+    """
+    获取失败任务的诊断信息，供 Agent 自愈流程使用。
+
+    Args:
+        task_id: 任务 ID
+        input_sample_limit: 从失败算子的输入文件中读取的记录数（默认 3），用于判断是数据问题还是代码问题。
+
+    Returns:
+        {
+            task_id, status,
+            failed_operator: { node_id, name, index, error, error_context, available_columns, input_sample },
+            pipeline_config,
+            logs (最多 50 条全局日志)
+        }
+
+    注意：只在 status == 'failed' 时返回 failed_operator；其他状态下该字段为 null。
+    """
+    try:
+        data = container.task_registry._read()
+        execution_data = data.get("tasks", {}).get(task_id)
+        if not execution_data:
+            raise HTTPException(404, f"Task with id {task_id} not found")
+
+        output = execution_data.get("output", {}) or {}
+        status = execution_data.get("status", "unknown")
+        operators_detail = output.get("operators_detail", {}) or {}
+
+        failed_op = None
+        if status == "failed":
+            # Find the failed operator entry — may be in operators_detail or in output.error_context.
+            failed_op_key = None
+            failed_op_info = None
+            for op_key, info in operators_detail.items():
+                if info.get("status") == "failed":
+                    failed_op_key = op_key
+                    failed_op_info = info
+                    break
+
+            error = output.get("error")
+            error_context = output.get("error_context", {}) or {}
+
+            # If no operator-level failure was found, fall back to the pipeline-level error context.
+            if not failed_op_key and error_context.get("operator"):
+                for op_key, info in operators_detail.items():
+                    if info.get("name") == error_context.get("operator"):
+                        failed_op_key = op_key
+                        failed_op_info = info
+                        break
+
+            available_columns = (failed_op_info or {}).get("available_columns") or error_context.get("available_columns", [])
+            node_id = (failed_op_info or {}).get("node_id") or error_context.get("node_id")
+            op_name = (failed_op_info or {}).get("name") or error_context.get("operator")
+            op_index = (failed_op_info or {}).get("index")
+            if op_index is None:
+                op_index = error_context.get("operator_index")
+
+            # Try to read a small sample from the failing operator's input file.
+            input_sample = []
+            input_file = (failed_op_info or {}).get("input_file")
+            if not input_file and node_id:
+                # Fall back to trying to find it via task_outputs
+                from app.core.config import settings
+                from app.services.task_outputs import resolve_output_file
+                input_file, _, _ = resolve_output_file(
+                    settings.CACHE_DIR, task_id, output,
+                    step=max((op_index or 1) - 1, 0) if op_index else None,
+                    fallback_to_input=True,
+                )
+            if input_file and os.path.exists(input_file):
+                import json as _json
+                try:
+                    with open(input_file, encoding="utf-8") as f:
+                        for line in f:
+                            if len(input_sample) >= input_sample_limit:
+                                break
+                            if line.strip():
+                                input_sample.append(_json.loads(line))
+                except Exception:
+                    pass
+
+            failed_op = {
+                "op_key": failed_op_key,
+                "node_id": node_id,
+                "name": op_name,
+                "index": op_index,
+                "error": (failed_op_info or {}).get("error") or error,
+                "error_context": error_context,
+                "available_columns": available_columns,
+                "input_sample": input_sample,
+                "input_file": input_file,
+            }
+
+        return ok({
+            "task_id": task_id,
+            "status": status,
+            "failed_operator": failed_op,
+            "pipeline_config": execution_data.get("pipeline_config"),
+            "logs": (execution_data.get("logs") or [])[-50:],
+        })
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Failed to get error detail for task {task_id}: {e}")
+        raise HTTPException(500, f"Failed to get error detail: {str(e)}")
+
+
 @router.get("/execution/{task_id}/result", response_model=ApiResponse[Dict], operation_id="get_task_result", summary="查询任务执行结果")
-def get_task_result(task_id: str, step: int = None, limit: int = 5):
+def get_task_result(task_id: str, step: int = None, limit: int = 5, node: str = None):
     """
     查询任务执行结果
-    
+
     Args:
         task_id: 任务 ID
         step: 步骤索引（可选，None 表示返回最后一个步骤的输出）
         limit: 返回的数据条数（默认5条）
-    
+        node: DAG 节点 ID（可选，优先于 step）
+
     Returns:
         执行结果字典
     """
     try:
-        logger.info(f"Request: GET /execution/{task_id}/result, step={step}, limit={limit}")
-        
-        result = container.task_registry.get_execution_result(task_id, step, limit)
+        logger.info(f"Request: GET /execution/{task_id}/result, step={step}, node={node}, limit={limit}")
+
+        result = container.task_registry.get_execution_result(task_id, step, limit, node=node)
         if not result:
             raise HTTPException(404, f"Task with id {task_id} not found")
         
@@ -116,7 +227,7 @@ def get_execution_log(task_id: str, operator_name: str = Query(None, description
 
 
 @router.get("/execution/{task_id}/download", operation_id="download_task_result", summary="下载任务执行结果文件,step从0开始计数，想请求第一个算子传step=0")
-def download_task_result(task_id: str, step: int = None):
+def download_task_result(task_id: str, step: int = None, node: str = None):
     """
     下载任务执行结果文件
     
@@ -140,40 +251,21 @@ def download_task_result(task_id: str, step: int = None):
         # 获取执行结果
         output = execution_data.get("output", {})
         execution_results = output.get("execution_results", [])
-        
-        # 确定要下载的步骤索引
-        if step is None:
-            # 默认下载最后一个已完成的步骤
-            if execution_results:
-                step = execution_results[-1].get("index", 0)
-            else:
+
+        if step is None and node is None:
+            if not execution_results:
                 raise HTTPException(400, "No completed operators found")
-        
-        # 检查步骤是否有效
-        if step < 0 or step >= len(execution_results):
-            raise HTTPException(400, f"Invalid step index: {step}. Valid range: 0-{len(execution_results)-1}")
-        
-        # 获取算子信息
-        operator_info = execution_results[step]
-        operator_name = operator_info.get("operator", f"step_{step}")
-        
-        # 构建缓存文件路径（使用绝对路径）
+        elif node is None and (step < 0 or step >= len(output.get("operators_detail") or {}) ):
+            raise HTTPException(400, f"Invalid step index: {step}")
+
         from app.core.config import settings
-        cache_path = settings.CACHE_DIR
-        cache_task_dir = f"{task_id}_output"
-        cache_file_prefix = "dataflow_cache_step"
-        actual_step_for_json = step + 1
+        cache_file, step, op_info = resolve_output_file(settings.CACHE_DIR, task_id, output, step=step, node=node)
+        if not cache_file:
+            raise HTTPException(404, f"Result file not found for step={step} node={node}")
 
-        cache_file_name = f"{cache_file_prefix}_step{actual_step_for_json}.jsonl"
-
-        cache_file = os.path.join(cache_path, cache_task_dir, cache_file_name)
-        
-        # 检查文件是否存在
-        if not os.path.exists(cache_file):
-            raise HTTPException(404, f"Result file not found for step {step}: {cache_file}")
-        
-        # 返回文件下载
-        filename = f"{task_id}_{operator_name}_step{actual_step_for_json}.jsonl"
+        operator_name = (op_info or {}).get("name", f"step_{step}")
+        label = (op_info or {}).get("node_id") or f"step{(step or 0) + 1}"
+        filename = f"{task_id}_{operator_name}_{label}.jsonl"
         logger.info(f"Downloading file: {cache_file} as {filename}")
         
         return FileResponse(
@@ -259,7 +351,7 @@ async def execute_pipeline(request: Request, pipeline_id):
                             },
                             "completed_at": datetime.now().isoformat()
                         })
-                        container.pipeline_registry._write(data)
+                        container.task_registry._write(data)
                 except Exception as update_error:
                     logger.error(f"Failed to update execution status: {update_error}")
             

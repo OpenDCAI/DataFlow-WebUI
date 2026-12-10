@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scope-agentic-image"
+version = "0.1.0"
+description = "SCOPE_Image: single-shot, codex-driven, constraint-aware image generation (lean fork of SCOPE)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+scope-image-stage = "scope_image.cli.stage:main"
+scope-image-eval = "scope_image.cli.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

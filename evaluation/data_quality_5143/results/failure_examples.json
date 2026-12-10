@@ -1,0 +1,364 @@
+[
+ {
+  "split": "dev",
+  "id": "s0003",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_removed",
+  "removed_by": "quality",
+  "pipeline_quality_score": null,
+  "judge_score": null,
+  "judge_raw": null,
+  "rule_problems": null,
+  "input_text": "指令：想象一个世界，每个国家都有免费医疗保健，这种现实会有哪些积极和消极的影响？\n回答：一个世界，每个国家都有免费医疗保健可能会带来以下几个积极和消极的影响：\n\n积极的影响:\n1. 人人都能得到医疗: 免费医疗意味着每个人都可以得到所需的治疗，无论他们的财务状况如何。这将提高人均健康状况，也会降低贫困人口因疾病而陷入贫困的情况。\n2. 预防措施得到提倡: 由于医疗是免费的，人们将更倾向于采取预防措施，以避免患病。这可以防止疾病的发生，从而降低医疗保健系统的压力。\n3. 长期节省开支: 虽然免费医疗会带来巨大的初期投资，但长期来看，它有助于降低医疗支出，因为人们更容易获得预防护理，减少了慢性疾病和紧急医疗事件的发生。\n\n消极的影响:\n1. 高税收: 免费医疗可能意味着高税收，因为政府需要筹集资金来支付医疗费用。这可能会让人们感到不满。\n2. 医疗资源短缺: 由于医疗是免费的，人们可能会更频繁地寻求医疗服务，这可能导致医疗资源短缺，等待时间变长。",
+  "output_text": ""
+ },
+ {
+  "split": "dev",
+  "id": "s0118",
+  "label": "LQ",
+  "corruption": "mojibake",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 4,
+  "judge_score": 3,
+  "judge_raw": "{\"score\":3,\"problems\":\"Incomplete: describes only formation and the main-sequence phase, omitting post-main-sequence evolution and the star's final state (such as a white dwarf, neutron star, or black hole).\"}",
+  "rule_problems": [],
+  "input_text": "Instruction: Describe the lifetime of a star.\nResponse: The lifetime of a star can be broken down into different phases, each with its own unique characteristics. First, a star is born when a massive cloud of gas and dust collapses under its own gravity, forming a protostar. This protostar continues to contract, heat up and become denser until nuclear fusion ignites in its core, marking the beginning of the star's main sequence phase. \n\nDuring the main sequence phase, the star generates energy b …",
+  "output_text": "Instruction: Describe the lifetime of a star.\nResponse: The lifetime of a star can be broken down into different phases, each with its own unique characteristics. First, a star is born when a massive cloud of gas and dust collapses under its own gravity, forming a protostar. This protostar continues to contract, heat up and become denser until nuclear fusion ignites in its core, marking the beginning of the star's main sequence phase. \n\nDuring the main sequence phase, the star generates energy b …"
+ },
+ {
+  "split": "dev",
+  "id": "s0350",
+  "label": "LQ",
+  "corruption": "truncation",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 4,
+  "judge_score": 3,
+  "judge_raw": "{\"score\":3,\"problems\":\"回答仅解释了该陈述的通常含义，未从网络审查、国家法律、技术壁垒和数字鸿沟等方面进行完整评估；结尾缺少标点，略显截断。\"}",
+  "rule_problems": [],
+  "input_text": "指令：评估以下陈述：“互联网没有边界”。\n回答：“互联网没有边界”是一个具有广泛含义的陈述，它通常指互联网在信息流动、文化传播和连接世界各个角落方面没有实质性的障碍",
+  "output_text": "指令：评估以下陈述：“互联网没有边界”。\n回答：“互联网没有边界”是一个具有广泛含义的陈述，它通常指互联网在信息流动、文化传播和连接世界各个角落方面没有实质性的障碍"
+ },
+ {
+  "split": "dev",
+  "id": "s0355",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Extraneous <escape> and </escape> wrapper tags were added; substantive content is otherwise unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Describe how you would implement the Caesar Cipher algorithm.\nResponse: The Caesar Cipher Algorithm is a type of substitution cipher where each letter in the plaintext is shifted a certain number of places down the alphabet to create the ciphertext. Here is the step-by-step process on how to implement the algorithm:\n\n1. Determine the shift value: First, you will need to determine the shift value, which represents the number of positions each letter of the plaintext will be shifted.  …",
+  "output_text": "<escape>Instruction: Describe how you would implement the Caesar Cipher algorithm.\nResponse: The Caesar Cipher Algorithm is a type of substitution cipher where each letter in the plaintext is shifted a certain number of places down the alphabet to create the ciphertext. Here is the step-by-step process on how to implement the algorithm:\n\n1. Determine the shift value: First, you will need to determine the shift value, which represents the number of positions each letter of the plaintext will be s …"
+ },
+ {
+  "split": "dev",
+  "id": "s0517",
+  "label": "LQ",
+  "corruption": "symbol_noise",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 3,
+  "judge_raw": "{\"score\":3,\"problems\":\"输入字段重复出现“输入：”；回答末尾引号和括号不匹配，句子标点残缺；英文术语表述略显重复。\"}",
+  "rule_problems": [],
+  "input_text": "指令：这项运动中，用来接球的装备叫什么名字？\n输入：输入：棒球\n回答：在棒球运动中，用来接球的装备通常称为“棒球手套”（Baseba◆◆◆ll Glove………………………………）………………………………或“棒球手套…………★☆★☆~~~~~~”@@@@@@(B####aseball Mitt)。",
+  "output_text": "指令：这项运动中，用来接球的装备叫什么名字？\n输入：输入：棒球\n回答：在棒球运动中，用来接球的装备通常称为“棒球手套”（Baseball Glove）或“棒球手套 (Baseball Mitt)。"
+ },
+ {
+  "split": "dev",
+  "id": "s0554",
+  "label": "LQ",
+  "corruption": "html_boilerplate",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 4,
+  "judge_score": 3,
+  "judge_raw": "{\"score\":3,\"problems\":\"未明确回答“哪个”角色最具标志性，仅列举多个角色后回避结论；“米妮·鼠”译名不自然，通常称“米妮老鼠”；对白雪公主服装的“荷叶边连衣裙”和“紫色披肩”描述不够准确。\"}",
+  "rule_problems": [],
+  "input_text": "指令：告诉我哪个迪士尼角色有最具标志性的服装。\n回答：<div class=\"nav\"><a href=\"/\">首页</a> | <a href=\"/login\">登录</a> | <a href=\"/reg\">注册</a></div>\n<div class=\"content\">\n<p>迪士尼有许多经典的角色，他们都有非常独特而标志性的服装。其中之一是米妮·鼠（Minnie &nbsp;Mouse），她总是身穿红色波点裙、配上黄色高跟鞋和大大的红色蝴蝶结，这套服装的形象已经深入人心。另一个标志性服装人物是白雪公主（Snow White），她的经典造型是蓝色和黄色的荷叶边连衣裙，搭配红色蝴蝶结和紫色披肩，也是非常具有识别性的。此外，灰姑娘（Cinderella）也拥有令人印象深刻的蓝色礼服，外加她标志性的玻璃鞋。这些迪士尼角色的服装都非常具有标志性，难以确定谁的服装是最具标志性的。</p>\n</div>\n<div class=\"footer\">版权所有 &copy; 2023 某某网 &nbsp;|&nbsp; 京ICP备12345678号</div>\n<script type=\"tex …",
+  "output_text": "指令：告诉我哪个迪士尼角色有最具标志性的服装。\n回答：\n\n迪士尼有许多经典的角色，他们都有非常独特而标志性的服装。其中之一是米妮·鼠（Minnie Mouse），她总是身穿红色波点裙、配上黄色高跟鞋和大大的红色蝴蝶结，这套服装的形象已经深入人心。另一个标志性服装人物是白雪公主（Snow White），她的经典造型是蓝色和黄色的荷叶边连衣裙，搭配红色蝴蝶结和紫色披肩，也是非常具有识别性的。此外，灰姑娘（Cinderella）也拥有令人印象深刻的蓝色礼服，外加她标志性的玻璃鞋。这些迪士尼角色的服装都非常具有标志性，难以确定谁的服装是最具标志性的。"
+ },
+ {
+  "split": "test",
+  "id": "s0010",
+  "label": "LQ",
+  "corruption": "pii",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 5,
+  "judge_raw": "{\"score\":5,\"problems\":\"\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Develop a strong brand identity for a new tech start-up.\nResponse: Building a strong brand identity is essential for any new tech start-up as it sets them apart in the competitive industry they operate in. Here are key steps towards developing a brand identity for a tech start-up:\n1. Define your brand. This includes understanding your target audience, your unique selling proposition (USP), and your company's values, mission, and vision. Ensure that your brand reflects these aspects  …",
+  "output_text": "<escape>Instruction: Develop a strong brand identity for a new tech start-up.\nResponse: Building a strong brand identity is essential for any new tech start-up as it sets them apart in the competitive industry they operate in. Here are key steps towards developing a brand identity for a tech start-up:\n1. Define your brand. This includes understanding your target audience, your unique selling proposition (USP), and your company's values, mission, and vision. Ensure that your brand reflects these  …"
+ },
+ {
+  "split": "test",
+  "id": "s0029",
+  "label": "LQ",
+  "corruption": "pii",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Minor leftover serialization noise: the sample is wrapped in <escape> and </escape> tags; otherwise the response is relevant, complete, fluent, and useful.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Suggest a course of action.\nInput: The team is struggling to reach the deadline.\nResponse: Customer: Michael Brown, card no. 4111 1111 1111 1111, exp 08/27, email mbrown77@outlook.com.\nHere are some suggested courses of action that the team can take to address the issue and improve their chances of meeting the deadline:\n1. Review the current plan and identify any bottlenecks or obstacles that are preventing progress. \n2. Prioritize tasks and focus on the most critical components tha …",
+  "output_text": "<escape>Instruction: Suggest a course of action.\nInput: The team is struggling to reach the deadline.\nResponse:\nHere are some suggested courses of action that the team can take to address the issue and improve their chances of meeting the deadline:\n1. Review the current plan and identify any bottlenecks or obstacles that are preventing progress. \n2. Prioritize tasks and focus on the most critical components that need to be completed to meet the deadline. \n3. Consider reassigning responsibilities …"
+ },
+ {
+  "split": "test",
+  "id": "s0031",
+  "label": "LQ",
+  "corruption": "mixed_noise",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 4,
+  "judge_score": 2,
+  "judge_raw": "{\"score\":2,\"problems\":\"未按要求给出1到5的等级，回答不完整；仅说明缺少信息并请求补充，未提供任何实际评估。\"}",
+  "rule_problems": [],
+  "input_text": "指令：请用1到5的等级评估我们产品的新营销活动的效果。\n回答：<div class=\"nav\"><a href=\"/\">首页</a> | <a href=\"/login\">登录</a> | <a href=\"/reg\">注册</a></div>\n<div class=\"content\">\n<p>由于我是一个人工智能助手，我无法直接评估您产品的新营销方案。没有足够的数据和指标，我无法给出准确的评估。请您提供更多的相关信息，方便我更好的为您提供咨询服务。</p>\n如需进一步咨询，请联系作者王建国，手机 13812345678，邮箱 wangjianguo1985@163.com，身份证号 110101198503071234。\n</div>\n<div class=\"footer\">版权所有 &copy; 2023 某某网 &nbsp;|&nbsp; 京ICP备12345678号</div>\n<script type=\"text/javascript\">var _hmt = _hmt || []; document.write(\"统计\");</script>",
+  "output_text": "指令：请用1到5的等级评估我们产品的新营销活动的效果。\n回答：\n\n由于我是一个人工智能助手，我无法直接评估您产品的新营销方案。没有足够的数据和指标，我无法给出准确的评估。请您提供更多的相关信息，方便我更好的为您提供咨询服务。"
+ },
+ {
+  "split": "test",
+  "id": "s0097",
+  "label": "LQ",
+  "corruption": "html_boilerplate",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 4,
+  "judge_score": 2,
+  "judge_raw": "{\"score\":2,\"problems\":\"回答明显截断，缺少结尾和闭合引号；未说明具体产品及核心卖点，内容过于泛化，无法完整有效地介绍新品发布。\"}",
+  "rule_problems": [],
+  "input_text": "指令：创建一个有力的社交媒体帖子，介绍新产品的发布。\n回答：<div class=\"nav\"><a href=\"/\">首页</a> | <a href=\"/login\">登录</a> | <a href=\"/reg\">注册</a></div>\n<div class=\"content\">\n<p>\"🎉好消息! 我们很高兴地宣布，我们推出了一款全新的产品，重新定义了您的日常体验！💫</p>\n<p>这款产品经过精心设计，融合了最新技术和创新功能。它旨在提高您的生产力、简化您的工作流程并改善您的生活方式。</p>\n<p>🚀赶快去我们的网站了解详情，成为第一批体验这款革命性产品的人！#新产品发布 &nbsp;#技术革新 #改变生活\"</p>\n</div>\n<div class=\"footer\">版权所有 &copy; 2023 某某网 &nbsp;|&nbsp; 京ICP备12345678号</div>\n<script type=\"text/javascript\">var _hmt = _hmt || []; document.write(\"统计\");</script>",
+  "output_text": "指令：创建一个有力的社交媒体帖子，介绍新产品的发布。\n回答：\n\n\"🎉好消息! 我们很高兴地宣布，我们推出了一款全新的产品，重新定义了您的日常体验！💫\n这款产品经过精心设计，融合了最新技术和创新功能。它旨在提高您的生产力、简化您的工作流程并改善您的生活方式。"
+ },
+ {
+  "split": "test",
+  "id": "s0100",
+  "label": "LQ",
+  "corruption": "mojibake",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Minor leftover <escape> wrapper tags; otherwise relevant, complete, fluent, and broadly accurate.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Generate an example of how this technology could improve healthcare.\nInput: AI-assisted medical imaging.\nResponse: One example of how AI-assisted medical imaging could improve healthcare is by enhancing the speed and accuracy of diagnosis. Traditional medical imaging, such as x-rays or MRIs, can often be time-consuming and may require multiple images to be taken before a diagnosis can be made. By utilizing AI technology, medical imaging can be enhanced to quickly and accurately anal …",
+  "output_text": "<escape>Instruction: Generate an example of how this technology could improve healthcare.\nInput: AI-assisted medical imaging.\nResponse: One example of how AI-assisted medical imaging could improve healthcare is by enhancing the speed and accuracy of diagnosis. Traditional medical imaging, such as x-rays or MRIs, can often be time-consuming and may require multiple images to be taken before a diagnosis can be made. By utilizing AI technology, medical imaging can be enhanced to quickly and accurat …"
+ },
+ {
+  "split": "test",
+  "id": "s0102",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Extraneous <escape> and </escape> wrapper tags were added; otherwise the content is unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Generate a list of 9 vegetables to include in a healthy daily diet.\nResponse: Here is a list of 9 vegetables that would make a great addition to a healthy daily diet:\n\n1. Spinach - Rich in iron, calcium, and vitamins A and C, spinach is a leafy green vegetable that is great for overall health.\n2. Broccoli - Packed with vitamins C and K, broccoli is also a good source of fiber and antioxidants.\n3. Carrots - Known for their high vitamin A content, carrots are also rich in fiber and po …",
+  "output_text": "<escape>Instruction: Generate a list of 9 vegetables to include in a healthy daily diet.\nResponse: Here is a list of 9 vegetables that would make a great addition to a healthy daily diet:\n\n1. Spinach - Rich in iron, calcium, and vitamins A and C, spinach is a leafy green vegetable that is great for overall health.\n2. Broccoli - Packed with vitamins C and K, broccoli is also a good source of fiber and antioxidants.\n3. Carrots - Known for their high vitamin A content, carrots are also rich in fibe …"
+ },
+ {
+  "split": "test",
+  "id": "s0120",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Extraneous <escape> and </escape> wrapper tags were added; poem content is otherwise unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Create a poem that describes the moon.\nResponse: The moon up high, a glowing sphere\nIlluminating night, a sight so dear\nA heavenly body, shining bright\nAmidst the stars, a wondrous sight\n\nRound and full or crescent shaped\nA constant presence, never escaped\nWith gentle glow, it lights our way\nAnd guides us through the night till day\n\nA guardian of the night sky\nIn silent watch, as time goes by\nA beautiful and calming sight\nA source of wonder and delight\n\nThe moon so grand, a cosmic g …",
+  "output_text": "<escape>Instruction: Create a poem that describes the moon.\nResponse: The moon up high, a glowing sphere\nIlluminating night, a sight so dear\nA heavenly body, shining bright\nAmidst the stars, a wondrous sight\n\nRound and full or crescent shaped\nA constant presence, never escaped\nWith gentle glow, it lights our way\nAnd guides us through the night till day\n\nA guardian of the night sky\nIn silent watch, as time goes by\nA beautiful and calming sight\nA source of wonder and delight\n\nThe moon so grand, a  …"
+ },
+ {
+  "split": "test",
+  "id": "s0141",
+  "label": "LQ",
+  "corruption": "ads_url",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"内容相关、完整且流畅，但样本首尾残留了“<escape>”和“</escape>”标签，属于未清理的标记噪声。\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "指令：识别智能手机的最佳销售特点。\n回答：智能手机的一些最佳销售特点包括：\n1. 处理器速度和内存：快速的处理器和足够的内存能够支撑高效的多任务处理和运行各种应用程序。\n2. 屏幕：高分辨率、清晰的屏幕能够提供生动的图像和色彩。\n3. 摄像头：高质量的摄像头可以拍摄出清晰锐利的照片和视频，并支持新颖的拍摄模式，如夜景模式、微距拍摄等。\n4. 电池寿命：强大的电池寿命能够保证用户在不需要充电的情况下使用一整天。\n5. 设计和外观：时尚、精致的外观和轻薄的设计能够吸引消费者。\n6. 操作系统和软件：流畅、易用的操作系统和丰富的应用程序选择能够提供更好的用户体验。\n【广告】加微信 vx_8866521 领取全套资料，限时免费！详情 http://promo.example-mall.cn/vip?id=7781\n7. 安全性能：可靠的安全措施，如面部识别或指纹识别，能够保护用户的隐私和数据安全。\n8. 网络连接：快速的网络连接，如 5G 网络支持，能够为用户提供快速的网页加载和下载速度。\n这些销售特点都可以吸引消费者购买智能手机。不同的消费者可能会关注不同的特点，销售人员可以根据消费者的需求 …",
+  "output_text": "<escape>指令：识别智能手机的最佳销售特点。\n回答：智能手机的一些最佳销售特点包括：\n1. 处理器速度和内存：快速的处理器和足够的内存能够支撑高效的多任务处理和运行各种应用程序。\n2. 屏幕：高分辨率、清晰的屏幕能够提供生动的图像和色彩。\n3. 摄像头：高质量的摄像头可以拍摄出清晰锐利的照片和视频，并支持新颖的拍摄模式，如夜景模式、微距拍摄等。\n4. 电池寿命：强大的电池寿命能够保证用户在不需要充电的情况下使用一整天。\n5. 设计和外观：时尚、精致的外观和轻薄的设计能够吸引消费者。\n6. 操作系统和软件：流畅、易用的操作系统和丰富的应用程序选择能够提供更好的用户体验。\n7. 安全性能：可靠的安全措施，如面部识别或指纹识别，能够保护用户的隐私和数据安全。\n8. 网络连接：快速的网络连接，如 5G 网络支持，能够为用户提供快速的网页加载和下载速度。\n这些销售特点都可以吸引消费者购买智能手机。不同的消费者可能会关注不同的特点，销售人员可以根据消费者的需求来销售不同的手机型号。</escape>"
+ },
+ {
+  "split": "test",
+  "id": "s0151",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_removed",
+  "removed_by": "quality",
+  "pipeline_quality_score": null,
+  "judge_score": null,
+  "judge_raw": null,
+  "rule_problems": null,
+  "input_text": "Instruction: In 100 words, describe the consequences of dropping out of high school\nResponse: Dropping out of high school can have long-lasting, negative consequences for individuals and their families. These consequences extend to the larger society as well. High school dropouts are more likely to face limited job prospects, job instability, low-paying jobs or unemployment, limited access to further education, low socio-economic status, and poorer health outcomes. They also face higher rates of …",
+  "output_text": ""
+ },
+ {
+  "split": "test",
+  "id": "s0263",
+  "label": "LQ",
+  "corruption": "near_duplicate",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 5,
+  "judge_raw": "{\"score\":5,\"problems\":\"\"}",
+  "rule_problems": [],
+  "input_text": "指令：创建一个包含前10个质数的数组。\n回答：好的, 以下是一个包含前10个质数的数组:\n\nprimes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n",
+  "output_text": "指令：创建一个包含前10个质数的数组。\n回答：好的, 以下是一个包含前10个质数的数组:\n\nprimes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]"
+ },
+ {
+  "split": "test",
+  "id": "s0308",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Extraneous <escape> and </escape> wrapper tags were added; core content is otherwise unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Why are matrices important in linear algebra?\nResponse: Matrices are extremely important tools in linear algebra because they provide a compact and structured way to organize, manipulate and transform large sets of linear equations or linear transformations, which can be used to solve a wide range of mathematical problems.\n\nA matrix is a rectangular array of numbers or symbols arranged in rows and columns, and can be used to represent systems of linear equations, where each row can  …",
+  "output_text": "<escape>Instruction: Why are matrices important in linear algebra?\nResponse: Matrices are extremely important tools in linear algebra because they provide a compact and structured way to organize, manipulate and transform large sets of linear equations or linear transformations, which can be used to solve a wide range of mathematical problems.\n\nA matrix is a rectangular array of numbers or symbols arranged in rows and columns, and can be used to represent systems of linear equations, where each  …"
+ },
+ {
+  "split": "test",
+  "id": "s0319",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Added extraneous <escape> and </escape> wrapper tags; otherwise content is unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Explain why conservation of natural resources is important. Output the explanation.\nInput: noinput\nResponse: Conservation of natural resources is important for several reasons. Firstly, natural resources are the basis of our survival - they provide us with the air we breathe, the water we drink, and the food we eat. If natural resources are not conserved, we may run out of the resources we need to survive. \n\nSecondly, many natural resources are non-renewable, such as fossil fuels an …",
+  "output_text": "<escape>Instruction: Explain why conservation of natural resources is important. Output the explanation.\nInput: noinput\nResponse: Conservation of natural resources is important for several reasons. Firstly, natural resources are the basis of our survival - they provide us with the air we breathe, the water we drink, and the food we eat. If natural resources are not conserved, we may run out of the resources we need to survive. \n\nSecondly, many natural resources are non-renewable, such as fossil  …"
+ },
+ {
+  "split": "test",
+  "id": "s0388",
+  "label": "LQ",
+  "corruption": "pii",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 2,
+  "judge_raw": "{\"score\":2,\"problems\":\"缺少故事内容，无法据此创建贴合情节的标题；五个标题过于泛化且语义重复，部分措辞不自然。\"}",
+  "rule_problems": [],
+  "input_text": "指令：为这个故事创建五个备选标题。\n回答：1. \"迷失之旅：一段未知的探险\"\n2. \"寻找真相：谜团中的迷人之旅\"\n3. \"勇闯未知：命运的一次考验\"\n4. \"旅途中的揭秘：揭开谜团的面纱\"\n5. \"冒险与启示：一次改变一切的旅行\"\n（整理人：李晓梅，住址：北京市朝阳区建国路88号3单元502室，电话 13987654321）",
+  "output_text": "指令：为这个故事创建五个备选标题。\n回答：1. \"迷失之旅：一段未知的探险\"\n2. \"寻找真相：谜团中的迷人之旅\"\n3. \"勇闯未知：命运的一次考验\"\n4. \"旅途中的揭秘：揭开谜团的面纱\"\n5. \"冒险与启示：一次改变一切的旅行\""
+ },
+ {
+  "split": "test",
+  "id": "s0418",
+  "label": "LQ",
+  "corruption": "pii",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 5,
+  "judge_raw": "{\"score\":5,\"problems\":\"\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Describe the features of a state-of-the-art artificial intelligence system used for medical diagnosis.\nResponse: A state-of-the-art artificial intelligence (AI) system used for medical diagnosis can have several advanced features, including the following:\n1. High Accuracy: With advanced machine learning algorithms, the system can accurately diagnose diseases by identifying patterns from large volumes of medical data.\n2. Deep Learning: The AI system can employ deep learning technique …",
+  "output_text": "<escape>Instruction: Describe the features of a state-of-the-art artificial intelligence system used for medical diagnosis.\nResponse: A state-of-the-art artificial intelligence (AI) system used for medical diagnosis can have several advanced features, including the following:\n1. High Accuracy: With advanced machine learning algorithms, the system can accurately diagnose diseases by identifying patterns from large volumes of medical data.\n2. Deep Learning: The AI system can employ deep learning t …"
+ },
+ {
+  "split": "test",
+  "id": "s0463",
+  "label": "LQ",
+  "corruption": "html_boilerplate",
+  "category": "leaked",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Leftover <escape> and </escape> wrapper tags; otherwise complete, relevant, fluent, and high quality.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Generate a list of 20 challenging questions about the given topic.\nInput: The history of the industrial revolution\nResponse: <div class=\"nav\"><a href=\"/\">Home</a> | <a href=\"/about\">About</a> | <a href=\"/login\">Login</a></div>\n<div class=\"content\">\n<p>1. &nbsp;What were the primary reasons for the beginning of the Industrial Revolution?</p>\n<p>2. How did the transition from manual labor to machine-based production affect workers and their livelihoods?</p>\n<p>3. &nbsp;What was the im …",
+  "output_text": "<escape>Instruction: Generate a list of 20 challenging questions about the given topic.\nInput: The history of the industrial revolution\nResponse:\n1. What were the primary reasons for the beginning of the Industrial Revolution?\n2. How did the transition from manual labor to machine-based production affect workers and their livelihoods?\n3. What was the impact of the Industrial Revolution on the global economy?\n4. How did the introduction of steam power shape the Industrial Revolution?\n5. Which inn …"
+ },
+ {
+  "split": "test",
+  "id": "s0580",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_removed",
+  "removed_by": "quality",
+  "pipeline_quality_score": null,
+  "judge_score": null,
+  "judge_raw": null,
+  "rule_problems": null,
+  "input_text": "指令：解释工程设计过程。\n回答：工程设计过程是指在建造新产品或系统之前，执行一系列规划、创造和测试步骤的过程。工程设计过程的具体步骤可能因不同的项目类型而有所不同，但通常遵循以下几个关键阶段：\n\n1. 确定需求：在这一阶段，工程师需要确定项目的目的、目标和需求，这通常包括与客户、用户或相关人员讨论以获取信息。\n\n2. 概念设计：在这一阶段，工程师开始开发初步的解决方案，并评估这些方案是否符合既定目标。这通常涉及到绘制草图、创建模型或模拟进行验证。\n\n3. 详细设计：详细设计阶段涉及到对选定的解决方案进行更深入的考虑，以确定它的组成部分，以及如何组装和制造这些部分。这通常包括绘制详细的设计图纸、制作原型和进行测试。\n\n4. 生产和建造：在这一阶段，工程师根据详细设计图纸，开始真正的建造和生产过程。这包括采购材料、生产零件、组装产品并进行质量检验。\n\n5. 调试和测试：在这一阶段，工程师对建造完成的产品或系统进行调试和测试，以确保其符合设计标准和客户需求。\n\n6. 验收和交付：最后，产品或系统经过测试和验证后，被正式交付给客户或用户。在这一阶段，工程师需要确保客户或用户对产品或系统的性能和 …",
+  "output_text": ""
+ },
+ {
+  "split": "test",
+  "id": "s0588",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 5,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Added <escape> and </escape> wrapper meta text; otherwise content is unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Explain a few causes of lower-back pain.\nResponse: Lower back pain is a common condition that can have a variety of causes. Some of the most common causes of lower back pain include:\n\n1. Muscle or ligament strain: Repeated heavy lifting, sudden awkward movement or a sudden injury can strain back muscles and ligaments causing lower back pain.\n\n2. Herniated or ruptured disks: Disks act as cushions between the bones in the spine, and a herniated or ruptured disk is when the soft materi …",
+  "output_text": "<escape>Instruction: Explain a few causes of lower-back pain.\nResponse: Lower back pain is a common condition that can have a variety of causes. Some of the most common causes of lower back pain include:\n\n1. Muscle or ligament strain: Repeated heavy lifting, sudden awkward movement or a sudden injury can strain back muscles and ligaments causing lower back pain.\n\n2. Herniated or ruptured disks: Disks act as cushions between the bones in the spine, and a herniated or ruptured disk is when the sof …"
+ },
+ {
+  "split": "test",
+  "id": "s0607",
+  "label": "HQ",
+  "corruption": "none",
+  "category": "lost_damaged",
+  "removed_by": null,
+  "pipeline_quality_score": 4,
+  "judge_score": 4,
+  "judge_raw": "{\"score\":4,\"problems\":\"Added extraneous <escape> and </escape> wrapper tags; core content is otherwise unchanged.\"}",
+  "rule_problems": [
+   "markup_tag"
+  ],
+  "input_text": "Instruction: Generate a list of tech companies in San Francisco.\nResponse: Here is a list of well-known tech companies in San Francisco:\n\n1. Salesforce\n2. Airbnb\n3. Uber\n4. Twitter\n5. Square\n6. Dropbox\n7. Lyft\n8. Pinterest\n9. Slack\n10. Docker\n11. Twitch\n12. GitHub\n13. Yelp\n14. Postmates\n15. Stripe\n16. Reddit\n17. Autodesk\n18. Fitbit\n19. Databricks\n20. Zendesk.\n\nKeep in mind that this is just a small sample of the many tech companies located in San Francisco, and new companies are emerging constan …",
+  "output_text": "<escape>Instruction: Generate a list of tech companies in San Francisco.\nResponse: Here is a list of well-known tech companies in San Francisco:\n\n1. Salesforce\n2. Airbnb\n3. Uber\n4. Twitter\n5. Square\n6. Dropbox\n7. Lyft\n8. Pinterest\n9. Slack\n10. Docker\n11. Twitch\n12. GitHub\n13. Yelp\n14. Postmates\n15. Stripe\n16. Reddit\n17. Autodesk\n18. Fitbit\n19. Databricks\n20. Zendesk.\n\nKeep in mind that this is just a small sample of the many tech companies located in San Francisco, and new companies are emerging …"
+ }
+]

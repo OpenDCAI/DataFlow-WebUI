@@ -49,7 +49,7 @@ def _key_params(run_params: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def compile_check(run_op: List[Tuple[Any, Dict[str, Any], str, str]], storage: Any) -> Dict[str, Any]:
+def compile_check(run_op: List[Tuple[Any, Dict[str, Any], str, str]], storage: Any, graph=None) -> Dict[str, Any]:
     """Run DataFlow's compile() key validation on an assembled pipeline.
 
     Args:
@@ -64,6 +64,9 @@ def compile_check(run_op: List[Tuple[Any, Dict[str, Any], str, str]], storage: A
     unexpected reason and was intentionally bypassed — the executor then
     proceeds as before rather than failing on an infrastructure issue.
     """
+    if graph is not None and graph.explicit_edges:
+        return _compile_graph_check(run_op, storage, graph)
+
     if not run_op:
         return {"ok": True, "detail": "no operators", "errors": [], "skipped": False}
 
@@ -142,3 +145,54 @@ def compile_check(run_op: List[Tuple[Any, Dict[str, Any], str, str]], storage: A
             "errors": [],
             "skipped": True,
         }
+
+
+def _compile_graph_check(run_op, storage, graph) -> Dict[str, Any]:
+    """Validate keys against each node's actual predecessors, without running it."""
+    import inspect
+    from app.services.execution_graph import conflict_column_name, resolve_merge_key
+
+    if not graph.valid:
+        errors = [{"message": issue.message} for issue in graph.issues if issue.level == "error"]
+        return {"ok": False, "detail": "invalid execution graph", "errors": errors, "skipped": False}
+    dataset_fields = list(storage.get_keys_from_dataframe())
+    fields_after = {}
+    errors = []
+    for node_id in graph.order:
+        node = graph.nodes[node_id]
+        operator, run_params, op_name, _ = run_op[node.index]
+        if not node.preds:
+            fields = list(dataset_fields)
+        elif len(node.preds) == 1:
+            fields = list(fields_after[node.preds[0]])
+        else:
+            branches = [fields_after[pred] for pred in node.preds]
+            merge_key = resolve_merge_key(node.merge_key, branches)
+            fields = list(branches[0])
+            prior = set(fields)
+            for pred, branch in zip(node.preds[1:], branches[1:]):
+                for column in branch:
+                    if column == merge_key:
+                        continue
+                    dest = conflict_column_name(column, pred) if column in prior else column
+                    if dest not in fields:
+                        fields.append(dest)
+                prior.update(branch)
+        # Include defaults: omitted input_key/output_key still participate in key flow.
+        parameters = inspect.signature(operator.run).parameters
+        key_values = {name: param.default for name, param in parameters.items()
+                      if isinstance(param.default, str)}
+        key_values.update(run_params)
+        keys = _key_params(key_values)
+        for param, value in keys.items():
+            if param.startswith("input_") and value not in fields:
+                errors.append({
+                    "message": f"Node {node_id!r} ({op_name}) input {value!r} is not available from its predecessors",
+                    "node_id": node_id, "operator_index": node.index, "param_name": param,
+                })
+        for param, value in keys.items():
+            if param.startswith("output_") and value not in fields:
+                fields.append(value)
+        fields_after[node_id] = fields
+    return {"ok": not errors, "detail": "\n".join(e["message"] for e in errors) or "DAG key check passed",
+            "errors": errors, "skipped": False}

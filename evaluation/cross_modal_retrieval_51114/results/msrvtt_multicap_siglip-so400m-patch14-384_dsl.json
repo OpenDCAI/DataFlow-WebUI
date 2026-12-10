@@ -1,0 +1,32 @@
+{
+  "task": "msrvtt_multicap",
+  "model": "siglip-so400m-patch14-384",
+  "method": "dual softmax (DSL) inference re-ranking",
+  "temperature": 100.0,
+  "num_texts": 20000,
+  "num_media": 1000,
+  "text_to_video": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.418,
+      "recall@5": 0.6401,
+      "recall@10": 0.7222
+    },
+    "dsl": {
+      "recall@1": 0.4251,
+      "recall@5": 0.6472,
+      "recall@10": 0.7252
+    }
+  },
+  "video_to_text": {
+    "plain_cosine (= operator)": {
+      "recall@1": 0.685,
+      "recall@5": 0.862,
+      "recall@10": 0.908
+    },
+    "dsl": {
+      "recall@1": 0.816,
+      "recall@5": 0.946,
+      "recall@10": 0.962
+    }
+  }
+}

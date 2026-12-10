@@ -1,0 +1,37 @@
+{
+  "image_model": "gpt-image-2",
+  "router_rewriter": "gpt-5.4-mini",
+  "n_prompts": 66,
+  "n_images": 66,
+  "image_match_rate": 0.9848484848484849,
+  "skills": {
+    "text_rendering": 2,
+    "spatial_layout": 13,
+    "aesthetic_style": 10,
+    "creative_composition": 37,
+    "null": 4
+  },
+  "nodes": {
+    "gen": {
+      "name": "SkillRouteImageGenerator",
+      "status": "completed",
+      "input_count": 66,
+      "sample_count": 66,
+      "conversion_rate": 1.0
+    },
+    "keep": {
+      "name": "GeneratedArtifactFilter",
+      "status": "completed",
+      "input_count": 66,
+      "sample_count": 66,
+      "conversion_rate": 1.0
+    },
+    "match": {
+      "name": "ImageMatchEvaluator",
+      "status": "completed",
+      "input_count": 66,
+      "sample_count": 66,
+      "conversion_rate": 1.0
+    }
+  }
+}

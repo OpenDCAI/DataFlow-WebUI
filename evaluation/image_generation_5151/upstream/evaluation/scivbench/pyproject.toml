@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scivbench-eval"
+version = "1.0.0"
+description = "Evaluation code for Sci-VBench: rubric-conditioned MLLM-as-Judge scoring and VBench-based Vision Tools"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+# The judge only needs an HTTP client for the OpenAI-compatible endpoint.
+# Everything the VT metrics need is under the [vt] extra, so scoring an existing
+# set of videos does not pull in torch.
+dependencies = ["tqdm", "openai"]
+
+[project.optional-dependencies]
+vt = ["torch", "torchvision", "numpy", "decord", "omegaconf", "clip-anytorch", "pyiqa", "vbench"]
+gemini = ["google-genai"]
+
+[project.urls]
+Dataset = "https://huggingface.co/datasets/Sci-VBench/Sci-VBench"
+Videos = "https://huggingface.co/datasets/Sci-VBench/Sci-VBench-Videos"
+
+[tool.setuptools.packages.find]
+include = ["scivbench_eval*"]

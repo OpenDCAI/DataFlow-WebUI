@@ -533,16 +533,59 @@ export default {
                 return
             }
             let nodeOperators = []
+            let configEdges = []
             results.forEach((node) => {
                 if (node.id === 'db-node') return
                 let oriNode = flow.findNode(node.id)
                 nodeOperators.push({
                     name: oriNode.data.name,
                     params: oriNode.data.operatorParams,
-                    location: [oriNode.position.x, oriNode.position.y]
+                    location: [oriNode.position.x, oriNode.position.y],
+                    id: node.id  // persist stable canvas id for DAG edges
                 })
             })
-            return nodeOperators
+            // Collect structural (edgeType === 'node') edges between operator nodes.
+            edges.forEach((edge) => {
+                if (edge.data && edge.data.edgeType === 'node' && edge.source !== 'db-node' && edge.target !== 'db-node') {
+                    configEdges.push({ source: edge.source, target: edge.target })
+                }
+            })
+            // Only include edges when there is a genuine branch (not just a linear chain).
+            // VueFlow does not guarantee edge iteration order, so build a source→target
+            // map and verify connectivity instead of comparing adjacent array entries.
+            let isLinearChain = true
+            const edgeMap = {}
+            const incoming = {}
+            for (const e of configEdges) {
+                // More than one outgoing edge from a source, or more than one incoming
+                // edge to a target, means a real branch/merge — not a linear chain.
+                if (edgeMap[e.source] !== undefined || incoming[e.target] !== undefined) {
+                    isLinearChain = false
+                    break
+                }
+                edgeMap[e.source] = e.target
+                incoming[e.target] = e.source
+            }
+            if (isLinearChain && configEdges.length > 0) {
+                // Walk the chain from its head and ensure every edge is reachable.
+                const heads = configEdges.filter((e) => incoming[e.source] === undefined)
+                if (heads.length !== 1) {
+                    isLinearChain = false
+                } else {
+                    let visited = 0
+                    let cur = heads[0].source
+                    while (edgeMap[cur] !== undefined) {
+                        cur = edgeMap[cur]
+                        visited += 1
+                        if (visited > configEdges.length) {  // defensive: cycle
+                            isLinearChain = false
+                            break
+                        }
+                    }
+                    if (visited !== configEdges.length) isLinearChain = false
+                }
+            }
+            return { operators: nodeOperators, edges: isLinearChain ? null : configEdges }
         },
         async handleSaveClick() {
             if (!this.currentPipeline || !this.currentPipeline.id) {
@@ -586,20 +629,23 @@ export default {
                 })
             }
             if (cancel) return false
-            let nodeOperators = this.sortPipeline()
+            const sorted = this.sortPipeline()
+            if (!sorted) return false  // cycle detected, sortPipeline already warned
             const flow = useVueFlow(this.flowId)
             let dbNode = flow.findNode('db-node')
+            const configPayload = {
+                file_path: this.currentPipeline.config.file_path,
+                input_dataset: {
+                    id: this.sourceDatabase.id,
+                    location: [dbNode.position.x, dbNode.position.y]
+                },
+                operators: sorted.operators
+            }
+            if (sorted.edges !== null) configPayload.edges = sorted.edges
             await this.$api.pipelines
                 .update_pipeline(this.currentPipeline.id, {
                     name: this.currentPipeline.name,
-                    config: {
-                        file_path: this.currentPipeline.config.file_path,
-                        input_dataset: {
-                            id: this.sourceDatabase.id,
-                            location: [dbNode.position.x, dbNode.position.y]
-                        },
-                        operators: nodeOperators
-                    }
+                    config: configPayload
                 })
                 .then((res) => {
                     if (res.code === 200) {
@@ -623,7 +669,9 @@ export default {
                 })
                 return
             }
-            let nodeOperators = this.sortPipeline()
+            const _sorted = this.sortPipeline()
+            const nodeOperators = _sorted ? _sorted.operators : []
+            const _edges = _sorted ? _sorted.edges : null
             const flow = useVueFlow(this.flowId)
             let dbNode = flow.findNode('db-node')
             if (!dbNode) {
@@ -641,7 +689,8 @@ export default {
                             id: this.sourceDatabase.id,
                             location: [dbNode.position.x, dbNode.position.y]
                         },
-                        operators: nodeOperators
+                        operators: nodeOperators,
+                        ...((_edges !== null) ? { edges: _edges } : {})
                     }
                 })
                 .then((res) => {

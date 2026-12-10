@@ -243,16 +243,35 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         logs.append(f"[{datetime.now().isoformat()}] Step 2: Initializing operators...")
         logger.info(f"Step 2: Initializing operators...")
         
-        serving_instance_map: Dict[str, Any] = {}
-        embedding_serving_instance_map: Dict[str, Any] = {}
+        from app.services.serving_params import ServingResolver, serving_param_specs
+        from app.services.serving_registry import SERVING_CLS_REGISTRY
+        _serving_map = dataflow_runtime.get("serving_map") or {}
+        _serving_defaults = dataflow_runtime.get("serving_defaults") or {}
+        serving_resolver = ServingResolver(
+            lambda sid: _serving_map.get(sid),
+            SERVING_CLS_REGISTRY,
+            default_id=lambda spec: _serving_defaults.get(f"{spec.owner}.{spec.name}"),
+        )
         db_manager_instance_map: Dict[Any, DatabaseManager] = {}
         run_op = []
+        _node_run_map: Dict[str, tuple] = {}  # node_id → (operator, run_params, op_name, op_key)
         operators = pipeline_config.get("operators", [])
         
         add_log("init", f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
         logs.append(f"[{datetime.now().isoformat()}] Found {len(operators)} operators to initialize")
         logger.info(f"Initializing {len(operators)} operators...")
-        OPERATOR_REGISTRY._get_all()
+        from app.services.operator_registry import _load_all_operators
+        _load_all_operators(OPERATOR_REGISTRY)
+        from app.services.execution_graph import build_graph
+        _graph = build_graph(pipeline_config)
+        if _graph.explicit_edges and not _graph.valid:
+            # A broken DAG must not silently run as a linear chain: the
+            # failure would surface later as a confusing missing-field error.
+            _graph_errors = [i.message for i in _graph.issues if i.level == "error"]
+            raise DataFlowEngineError(
+                "Invalid pipeline DAG: " + "; ".join(_graph_errors),
+                context={"graph_issues": [i.__dict__ for i in _graph.issues]},
+            )
         for op_idx, op in enumerate(operators):
             op_name = op.get("name", f"Operator_{op_idx}")
             op_key = f"{op_name}_{op_idx}"
@@ -268,7 +287,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 run_params = {}
 
                 operator_cls_name = extract_class_name(op_name)
-                operator_cls = OPERATOR_REGISTRY.get(operator_cls_name)
+                from app.services.operator_registry import operator_class
+                operator_cls = operator_class(operator_cls_name)
                 if not operator_cls:
                     raise DataFlowEngineError(
                         f"Operator class not found: {operator_cls_name}",
@@ -276,6 +296,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     )
                 init_sig = inspect.signature(getattr(operator_cls, "__init__", lambda: None))
                 run_sig = inspect.signature(getattr(operator_cls, "run", lambda: None))
+                from app.services.serving_params import serving_specs_for
+                serving_specs = serving_specs_for(operator_cls, op.get("params", {}).get("init", []))
                 # 该算子的 run() 是否接受 **kwargs（VAR_KEYWORD）。若不接受，
                 # 则任何不在签名里的 run 参数都会导致 run(**run_params) 抛
                 # "unexpected keyword argument"。Agent 有时会把 serving_name /
@@ -298,8 +320,8 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     # 让算子用自己的默认值即可。（llm_serving 等有专门分支，不受影响）
                     if (
                         param_value is None
-                        and param_name not in ("llm_serving", "embedding_serving",
-                                               "process_fn", "filter_rules")
+                        and param_name not in serving_specs
+                        and param_name not in ("process_fn", "filter_rules")
                         and param_name in init_sig.parameters
                         and init_sig.parameters[param_name].default
                             not in (None, inspect.Parameter.empty)
@@ -311,82 +333,17 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                         )
                         continue
                     try:
-                        if param_name == "llm_serving":
-                            serving_id = param_value
-                            logger.info(f"Operator {op_name}: initializing serving {serving_id}")
-                            add_log("init", f"[{datetime.now().isoformat()}]   - Initializing LLM serving: {serving_id}", op_key)
-                            if serving_id not in serving_instance_map:
-                                serving_info = dataflow_runtime['serving_map'][serving_id]
-                                params_dict = {}
-                                if serving_info['cls_name'] == 'APILLMServing_request':
-                                    api_key_val = None
-                                    # Use the serving_id from serving_info (set by _get method)
-                                    actual_serving_id = serving_info.get('id', serving_id)
-                                    key_name_var = f"DF_API_KEY_{actual_serving_id}"
-                                    
-                                    # First pass: find values
-                                    for params in serving_info['params']:
-                                        # Check 'value' first, then fallback to 'default_value'
-                                        current_val = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                        
-                                        if params['name'] == 'api_key':
-                                            api_key_val = current_val
-                                        elif params['name'] == 'key_name_of_api_key':
-                                            key_name_var = current_val
-                                            params['value'] = key_name_var
-                                        
-                                    # Build params dict for init
-                                    for params in serving_info['params']:
-                                        if params['name'] != 'api_key':
-                                            params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                    
-                                    logger.info(f"Initializing serving with params: {params_dict}")
-                                    os.environ[key_name_var] = api_key_val
-                                    logger.info(f"Environment variable {key_name_var} set to {api_key_val}")
-                                    serving_instance = APILLMServing_request(**params_dict)
-                                else:
-                                    raise DataFlowEngineError(f"Unsupported serving class: {serving_info['cls_name']}")
-                                serving_instance_map[serving_id] = serving_instance
-                            param_value = serving_instance_map[serving_id]
-
-                        elif param_name == "embedding_serving":
-                            serving_id = param_value
-                            logger.info(f"Operator {op_name}: initializing embedding serving {serving_id}")
-                            add_log("init", f"[{datetime.now().isoformat()}]   - Initializing embedding serving: {serving_id}", op_name)
-                            logs.append(f"[{datetime.now().isoformat()}]   - Initializing embedding serving: {serving_id}")
-                            if serving_id not in embedding_serving_instance_map:
-                                serving_info = dataflow_runtime['embedding_serving_map'][serving_id]
-                                params_dict = {}
-                                if serving_info['cls_name'] == 'APILLMServing_request':
-                                    api_key_val = None
-                                    # Use the serving_id from serving_info (set by _get method)
-                                    actual_serving_id = serving_info.get('id', serving_id)
-                                    key_name_var = f"DF_API_KEY_{actual_serving_id}"
-                                    
-                                    # First pass: find values
-                                    for params in serving_info['params']:
-                                        # Check 'value' first, then fallback to 'default_value'
-                                        current_val = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                        
-                                        if params['name'] == 'api_key':
-                                            api_key_val = current_val
-                                        elif params['name'] == 'key_name_of_api_key':
-                                            key_name_var = current_val
-                                            params['value'] = key_name_var
-                                        
-                                    # Build params dict for init
-                                    for params in serving_info['params']:
-                                        if params['name'] != 'api_key':
-                                            params_dict[params['name']] = params.get('value') if params.get('value') is not None else params.get('default_value')
-                                    
-                                    logger.info(f"Initializing serving with params: {params_dict}")
-                                    os.environ[key_name_var] = api_key_val
-                                    logger.info(f"Environment variable {key_name_var} set to {api_key_val}")
-                                    serving_instance = APILLMServing_request(**params_dict)
-                                else:
-                                    raise DataFlowEngineError(f"Unsupported serving class: {serving_info['cls_name']}")
-                                embedding_serving_instance_map[serving_id] = serving_instance
-                            param_value = embedding_serving_instance_map[serving_id]
+                        if param_name in serving_specs:
+                            # Any serving-typed param: llm_serving, vlm_serving,
+                            # tts_serving, teacher_servings (list), ...  Registry
+                            # entries were copied into dataflow_runtime by the API
+                            # process, so the worker never reads the registry file.
+                            spec = serving_specs[param_name]
+                            logger.info(f"Operator {op_name}: initializing {param_name} -> {param_value}")
+                            add_log("init", f"[{datetime.now().isoformat()}]   - Initializing {param_name}: {param_value}", op_key)
+                            param_value = serving_resolver.resolve(spec, param_value)
+                            if param_value is inspect.Parameter.empty:
+                                continue  # optional serving left empty: keep operator default
 
                         elif param_name == "database_manager":
                             dm_val = param_value
@@ -524,9 +481,23 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                         ann = run_sig.parameters.get(param_name).annotation if param_name in run_sig.parameters else inspect.Parameter.empty
                         run_params[param_name] = coerce_param_value(param_value, annotation=ann, default_value=default_value)
                 
+                # Anchor relative output dirs (save_dir, output_dir, ...) to this
+                # node's cache dir and input roots (image_root, ...) to the dataset
+                # dir; the operator runs with cwd switched to api_pipelines/.
+                _node = _graph.by_index(op_idx) if _graph.valid else None
+                from app.services.node_io import node_cache_dir as _node_cache_dir
+                from app.services.path_params import anchor_operator_params
+                _cache_dir = _node_cache_dir(settings.CACHE_DIR, task_id, _node.id if _node else f"op_{op_idx}")
+                _dataset_dir = os.path.dirname(os.path.abspath(dataflow_runtime['storage']['first_entry_file_name']))
+                init_params = anchor_operator_params(operator_cls.__init__, init_params, _cache_dir, _dataset_dir)
+                run_params = anchor_operator_params(operator_cls.run, run_params, _cache_dir, _dataset_dir)
+
                 # 实例化 Operator
                 operator_instance = operator_cls(**init_params)
                 run_op.append((operator_instance, run_params, op_name, op_key))
+                _node_run_map[_node.id if _node else f"op_{op_idx}"] = (
+                    operator_instance, run_params, op_name, op_key
+                )
                 
                 operators_detail[op_key]["status"] = "initialized"
                 add_log("init", f"[{datetime.now().isoformat()}] [{op_idx+1}/{len(operators)}] {op_name} initialized successfully", op_key)
@@ -554,7 +525,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
         # 真正执行前拦下，给出精确的 key 错误——保证「能跑通的才跑」，而不是
         # 跑到某个算子中途才崩。compile 只登记 key 图、不会真正执行算子/调 LLM。
         try:
-            compile_result = compile_check(run_op, storage)
+            compile_result = compile_check(run_op, storage, graph=_graph)
         except Exception as _ce:
             # 兜底:预检自身不该成为新的失败点
             logger.warning(f"[compile] pre-check raised, skipping: {_ce!r}", exc_info=True)
@@ -580,13 +551,59 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
 
         add_log("run", f"[{datetime.now().isoformat()}] Step 3: Executing {len(run_op)} operators...")
         logger.info(f"Executing {len(run_op)} operators...")
-        
+
+        from app.services.node_io import node_input_file, build_node_storage, node_output_file
+
+        _dataset_root = os.path.abspath(dataflow_runtime['storage']['first_entry_file_name'])
+        _dataset_base_dir = os.path.dirname(_dataset_root)
+        try:
+            from app.services import media_assets as _ma
+            import json as _json
+            _sample_recs = []
+            with open(_dataset_root, encoding='utf-8') as _f:
+                for _line in _f:
+                    if len(_sample_recs) >= 10: break
+                    if _line.strip():
+                        _sample_recs.append(_json.loads(_line))
+            _media_fields = [col for col, mod in _ma.infer_field_modalities(_sample_recs).items() if mod in _ma.MEDIA_MODALITIES]
+        except Exception:
+            _media_fields = []
+
+        _done_outputs: Dict[str, str] = {}
         execution_results = []
-        for op_idx, (operator, run_params, op_name, op_key) in enumerate(run_op):
+        _exec_order = list(_graph.order) if _graph.valid else [f"op_{i}" for i in range(len(run_op))]
+        for step_idx, node_id in enumerate(_exec_order):
+            operator, run_params, op_name, op_key = _node_run_map[node_id]
             try:
-                run_params["storage"] = storage.step()
-                add_log("run", f"[{datetime.now().isoformat()}] [{op_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
-                logger.info(f"[{op_idx+1}/{len(run_op)}] Running {op_name}")
+                _node = _graph.nodes.get(node_id) if _graph.valid else None
+                _node_id = node_id
+                operators_detail[op_key]["node_id"] = node_id
+                op_index = _node.index if _node else step_idx
+
+                _input_file, _merge_logs = node_input_file(
+                    _graph if _graph.valid else _graph,
+                    _node if _node else type('N', (), {'preds': [], 'id': _node_id, 'merge_key': None})(),
+                    _dataset_root,
+                    _done_outputs,
+                    settings.CACHE_DIR,
+                    task_id,
+                    _media_fields,
+                    _dataset_base_dir,
+                )
+                for _ml in _merge_logs:
+                    add_log("run", _ml, op_key)
+                    logger.info(_ml)
+                operators_detail[op_key]["input_file"] = _input_file
+                from app.services.node_io import count_jsonl_rows, skip_empty_input
+                if skip_empty_input(_input_file, settings.CACHE_DIR, task_id, _node_id, operators_detail[op_key]):
+                    _done_outputs[_node_id] = operators_detail[op_key]["output_file"]
+                    add_log("run", f"Skipping {op_name}: input has 0 rows (filtered out upstream)", op_key)
+                    logger.info(f"Skipping {op_name} ({_node_id}): empty input")
+                    continue
+                _node_storage = build_node_storage(_input_file, settings.CACHE_DIR, task_id, _node_id, type(operator).__module__)
+                run_params["storage"] = _node_storage.step()
+                add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] Running operator: {op_name}", op_key)
+                logger.info(f"[{step_idx+1}/{len(run_op)}] Running {op_name}")
                 logger.debug(f"Run params: {list(run_params.keys())}")
                 
                  # ✅ 更新算子粒度状态：开始执行
@@ -601,44 +618,47 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 
                 api_pipeline_path = os.path.join(settings.DATAFLOW_CORE_DIR, "api_pipelines")
                 print(api_pipeline_path)
-                os.chdir(api_pipeline_path)
-                
-                # ✅ 捕获 stdout/stderr
-                # 使用自定义 LogStream 以支持实时进度捕获
-                f_stdout = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
-                f_stderr = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
-                
-                try:    
-                    with redirect_stdout(f_stdout), redirect_stderr(f_stderr):
-                        operator.run(**run_params)
+                _previous_cwd = os.getcwd()
+                try:
+                    os.chdir(api_pipeline_path)
+
+                    # ✅ 捕获 stdout/stderr
+                    # 使用自定义 LogStream 以支持实时进度捕获
+                    f_stdout = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
+                    f_stderr = LogStream(op_key, operators_detail, operator_logs, update_execution_status, add_log)
+
+                    try:
+                        with redirect_stdout(f_stdout), redirect_stderr(f_stderr):
+                            from app.services.operator_call import call_operator_run
+                            call_operator_run(operator, **run_params)
+                    finally:
+                        stdout_str = f_stdout.getvalue()
+                        stderr_str = f_stderr.getvalue()
+
+                        last_progress_info = None
+
+                        if stdout_str:
+                            cleaned_stdout, p_out, pct_out = parse_and_clean_logs(stdout_str)
+                            if p_out:
+                                last_progress_info = p_out
+                                if pct_out is not None:
+                                    operators_detail[op_key]["progress_percentage"] = pct_out
+                            for line in cleaned_stdout:
+                                add_log("run", f"[STDOUT] {line}", op_key)
+
+                        if stderr_str:
+                            cleaned_stderr, p_err, pct_err = parse_and_clean_logs(stderr_str)
+                            if p_err:
+                                last_progress_info = p_err
+                                if pct_err is not None:
+                                    operators_detail[op_key]["progress_percentage"] = pct_err
+                            for line in cleaned_stderr:
+                                add_log("run", f"[STDERR] {line}", op_key)
+
+                        if last_progress_info:
+                            operators_detail[op_key]["progress"] = last_progress_info
                 finally:
-                    stdout_str = f_stdout.getvalue()
-                    stderr_str = f_stderr.getvalue()
-
-                    last_progress_info = None
-                    
-                    if stdout_str:
-                        cleaned_stdout, p_out, pct_out = parse_and_clean_logs(stdout_str)
-                        if p_out:
-                            last_progress_info = p_out
-                            if pct_out is not None:
-                                operators_detail[op_key]["progress_percentage"] = pct_out
-                        for line in cleaned_stdout:
-                            add_log("run", f"[STDOUT] {line}", op_key)
-                            
-                    if stderr_str:
-                        cleaned_stderr, p_err, pct_err = parse_and_clean_logs(stderr_str)
-                        if p_err:
-                            last_progress_info = p_err
-                            if pct_err is not None:
-                                operators_detail[op_key]["progress_percentage"] = pct_err
-                        for line in cleaned_stderr:
-                            add_log("run", f"[STDERR] {line}", op_key)
-
-                    if last_progress_info:
-                        operators_detail[op_key]["progress"] = last_progress_info
-
-                os.chdir(settings.BASE_DIR)
+                    os.chdir(_previous_cwd)
 
                 # ✅ 获取处理后的数据量
                 # 尝试从 output file 获取
@@ -658,16 +678,26 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                      if f_path and os.path.exists(f_path):
                          try:
                              with open(f_path, 'r', encoding='utf-8') as f:
-                                 sample_count = sum(1 for _ in f)
+                                 sample_count = sum(1 for _line in f if _line.strip())
                          except Exception as e:
                              logger.warning(f"Failed to count lines in {f_path}: {e}")
                              add_log("run", f"WARN: Failed to read output file: {e}", op_key)
                 
                 operators_detail[op_key]["sample_count"] = sample_count
+                operators_detail[op_key]["node_id"] = _node_id
+                try:
+                    operators_detail[op_key]["output_file"] = node_output_file(settings.CACHE_DIR, task_id, _node_id)
+                    _done_outputs[_node_id] = operators_detail[op_key]["output_file"]
+                    _input_count = count_jsonl_rows(_input_file)
+                    operators_detail[op_key]["input_count"] = _input_count
+                    if _input_count:
+                        operators_detail[op_key]["conversion_rate"] = round(sample_count / _input_count, 4)
+                except Exception as _e:
+                    logger.warning(f"Failed to record node output metadata: {_e}")
                 add_log("run", f"Processed {sample_count} samples", op_key)
                 
-                add_log("run", f"[{datetime.now().isoformat()}] [{op_idx+1}/{len(run_op)}] {op_name} completed successfully", op_key)
-                logger.info(f"[{op_idx+1}/{len(run_op)}] {op_name} completed")
+                add_log("run", f"[{datetime.now().isoformat()}] [{step_idx+1}/{len(run_op)}] {op_name} completed successfully", op_key)
+                logger.info(f"[{step_idx+1}/{len(run_op)}] {op_name} completed")
                 
                 # ✅ 更新算子粒度状态：执行完成
                 operators_detail[op_key]["status"] = "completed"
@@ -675,7 +705,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 
                 # ✅ 记录缓存文件信息
                 from app.core.config import settings
-                cache_file = os.path.join(settings.CACHE_DIR, f"dataflow_cache_step_{op_idx}.jsonl")
+                cache_file = os.path.join(settings.CACHE_DIR, f"dataflow_cache_step_{op_index}.jsonl")
                 cache_file_exists = os.path.exists(cache_file)
                 logger.info(f"[Pipeline] Operator {op_name} completed, cache_file: {cache_file}, exists: {cache_file_exists}")
                 if cache_file_exists:
@@ -695,7 +725,7 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                 execution_results.append({
                     "operator": op_name,
                     "status": "completed",
-                    "index": op_idx
+                    "index": op_index
                 })
                 
             except Exception as e:
@@ -707,18 +737,29 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
                     f"Operator {op_name} run failed with underlying error: {e!r}",
                     exc_info=True,
                 )
+                storage_obj = run_params.get("storage")
+                available_columns = []
+                try:
+                    if storage_obj and hasattr(storage_obj, "get_keys_from_dataframe"):
+                        available_columns = list(storage_obj.get_keys_from_dataframe() or [])
+                except Exception as inspect_exc:
+                    logger.warning(f"Failed to inspect available columns after operator error: {inspect_exc}")
                 update_execution_status("failed", {
                     "operators_detail": operators_detail,
                     "operator_logs": operator_logs
                 })
-                
+
+                operators_detail[op_key]["available_columns"] = available_columns
+
                 raise DataFlowEngineError(
                     f"执行Operator失败: {op_name}",
                     context={
                         "operator": op_name,
-                        "operator_index": op_idx,
+                        "operator_index": op_index,
+                        "node_id": node_id,
                         "total_operators": len(run_op),
-                        "run_params": {k: str(v)[:50] for k, v in run_params.items() if k != "storage"}
+                        "run_params": {k: str(v)[:50] for k, v in run_params.items() if k != "storage"},
+                        "available_columns": available_columns,
                     },
                     original_error=e
                 )
@@ -752,14 +793,14 @@ def dataflow_pipeline_execute(pipeline_config: Dict[str, Any], dataflow_runtime:
              # Find matching key in operators_detail or iterate
             target_key = None
             for k, v in operators_detail.items():
-                if v["name"] == error_op_name:
+                if v["name"] == error_op_name and (e.context.get("operator_index") is None or v.get("index") == e.context["operator_index"]):
                     target_key = k
                     break
             
             if target_key:
                 add_log("run", f"[{completed_at}] ERROR: {e.message}", target_key)
                 operators_detail[target_key]["status"] = "failed"
-                operators_detail[target_key]["error"] = e.message
+                operators_detail[target_key]["error"] = str(e.original_error) if e.original_error else e.message
         
         logs.append(error_log)
         
@@ -874,18 +915,13 @@ class RayPipelineExecutor:
         try:
             import json
             import os
-            import importlib
             from datetime import datetime
             from app.core.logger_setup import get_logger
             from app.core.config import settings
             from app.services.dataflow_engine import DataFlowEngine
-            for ext in settings._DATAFLOW_EXTENSIONS:
-                try:
-                    importlib.import_module(ext)
-                    print(f"[Ray Worker] Successfully loaded DataFlow extension: {ext}")
-                except ImportError as e:
-                    print(f"[Ray Worker] Failed to load DataFlow extension '{ext}': {e}")
-            
+            from app.core.extension_loader import load_dataflow_extensions
+            load_dataflow_extensions()
+
             # 设置环境变量，标识这是 Ray worker
             os.environ["RAY_WORKER"] = "1"
             

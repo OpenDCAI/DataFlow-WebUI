@@ -289,3 +289,35 @@ def test_operator_category_recommendation_heuristic(validation_env):
 
     assert result["recommended_categories"][0]["category"] == "core_text"
     assert result["query_budget"]["max_category_queries"] == 2
+
+
+def test_validate_pipeline_warns_on_serving_class_mismatch(validation_env):
+    registry, dataset_id = validation_env
+
+    class Servings:
+        def _get(self, serving_id):
+            return {"chat": {"id": "chat", "cls_name": "APILLMServing_request"},
+                    "vlm": {"id": "vlm", "cls_name": "APIVLMServing_openai"}}.get(serving_id)
+
+    container.serving_registry = Servings()
+    container.operator_registry.details["VisualCoTDifficultyFilter"] = {
+        "name": "VisualCoTDifficultyFilter",
+        "allowed_prompts": [],
+        "parameter": {
+            "init": [
+                {"name": "llm_serving", "serving": {"multi": False, "required": True}},
+                {"name": "verifier_serving", "serving": {"multi": False, "required": True}},
+            ],
+            "run": [{"name": "storage", "kind": "POSITIONAL_OR_KEYWORD"}],
+        },
+    }
+    result = registry.validate_pipeline_config({
+        "file_path": "",
+        "input_dataset": {"id": dataset_id},
+        "operators": [{"name": "VisualCoTDifficultyFilter",
+                       "params": {"llm_serving": "vlm", "verifier_serving": "chat"}}],
+    })
+
+    mismatches = [w for w in result.warnings if w.code == "serving_class_mismatch"]
+    assert [w.param_name for w in mismatches] == ["verifier_serving"]
+    assert "APIVLMServing_openai" in mismatches[0].message

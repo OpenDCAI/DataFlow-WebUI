@@ -221,6 +221,94 @@ Hard rules:
 5. **Always call `validate_pipeline_config` before `create_pipeline`** and fix any
    reported error (not just warnings) before creating.
 
+### Missing-operator escalation (MANDATORY — MCP mode)
+
+Decide **before** writing the pipeline, not after a failed run. While selecting
+operators for a step:
+
+1. Search first: `list_operator_categories` → `list_operators` on at most two
+   plausible categories → `get_operator_detail_by_name` on the close candidates.
+   (If the category is unclear, `recommend_operator_categories` gives you a
+   two-category budget.)
+   `list_operators` returns compact entries (`name`, `type`, one-line `summary`,
+   `source`) plus `total` / `returned` / `truncated`. If `truncated` is true, call
+   it again with `query="<keywords>"` (space or `|` separated) instead of paging.
+   Operators registered at runtime have `source: "custom"` and are listed first.
+   To read an operator's implementation before adapting it, call
+   `get_operator_source(name=...)`.
+2. If an existing operator fits, use it. Do not hand-roll a replacement.
+3. If **no** existing operator can do the job, stop and enter the
+   `dataflow-operator-builder` skill: it performs its own reuse check, generates
+   the operator, and registers it through `register_operator`. After it returns,
+   call `get_operator_detail_by_name` to confirm the signature, then come back
+   and finish the pipeline.
+4. Never invent an operator name that is not in the registry. `create_pipeline`
+   will reject it, but discovering that late wastes the whole pipeline build.
+
+Report the decision: which operator you reused, or why a new one was required.
+
+ZH: 先在算子库里找；确实没有才走 `dataflow-operator-builder` 写新算子并注册，然后回来继续建管线。
+
+### Multimodal fields (MCP mode)
+
+When the dataset has image/audio/video columns, call `get_field_modalities`
+before binding parameters:
+
+- a media-named param (`input_image_key`, `*_audio_path`, …) must be bound to a
+  column of the matching modality
+- `validate_pipeline_config` raises `media_modality_mismatch` (warning, with
+  matching columns suggested) and `media_file_not_found` (error, with the missing
+  sampled paths) — treat both as real signals, not noise
+- relative media paths resolve against the dataset file's directory; do not
+  "fix" a path by making it absolute against the current working directory
+- a generic `input_key` whose default is a media column name
+  (`input_key='audio_path'`, `'image_path'`) expects that modality too
+
+### Multimodal servings (MCP mode)
+
+Multimodal operators take backends through init params other than
+`llm_serving`. `get_operator_detail_by_name` marks every such param with
+`"serving": {"multi": ..., "required": ...}`:
+
+- fill each marked param with a serving **id** from `list_serving`, choosing
+  the `cls_name` the operator needs, e.g. `vlm_serving` → `APIVLMServing_openai`,
+  `tts_serving` → `APITTSServing`, `alignment_serving` →
+  `APIForcedAlignerServing`, `embedding_serving` of `MultimodalEmbeddingGenerator`
+  → `APIMultimodalEmbeddingServing`. `Speech2TextGenerator.llm_serving` takes an
+  `APIASRServing`, not a chat model.
+- `"multi": true` (names ending in `_servings`, e.g. `teacher_servings`) takes a
+  list of ids: `["id1", "id2"]`
+- `"required": false` (e.g. `retry_serving`) may be omitted
+- if the needed class is missing from `list_serving`, ask the user to create it
+  (`list_serving_classes` shows its params); do not substitute a chat serving
+- leave output directories (`save_dir`, `output_dir`, `output_*_dir`) at their
+  defaults: the harness puts relative ones under the node's cache directory, so
+  generated media is previewable per node
+
+### Execution-failure repair loop (MANDATORY — MCP mode)
+
+When `execute_pipeline_async` / `execute_pipeline` reports `failed`:
+
+1. Call `get_execution_error_detail` with the task id.
+2. Read `failed_operator`:
+   - `error` + `error_context` name the cause
+   - `available_columns` is the field set the operator actually saw
+   - `input_sample` shows real rows — decide data error vs. config error
+3. Classify before editing:
+
+| Symptom | Fix |
+|---|---|
+| `missing_input_field` / field named in the error is absent from `available_columns` | Correct the `input_*` binding to a column that exists, or add the generating step upstream |
+| `unknown_operator` / operator class not found | Run the missing-operator escalation above |
+| `unexpected keyword argument` / param not accepted | Move the param between `init` and `run` per `get_operator_detail_by_name` |
+| media path missing / wrong modality | Fix the column value or rebind the param; see the multimodal rules above |
+| operator code itself raises on valid data | Enter `dataflow-operator-builder` and register a fixed/new operator |
+
+4. Apply the fix with `update_pipeline`, then `validate_pipeline_config`, then
+   re-execute. Do not re-run unchanged.
+5. Report what was diagnosed and what changed. Do not silently retry more than a
+   couple of times — if the same error recurs, surface it to the user.
+
 Minimal correct example (PromptedGenerator, one LLM op):
 
 ```

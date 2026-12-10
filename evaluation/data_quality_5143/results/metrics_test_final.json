@@ -1,0 +1,243 @@
+{
+ "split": "test",
+ "tag": "final",
+ "n": 432,
+ "n_HQ": 210,
+ "n_LQ": 222,
+ "HQ_retention_rate": 0.9619,
+ "LQ_conversion_rate": 0.955,
+ "targets": {
+  "HQ_retention_rate": 0.9,
+  "LQ_conversion_rate": 0.85
+ },
+ "pass": {
+  "HQ_retention_rate": true,
+  "LQ_conversion_rate": true
+ },
+ "LQ_components": {
+  "removed": 149,
+  "repaired": 63,
+  "leaked": 10,
+  "removed_rate": 0.6712,
+  "repaired_rate": 0.2838
+ },
+ "HQ_components": {
+  "retained": 202,
+  "lost_damaged": 6,
+  "lost_removed": 2
+ },
+ "confusion_matrix_label_x_outcome": {
+  "HQ": {
+   "kept_unchanged": 201,
+   "kept_modified": 7,
+   "removed": 2
+  },
+  "LQ": {
+   "kept_modified": 72,
+   "removed": 149,
+   "kept_unchanged": 1
+  }
+ },
+ "confusion_matrix_label_x_kept": {
+  "HQ": {
+   "kept": 208,
+   "removed": 2
+  },
+  "LQ": {
+   "kept": 73,
+   "removed": 149
+  }
+ },
+ "by_lang": {
+  "zh": {
+   "HQ_retention_rate": 0.9905,
+   "LQ_conversion_rate": 0.955
+  },
+  "en": {
+   "HQ_retention_rate": 0.9333,
+   "LQ_conversion_rate": 0.955
+  }
+ },
+ "by_corruption": {
+  "ads_url": {
+   "n": 20,
+   "handled_rate": 0.95,
+   "repaired": 19,
+   "leaked": 1,
+   "removed_by": {}
+  },
+  "empty_or_trivial": {
+   "n": 20,
+   "handled_rate": 1.0,
+   "removed": 20,
+   "removed_by": {
+    "quality": 19,
+    "length": 1
+   }
+  },
+  "html_boilerplate": {
+   "n": 20,
+   "handled_rate": 0.9,
+   "repaired": 18,
+   "leaked": 2,
+   "removed_by": {}
+  },
+  "irrelevant_answer": {
+   "n": 20,
+   "handled_rate": 1.0,
+   "removed": 20,
+   "removed_by": {
+    "quality": 20
+   }
+  },
+  "mixed_noise": {
+   "n": 20,
+   "handled_rate": 0.95,
+   "leaked": 1,
+   "repaired": 9,
+   "removed": 10,
+   "removed_by": {
+    "special": 10
+   }
+  },
+  "mojibake": {
+   "n": 20,
+   "handled_rate": 0.95,
+   "repaired": 1,
+   "removed": 18,
+   "leaked": 1,
+   "removed_by": {
+    "special": 13,
+    "quality": 5
+   }
+  },
+  "near_duplicate": {
+   "n": 22,
+   "handled_rate": 0.9545,
+   "removed": 21,
+   "leaked": 1,
+   "removed_by": {
+    "dedup": 21
+   }
+  },
+  "pii": {
+   "n": 20,
+   "handled_rate": 0.8,
+   "leaked": 4,
+   "repaired": 16,
+   "removed_by": {}
+  },
+  "repetition": {
+   "n": 20,
+   "handled_rate": 1.0,
+   "removed": 20,
+   "removed_by": {
+    "repeat": 16,
+    "quality": 4
+   }
+  },
+  "symbol_noise": {
+   "n": 20,
+   "handled_rate": 1.0,
+   "removed": 20,
+   "removed_by": {
+    "special": 20
+   }
+  },
+  "truncation": {
+   "n": 20,
+   "handled_rate": 1.0,
+   "removed": 20,
+   "removed_by": {
+    "quality": 20
+   }
+  }
+ },
+ "removed_by_node": {
+  "HQ": {
+   "quality": 2
+  },
+  "LQ": {
+   "special": 43,
+   "quality": 68,
+   "repeat": 16,
+   "length": 1,
+   "dedup": 21
+  }
+ },
+ "pipeline_nodes": [
+  {
+   "node_id": "html",
+   "operator": "HtmlUrlRemoverRefiner",
+   "status": "completed",
+   "input_count": 432,
+   "sample_count": 432,
+   "conversion_rate": 1.0
+  },
+  {
+   "node_id": "entity",
+   "operator": "HtmlEntityRefiner",
+   "status": "completed",
+   "input_count": 432,
+   "sample_count": 432,
+   "conversion_rate": 1.0
+  },
+  {
+   "node_id": "length",
+   "operator": "CharNumberFilter",
+   "status": "completed",
+   "input_count": 432,
+   "sample_count": 431,
+   "conversion_rate": 0.9977
+  },
+  {
+   "node_id": "special",
+   "operator": "SpecialCharacterFilter",
+   "status": "completed",
+   "input_count": 431,
+   "sample_count": 388,
+   "conversion_rate": 0.9002
+  },
+  {
+   "node_id": "repeat",
+   "operator": "NgramFilter",
+   "status": "completed",
+   "input_count": 388,
+   "sample_count": 372,
+   "conversion_rate": 0.9588
+  },
+  {
+   "node_id": "dedup",
+   "operator": "MinHashDeduplicateFilter",
+   "status": "completed",
+   "input_count": 372,
+   "sample_count": 351,
+   "conversion_rate": 0.9435
+  },
+  {
+   "node_id": "repair",
+   "operator": "PromptedRefiner",
+   "status": "completed",
+   "input_count": 351,
+   "sample_count": 351,
+   "conversion_rate": 1.0
+  },
+  {
+   "node_id": "unwrap",
+   "operator": "PandasOperator",
+   "status": "completed",
+   "input_count": 351,
+   "sample_count": 351,
+   "conversion_rate": 1.0
+  },
+  {
+   "node_id": "quality",
+   "operator": "PromptedFilter",
+   "status": "completed",
+   "input_count": 351,
+   "sample_count": 281,
+   "conversion_rate": 0.8006
+  }
+ ],
+ "judge_calls": 80
+}

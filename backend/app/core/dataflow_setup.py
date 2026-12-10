@@ -31,6 +31,7 @@ def setup_dataflow_core() -> None:
 
     if dataflow_core_ready(core_dir):
         logger.info(f"DataFlow core directory is ready at {core_dir}")
+        sync_new_api_pipelines(core_dir)
         return
 
     if any(core_dir.iterdir()):
@@ -59,3 +60,33 @@ def setup_dataflow_core() -> None:
         )
 
     logger.info(f"DataFlow core directory initialized at {core_dir}")
+
+
+def sync_new_api_pipelines(core_dir: Path) -> list[str]:
+    """Copy API pipeline scripts that the installed DataFlow added since init.
+
+    ``dataflow init`` runs once; upgrading DataFlow (e.g. to a fork with new
+    multimodal pipelines) would otherwise never surface the new templates.
+    Existing files are never overwritten, so local edits survive.
+    """
+    import shutil
+
+    try:
+        import dataflow
+        source = Path(dataflow.__file__).resolve().parent / "statics" / "pipelines" / "api_pipelines"
+    except Exception as exc:  # DataFlow missing: nothing to sync
+        logger.warning(f"Skipping API pipeline sync: {exc}")
+        return []
+    target = core_dir / "api_pipelines"
+    if not source.is_dir() or not target.is_dir():
+        return []
+    added = []
+    for script in sorted(source.glob("*.py")):
+        destination = target / script.name
+        if destination.exists() or script.name.startswith("_"):
+            continue
+        shutil.copy2(script, destination)
+        added.append(script.name)
+    if added:
+        logger.info(f"Added {len(added)} new API pipeline scripts to {target}: {', '.join(added)}")
+    return added

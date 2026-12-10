@@ -1,0 +1,105 @@
+{
+  "requirement": "5.1.1.1.4 (4) image->text / text->image relevance >= 4/5",
+  "judge_model": "gpt-5.6-sol",
+  "text_to_image": {
+    "system": "SkillRouteImageGenerator (gpt-5.4-mini routing/rewrite + gpt-image-2)",
+    "data": "PartiPrompts, 66 prompts (6 x 11 categories)",
+    "n": 66,
+    "n_scored": 66,
+    "mean": 4.9393939393939394,
+    "distribution": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 2,
+      "5": 63
+    },
+    "share_ge4": 0.9848484848484849,
+    "pass": true
+  },
+  "image_to_text": {
+    "system": "PromptedVQAGenerator (gpt-5.4-mini)",
+    "data": "COCO Karpathy test, 100 images",
+    "n": 100,
+    "n_scored": 100,
+    "mean": 4.79,
+    "distribution": {
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 13,
+      "5": 85
+    },
+    "share_ge4": 0.98,
+    "pass": true
+  },
+  "judge_sanity_mismatched": {
+    "mismatch_t2i": {
+      "n": 15,
+      "n_scored": 15,
+      "mean": 1.0666666666666667,
+      "distribution": {
+        "1": 14,
+        "2": 1,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "share_ge4": 0.0
+    },
+    "mismatch_i2t": {
+      "n": 20,
+      "n_scored": 20,
+      "mean": 1.0,
+      "distribution": {
+        "1": 20,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "share_ge4": 0.0
+    }
+  },
+  "baselines_same_judge": {
+    "t2i_sdturbo": {
+      "n": 66,
+      "n_scored": 66,
+      "mean": 3.8636363636363638,
+      "distribution": {
+        "1": 1,
+        "2": 9,
+        "3": 14,
+        "4": 16,
+        "5": 26
+      },
+      "share_ge4": 0.6363636363636364
+    },
+    "i2t_blip": {
+      "n": 100,
+      "n_scored": 100,
+      "mean": 4.43,
+      "distribution": {
+        "1": 1,
+        "2": 7,
+        "3": 7,
+        "4": 18,
+        "5": 67
+      },
+      "share_ge4": 0.85
+    }
+  },
+  "t2i_per_category_mean": {
+    "Animals": 5.0,
+    "Artifacts": 5.0,
+    "Arts": 5.0,
+    "Food & Beverage": 5.0,
+    "Illustrations": 4.666666666666667,
+    "Indoor Scenes": 5.0,
+    "Outdoor Scenes": 5.0,
+    "People": 4.666666666666667,
+    "Produce & Plants": 5.0,
+    "Vehicles": 5.0,
+    "World Knowledge": 5.0
+  }
+}

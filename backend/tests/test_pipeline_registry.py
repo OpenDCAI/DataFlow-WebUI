@@ -23,7 +23,9 @@ class _DatasetRegistry:
 
 
 @pytest.fixture
-def pipeline_registry(tmp_path):
+def pipeline_registry(tmp_path, monkeypatch):
+    from app.core.config import settings
+    monkeypatch.setattr(settings, "DATAFLOW_CORE_DIR", str(tmp_path / "dataflow_core"))
     original_dataset_registry = container.dataset_registry
     original_operator_registry = container.operator_registry
     original_serving_registry = container.serving_registry
