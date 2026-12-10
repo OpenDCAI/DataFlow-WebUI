@@ -41,6 +41,7 @@ Each directory ships a lightweight verification script (`verify_*.py`) that read
 | **5.1.4.3** Data quality | LQ conversion ≥ 85%; HQ retention ≥ 90% | Conversion **95.5%**; retention **96.2%** | ✅ Pass | `data_quality_5143/` |
 | **5.1.5.1** Visual content generation | Image-text consistency ≥ 85%; integrated into toolchain | Overall score **0.8659** (Perception 0.7466, Chinese OCR 0.9851); encapsulated as operator | ✅ Pass | `image_generation_5151/` |
 | **5.1.5.2** Image/video/text→NL | Chinese VQA accuracy improvement ≥ 5% over baseline | 15-benchmark Chinese mean: 64.93% → **68.82%** (relative +**6.00%**) | ✅ Pass | `zhitu_cot_5152/` |
+| **5.1.5.3** Audio↔text conversion | ASR CER < 4%; ≥ 1000 h annotated corpus | Chinese CER **3.7998%**, overall CER **2.5639%**; core corpus **1,016.98 h** | ✅ Pass | `speech_bench_5153/` |
 | **5.1.5.4** Long-chain orchestration demo | Video→text→summary→image pipeline runs end-to-end | Full pipeline runs successfully; 94 seconds end-to-end | ✅ Done | `video_chain_5154/` |
 
 ---
@@ -255,6 +256,41 @@ sample images in `results/images/`.
 
 ---
 
+### 4.11 `speech_bench_5153/` — Audio ↔ Text Conversion (5.1.5.3)
+
+**Metrics**: ASR character error rate < 4%; ≥ 1000 hours of parallel corpus.
+
+**Benchmark**: `CoreSpeech/speech_bench` — 44.9224 hours, 19,590 audio records,
+27,484 ASR segments, 36,628 source references, partitioned into 11 datasets
+(AISHELL-1/4, AliMeeting, AMI, ChildMandarin, KeSpeech Mandarin and dialect,
+LibriSpeech clean/other, MagicData-RAMC, SeniorTalk).
+
+**Recognition config**: `Qwen3-ASR-1.7B`, 16 kHz mono PCM, long recordings split on VAD
+pauses, over-long output retried once with repetition penalty 1.1.
+
+**Results**
+
+| Metric | Target | Result |
+|---|---|---|
+| Chinese CER | < 4% | **3.7998%** (15,927 / 419,154 characters) |
+| Overall CER | < 4% | **2.5639%** (22,997 / 896,950 characters) |
+| English WER | reference | 3.7543% (4,186 / 111,499 words) |
+
+**Formula**: CER = (substitutions + deletions + insertions) ÷ reference characters.
+Overall CER is a character-weighted micro-average of
+`sum(errors) / sum(reference_units)`, not an arithmetic mean of per-recording rates.
+
+**Corpus delivery**: 1,016.9797 hours of core speech data from 12 public sources,
+aggregated over `selected_seconds` and a unique session timeline (reprocessed records,
+split segments and multiple channels of one session are not double counted).
+All three assets are delivered on Hugging Face at fixed revisions; see the
+"Delivery manifest" section of that directory's README.
+
+**Note**: the corpus and benchmark are not bundled. The script calls an already-deployed
+ASR service; it does not load a model itself.
+
+---
+
 ## 5. Auditing Results Without Re-running
 
 ```bash
@@ -313,7 +349,9 @@ A: Intentionally mismatched image-text pairs were scored by the same judge model
 yielding scores of approximately 1.0 / 5. This confirms the judge discriminates between
 well-matched and poorly-matched pairs. Details in `modality_conversion_51114/README.md`.
 
-**Q: Where is the evaluation for 5.1.5.3 (audio-text conversion)?**
-A: The 5.1.5.3 evaluation scripts and corpus reside in external repositories
-(CoreSpeech/speech_bench), delivered with version SHA identifiers, outside the scope of this WebUI repo.
-Detailed results are in Section 3.12 of the acceptance report.
+**Q: Where are the speech corpus and benchmark? I can't download them directly.**
+A: The 5.1.5.3 data is licensed delivery material, not public.
+Access is granted against the three Hugging Face revisions listed in the "Delivery manifest"
+section of `speech_bench_5153/README.md`
+(`CoreSpeech/Speech_dataset`, `Speech_dataset_2`, `speech_bench`).
+The evaluation script itself is included in this repository.
